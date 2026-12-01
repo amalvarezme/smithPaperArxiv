@@ -23,8 +23,8 @@
 \date{}
 \setlength{\emergencystretch}{3em}
 \begin{document}
-%% paper-writing block title-and-keywords.title begin sha256=f80caf8734231407baa519519f92e92fa8e2d29b0a27618511a9f686fae7c198
-\title{Papersmith: A Workspace-Orchestrated Framework for AI-Assisted Scientific Paper Production}
+%% paper-writing block title-and-keywords.title begin sha256=9ad09ebc0fc727ab97ca484aa929279731475cfb2fa96fd80cc25d0f518dd6f9
+\title{Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production}
 \author{%
 \begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
 \centering
@@ -257,7 +257,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Figures/fig-ui-pipeline.jpg}
+\includegraphics[width=0.78\textwidth]{Figures/fig-ui-pipeline.jpg}
 \caption{Pipeline and Progress tab of the anonymized workspace. Top: active revision, gates passed and manuscript state. Middle: status of the eleven phases. Bottom: the first phases with their gate, their description and the agent that owns them. Labels such as H1 (hypothesis), r22 (proposal revision), E14 (experiment) or Ec.~34 (equation) in this and later screenshots are the dashboard's own identifiers, and Spanish strings are the researcher's own words.}\label{fig:ui-pipeline}
 \end{figure}
 
@@ -266,9 +266,9 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-paper-type.jpg}
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-paper-type.jpg}
 \caption{Two stages before the proposal. (a) Idea tab: the sixth step, with the draft for plausibility, its prompt gate and the researcher's approval. (b) Paper Type tab: the accepted idea scored against the catalogue of paper types, with the suggested type and the type the researcher agreed to.}\label{fig:ui-idea-type}
 \end{figure}
 
@@ -276,7 +276,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Figures/fig-ui-concept.jpg}
+\includegraphics[width=0.78\textwidth]{Figures/fig-ui-concept.jpg}
 \caption{Concept Map and Model tab. The status line of the published revision, the revision's text, and the ordered steps that build the proposal (problem and contributions, hypotheses, mathematics, state-of-the-art citations, judge-reviewer), each with its own state.}\label{fig:ui-concept}
 \end{figure}
 
@@ -296,14 +296,31 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \caption{One recorded turn of the mathematics tutor (third workspace, translated and abridged): reply with a hint, question, assessment of understanding with its gaps, link to the novelty, and next step.}\label{fig:tutor-turn}
 \end{figure}
 
+
+\paragraph{Multi-turn tutor threads.} To exercise the tutors beyond one turn, the authors ran both of them on this paper's own workspace through the same tutor module that the dashboard calls, and kept the threads it recorded. The learner's messages in these threads were written by the authors' AI coding agent acting as a learner under the authors' direction, not by a human researcher; the threads therefore test the mechanism (that each turn returns a hint, a question and an assessment, and that the assessment follows the quality of the answers), not human learning. Table~\ref{tab:tutor-threads} summarizes them. The mathematics tutor, working on the proposal's definitions of the unsupported-claim rate and the anchoring predicate, raised its assessment from ``recognizes'' to ``explains'' to ``derives'' as the answers improved, and held it at ``derives'' when the fourth answer still treated a signed difference of two rates as a count. The experiments tutor, working on the significance test of the planned citation-provenance experiment, assessed the design itself at ``controlled'' in both turns and flagged that 22 matched claims leave the confirmatory test with little power, a risk the protocol names without quantifying.
+
+\begin{table}[!htbp]
+\caption{Recorded tutor threads. The level is the tutor's own assessment after each tutor turn: of the learner's understanding for the mathematics tutor, and of the design's maturity for the experiments tutor.}\label{tab:tutor-threads}
+\footnotesize
+\begin{tabular}{p{0.19\linewidth}p{0.12\linewidth}p{0.19\linewidth}p{0.06\linewidth}p{0.29\linewidth}}
+\hline
+Workspace & Tutor & Learner & Turns & Assessment after each turn \\
+\hline
+Third workspace (Figure~\ref{fig:tutor-turn}) & Mathematics & human researcher & 1 & no evidence (0) \\
+This paper & Mathematics & AI agent, disclosed & 4 & recognizes (1), explains (2), derives (3), derives (3) \\
+This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled (3) \\
+\hline
+\end{tabular}
+\end{table}
+
 \paragraph{State-of-the-art atlas.} The Graph Atlas tab draws the state-of-the-art atlas of the workspace (Figure~\ref{fig:ui-atlas}a). Each system is a group of planets, coloured by its family, and the links between systems carry a relation type (extends, supports, contradicts, addresses, shared family, yields). In the case, the atlas holds six families. The tab states that it leaves out none of the references the proposal cites, and that the thirteen references the manuscript cites are drawn only as placeholders, in a family of their own. Figure~\ref{fig:ui-atlas}b shows the same view for this paper's own workspace, which Figure~\ref{fig:atlas} later draws from the same file.
 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-own-atlas.jpg}
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-own-atlas.jpg}
 \caption{State-of-the-art atlas with manuscript citations, as the Graph Atlas tab opens it. (a) The anonymized workspace. (b) This paper's own workspace. The legend at the top lists the families with their number of systems and the link types.}\label{fig:ui-atlas}
 \end{figure}
 
@@ -311,7 +328,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Figures/fig-ui-experiments.jpg}
+\includegraphics[width=0.78\textwidth]{Figures/fig-ui-experiments.jpg}
 \caption{Experiments tab. Top: the path from proof of concept to verification and full experiment, with the state of each step. Bottom: the current experimental protocol, its validation scheme and its declared experiments.}\label{fig:ui-experiments}
 \end{figure}
 
@@ -319,7 +336,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\textwidth]{Figures/fig-ui-novelty.jpg}
+\includegraphics[width=0.62\textwidth]{Figures/fig-ui-novelty.jpg}
 \caption{Novelty and Findings tab. Top: the manuscript summary graph from topic to conclusions, with its out-of-date warning. Bottom: the novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
 \end{figure}
 
@@ -328,9 +345,9 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-ai-history.jpg}
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-ai-history.jpg}
 \caption{(a) Paper Sections tab: the canonical sections with their contract files, sizes and audit states. (b) AI History tab: phases, gates and the count of decisions taken with the agent.}\label{fig:ui-sections-history}
 \end{figure}
 
@@ -339,9 +356,9 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.66\textwidth]{Figures/fig-ui-archify.jpg}
+\includegraphics[width=0.6\textwidth]{Figures/fig-ui-archify.jpg}
 \caption{(a) Smith Doctor tab: framework, version and harness checks of the workspace. (b) Archify Flow tab: the framework's commands, skills and agents and the files that pass between them.}\label{fig:ui-doctor-flow}
 \end{figure}
 
@@ -408,10 +425,10 @@ Figure~\ref{fig:atlas} draws the atlas row of the table. Each pool family forms 
 \end{figure}
 %% paper-writing block results-and-discussion.rd-general-task end
 
-%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=db1d92380d67182eb4dbd748cc6ee796eca57606aba88acaaa30bb0ad9f676fa
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=0803aeaf680ed0e5659ebcc85b4fb6bf8553fc8ec356d8c46f83ffc1e1e538c9
 The general assessment reported what the paper's own workspace holds (Table~\ref{tab:own-workspace}); the reading that follows takes each contribution of Figure~\ref{fig:proposal-overview} against the criteria of Section~\ref{sec:introduction}.
 
-The first contribution (panel~(1)) promised tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new: explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}, collaboration at high-leverage decision points has been favoured over full autonomy \cite{liu2026autoresearchclaw}, and Paper Pilot defines eight manuscript-owner approval gates across its pipeline \cite{jha2026paperpilot}. On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns: a hint that withholds the answer, a question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty, and the next step. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively, the tutors are implemented and recorded but barely exercised: across the workspaces available to the authors, the mathematics-tutor threads hold this single tutor turn, and the experiments-tutor threads are empty. The case therefore shows what a tutor turn records, not whether tutoring improves understanding.
+The first contribution (panel~(1)) promised tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new: explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}, collaboration at high-leverage decision points has been favoured over full autonomy \cite{liu2026autoresearchclaw}, and Paper Pilot defines eight manuscript-owner approval gates across its pipeline \cite{jha2026paperpilot}. On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns: a hint that withholds the answer, a question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty, and the next step. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively (Table~\ref{tab:tutor-threads}), one tutor turn comes from a human researcher, and two multi-turn threads on this paper's own workspace, with an AI agent as the disclosed learner, show the mathematics tutor raising its assessment from level 1 to level 3 as the answers improved and the experiments tutor assessing the maturity of a design. The case therefore shows that the tutors run, record and respond to the quality of the answers, not that tutoring improves a human researcher's understanding.
 
 The second contribution (panel~(2)) promised that every citation is anchored to a verbatim quote that a deterministic checker locates. On the anchoring criterion, the reading is a count: all 462 atlas quotes are verbatim in their pool abstracts, and each of the 96 citations of this manuscript, counted once per block of text, carries a quote located byte for byte in the ingested full text of its source. Evidence-locked citation rules have already been reported to produce no fabricated citations in a controlled benchmark \cite{jha2026paperpilot}, so anchoring is not novel by itself; its role here is to give the tutors and the gates claims that can be checked. The checker decides that a quote exists in its source, not that the source supports the claim, so the support of each claim is not measured.
 
@@ -422,8 +439,8 @@ The third contribution (panel~(3)) promised that every intermediate state is ins
 %% paper-writing block results-and-discussion.rd-cost end
 
 \section{Limitations}\label{sec:limitations}
-%% paper-writing block limitations.lim-opening-concession begin sha256=d8d1788e74d0b34e128cc97383b43b3d97e6d5a563bdbff0b9ad89637463292f
-Although the stages of the framework follow a fixed order and each stage's status is read from evidence on disk, several limitations must be acknowledged. The case is a qualitative description and not a measurement: no rate of claim support, gate use or understanding is computed. Likewise, the tutors are described by design, and their effect on what the researcher understands is not measured.
+%% paper-writing block limitations.lim-opening-concession begin sha256=42c1eefe513337fdbb24fcdd2a45cbd74b9abf4eb89157288dc6712a96a4e670
+Although the stages of the framework follow a fixed order and each stage's status is read from evidence on disk, several limitations must be acknowledged. The case is a qualitative description and not a measurement: no rate of claim support, gate use or understanding is computed. Likewise, the multi-turn tutor threads used an AI agent as the learner, so they test the mechanism and not human learning, and the effect of tutoring on what a researcher understands is not measured.
 %% paper-writing block limitations.lim-opening-concession end
 
 %% paper-writing block limitations.lim-proposal-items begin sha256=fc5a49893773d7adf1d97cc76fd62db03323fec280e10aa3ba34035121305782
