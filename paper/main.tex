@@ -253,12 +253,12 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \subsection{A walk through the case, stage by stage}
 
-\paragraph{Progress.} Figure~\ref{fig:ui-pipeline} is the entry view of the dashboard. It lists the active proposal revision, five of six review gates passed, and a compiled manuscript of 32 pages. The stage line shows eight phases passed, two in progress and one pending. The two phases in progress are proposal deliberation (Phase~4) and proof of concept (Phase~5), while the scaffolding, writing, figure and compilation phases that follow them are marked as passed. The board therefore does not draw a straight line: it shows that the proposal kept being revised after the manuscript was first written, and that the proof of concept of the current protocol is still open; Section~\ref{sec:framework-in-use} explains below how an earlier proof of concept was approved.
+\paragraph{Progress.} The entry view of the dashboard lists the active proposal revision, five of six review gates passed, and a compiled manuscript of 32 pages. Its stage line (Figure~\ref{fig:ui-pipeline}) shows eight phases passed, two in progress and one pending. The two phases in progress are proposal deliberation (Phase~4) and proof of concept (Phase~5), while the scaffolding, writing, figure and compilation phases that follow them are marked as passed. The board therefore does not draw a straight line: it shows that the proposal kept being revised after the manuscript was first written, and that the proof of concept of the current protocol is still open; Section~\ref{sec:framework-in-use} explains below how an earlier proof of concept was approved.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{Figures/fig-ui-pipeline.jpg}
-\caption{Pipeline and Progress tab of the anonymized workspace. Top: active revision, gates passed and manuscript state. Middle: status of the eleven phases. Bottom: the first phases with their gate, their description and the agent that owns them. Labels such as H1 (hypothesis), r22 (proposal revision), E14 (experiment) or Ec.~34 (equation) in this and later screenshots are the dashboard's own identifiers, and Spanish strings are the researcher's own words.}\label{fig:ui-pipeline}
+\includegraphics[width=\textwidth]{Figures/fig-ui-pipeline.jpg}
+\caption{Pipeline and Progress tab of the anonymized workspace (detail). Top: the stage line with the status of the phases. Bottom: the first phase of the list, with its gate. Labels such as H1 (hypothesis), r22 (proposal revision), E14 (experiment) or Ec.~34 (equation) in this and later screenshots are the dashboard's own identifiers, and Spanish strings are the researcher's own words.}\label{fig:ui-pipeline}
 \end{figure}
 
 \paragraph{Idea and paper type.} Before a proposal exists, the Idea tab leads the researcher through six steps (sources, profile, experience, interests, topics and draft) and ends in a draft of the problem and the proposal (Figure~\ref{fig:ui-idea-type}a). The draft passes a deterministic prompt gate and is approved by the researcher before plausibility is launched; in the case, the gate reads 100 of 100 and the approval carries its timestamp. The Paper Type tab then scores the accepted idea against the framework's catalogue of paper types (Figure~\ref{fig:ui-idea-type}b). The catalogue suggests a type with its confidence, and the researcher agrees to one; in the case, the suggestion and the agreement are both the applied AI method line, and the cards name the reporting guideline of their line, such as TRIPOD+AI or PRISMA 2020.
@@ -266,18 +266,18 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-paper-type.jpg}
-\caption{Two stages before the proposal. (a) Idea tab: the sixth step, with the draft for plausibility, its prompt gate and the researcher's approval. (b) Paper Type tab: the accepted idea scored against the catalogue of paper types, with the suggested type and the type the researcher agreed to.}\label{fig:ui-idea-type}
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-paper-type.jpg}
+\caption{Two stages before the proposal. (a) Idea tab, sixth step: the draft for plausibility, its prompt gate and the researcher's approval. (b) Paper Type tab: the suggested type, the type the researcher agreed to, and the card of that type with its match score and reporting guideline.}\label{fig:ui-idea-type}
 \end{figure}
 
 \paragraph{Proposal and model.} The Concept Map and Model tab shows the published proposal revision as text and builds the proposal in order (Figure~\ref{fig:ui-concept}). Each step unlocks only when the one before it exists on disk: in the case, the problem and its three contributions, the fourteen hypotheses and the thirty-five numbered equations of the latest revision are done; the state-of-the-art citations step is next, and the judge-reviewer step stays locked until it is done.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{Figures/fig-ui-concept.jpg}
-\caption{Concept Map and Model tab. The status line of the published revision, the revision's text, and the ordered steps that build the proposal (problem and contributions, hypotheses, mathematics, state-of-the-art citations, judge-reviewer), each with its own state.}\label{fig:ui-concept}
+\includegraphics[width=\textwidth]{Figures/fig-ui-concept.jpg}
+\caption{Concept Map and Model tab (detail): the ordered steps that build the proposal (problem and contributions, hypotheses, mathematics, state-of-the-art citations, judge-reviewer), each with its own state.}\label{fig:ui-concept}
 \end{figure}
 
 
@@ -318,26 +318,26 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-own-atlas.jpg}
-\caption{State-of-the-art atlas with manuscript citations, as the Graph Atlas tab opens it. (a) The anonymized workspace. (b) This paper's own workspace. The legend at the top lists the families with their number of systems and the link types.}\label{fig:ui-atlas}
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-own-atlas.jpg}
+\caption{State-of-the-art atlas with manuscript citations, as the Graph Atlas tab opens it. (a) The anonymized workspace. (b) This paper's own workspace. Detail of the constellation with the planets' names; the legend above the view, not shown, lists the families with their number of systems and the link types.}\label{fig:ui-atlas}
 \end{figure}
 
 \paragraph{Experiments.} The Experiments tab orders the experimental work as proof of concept, verification and full experiment (Figure~\ref{fig:ui-experiments}). The full experiment starts only after the researcher verifies the proof of concept. In the case, the state-of-the-art citations of the protocol are done, the proof of concept is next, and verification and the full experiment are locked; the tab reports zero proofs of concept with a complete discussion. Below the path, the tab lists the current version of the experimental protocol, with its validation scheme and its fifteen planned experiments.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{Figures/fig-ui-experiments.jpg}
-\caption{Experiments tab. Top: the path from proof of concept to verification and full experiment, with the state of each step. Bottom: the current experimental protocol, its validation scheme and its declared experiments.}\label{fig:ui-experiments}
+\includegraphics[width=\textwidth]{Figures/fig-ui-experiments.jpg}
+\caption{Experiments tab (detail): the path from proof of concept to verification and full experiment, with the state of each step.}\label{fig:ui-experiments}
 \end{figure}
 
 \paragraph{Novelty and findings.} The Novelty and Findings tab carries the novelty gate, the last decision before writing (Figure~\ref{fig:ui-novelty}). Its upper part is the manuscript summary graph, which places topic, problem and contributions, hypotheses, main state-of-the-art works, base and novelty mathematics, experiments, findings and conclusions in columns and draws the links between them. The graph also warns when its inputs have changed since it was written. Its lower part is the decision gate: it records the last decision with its date and actor, the researcher's rationale, and the four exits the researcher can take (approve and proceed to writing, or iterate in experiments, in the proposal, or in plausibility). In the case, the gate is approved, and the rationale states which hypotheses the researcher took as supported and at which level.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\textwidth]{Figures/fig-ui-novelty.jpg}
-\caption{Novelty and Findings tab. Top: the manuscript summary graph from topic to conclusions, with its out-of-date warning. Bottom: the novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
+\includegraphics[width=0.806\textwidth]{Figures/fig-ui-novelty.jpg}
+\caption{Novelty and Findings tab (detail): the novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
 \end{figure}
 
 \paragraph{Sections and history.} The Paper Sections tab lists the ten canonical sections, each with its contract file, its word count, its number of citations, whether it has figures, and its audit state (Figure~\ref{fig:ui-sections-history}a); in the case, all ten are audited. The AI History tab redraws the eleven phases with their gates and counts the decisions taken with the agent (Figure~\ref{fig:ui-sections-history}b). In the case, it counts fifty-five iterations and two decisions still to be taken, one in Phase~4 and one in Phase~5, which matches the two phases the progress view shows in progress.
@@ -345,10 +345,10 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-ai-history.jpg}
-\caption{(a) Paper Sections tab: the canonical sections with their contract files, sizes and audit states. (b) AI History tab: phases, gates and the count of decisions taken with the agent.}\label{fig:ui-sections-history}
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-ai-history.jpg}
+\caption{(a) Paper Sections tab (detail): the first rows of the table of canonical sections, with each section's contract file, word count, citations and figures. (b) AI History tab (detail): the count of decisions taken with the agent and the phases with their gates.}\label{fig:ui-sections-history}
 \end{figure}
 
 \paragraph{Audit and architecture.} The Smith Doctor tab reports the health of the workspace (Figure~\ref{fig:ui-doctor-flow}a). In the case, it finds 99 items in order, 4 absent, 7 to check and no failure; the items to check include a workspace one release behind the installed kit and harness files that have drifted from their generators. The Archify Flow tab draws the framework's own commands, skills and agents and the files they exchange (Figure~\ref{fig:ui-doctor-flow}b), so the stages of Figure~\ref{fig:ui-pipeline} can be traced to the component that runs each one.
@@ -356,10 +356,10 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.56\textwidth]{Figures/fig-ui-archify.jpg}
-\caption{(a) Smith Doctor tab: framework, version and harness checks of the workspace. (b) Archify Flow tab: the framework's commands, skills and agents and the files that pass between them.}\label{fig:ui-doctor-flow}
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-archify.jpg}
+\caption{(a) Smith Doctor tab (detail): the overall state of the workspace checks and the first framework check. (b) Archify Flow tab, detail of the flow diagram: from the novelty screener to the agreed paper type, with the agents, commands and files that pass between them.}\label{fig:ui-doctor-flow}
 \end{figure}
 
 \subsection{Observed state of the workspace}
