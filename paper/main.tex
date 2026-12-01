@@ -53,8 +53,8 @@ The framework comprises three components: (i) agent tutors, judges and approval 
 %% paper-writing block abstract.slot-5 begin sha256=f73f5af926d970bb0c17fb53e6ed2fbca087d3466290c8e7c85259486746cfeb
 The validation is a qualitative concept-and-feasibility case study of the framework's dashboard on two real workspaces, this paper's own and an anonymized experimental study that passed its proof-of-concept and novelty gates, read against four criteria; no rate is measured.
 %% paper-writing block abstract.slot-5 end
-%% paper-writing block abstract.slot-6 begin sha256=ab6606f10fdfdbddffbcca4f426bd0cec101cccb77a9aed55deaeb287acf70f8
-The case shows that the 462 quotes of the paper's atlas and the quotes behind the manuscript's citations are located verbatim in their sources, that each gate decision is recorded with its rationale and date, and that every intermediate state can be opened.
+%% paper-writing block abstract.slot-6 begin sha256=daa58dcb20dfa41ff60c8445455ba5bcd9485d527d22b8b2eeb5394a5a3c1fc2
+The case shows that the 462 quotes of the paper's atlas and the quotes behind the manuscript's citations are located verbatim in their sources, that each gate decision is recorded with its rationale and date, that a tutor turn records its hint, its question and an assessment of the researcher's understanding, and that every intermediate state can be opened.
 %% paper-writing block abstract.slot-6 end
 %% paper-writing block abstract.slot-7 begin sha256=b8e87334c72fe6c68db958fe70ca5d2e1b523b2deccb40c7ef2448690aefa2bc
 Qualitatively, Papersmith places the agents beside the researcher as tutors and teammates in the search for novelty, keeping the researcher's understanding of the concepts and processes at the centre of paper production instead of automating the paper away.
@@ -111,7 +111,7 @@ The remainder of this paper is organized as follows: Section~\ref{sec:related-wo
 Work related to Papersmith falls into five families, which the state-of-the-art pool of Section~\ref{sec:materials-and-methods} groups together with surveys and claim verification. Each family is reviewed below for what it offers the researcher who writes a paper and for where it leaves that researcher.
 %% paper-writing block related-work.rw-preamble end
 
-%% paper-writing block related-work.rw-panorama begin sha256=1ee6c55d84a33388ab650c308c8d7ab9e2cefc80996933824fe248754f50f9f2
+%% paper-writing block related-work.rw-panorama begin sha256=575b38ac3437644d71574be96974527ce6a14dda345290899ca2b15cab50db77
 \subsection{End-to-end research agents}
 The AI Scientist generates ideas, writes code, runs experiments and writes the full manuscript in one automated run \cite{lu2024aiscientist}. Its successor drops the reliance on human-authored code templates, searches over experiments with an agentic tree, and produced the first entirely AI-generated paper accepted at a peer-reviewed workshop \cite{yamada2025aiscientistv2}, and the journal version of this line automates the life cycle from conception to publication, including its own peer review \cite{lu2026endtoend}. CycleResearcher trains open-source models to perform the full cycle of automated research and review \cite{weng2024cycleresearcher}, CodeScientist conducts code-based experiments on machine-generated ideas \cite{jansen2025codescientist}, and AgentRxiv lets agent laboratories upload and retrieve reports from a shared preprint server so that one run builds on another \cite{schmidgall2025agentrxiv}.
 
@@ -120,27 +120,33 @@ Two systems of this family bring the human closer. Agent Laboratory accepts huma
 \subsection{Literature-grounded synthesis and writing}
 PaperQA answers scientific questions by retrieval over full-text papers \cite{lala2023paperqa}, OpenScholar synthesizes citation-backed answers from passages of millions of open-access papers \cite{asai2024openscholar}, and LitLLM applies retrieval-augmented generation to literature reviews \cite{agarwal2024litllm}. STORM models the pre-writing stage by researching a topic from several perspectives and preparing an outline before any text is written \cite{shao2024storm}, and PaperOrchestra turns unconstrained pre-writing materials into submission-ready manuscripts with literature synthesis and generated figures \cite{song2026paperorchestra}.
 
-Two systems carry evidence beyond the writing stage. Paper Pilot defines approval gates across its idea-to-claim pipeline and treats writing as a controlled decision-support process rather than autonomous authorship \cite{jha2026paperpilot}, and ResearchLoop keeps claims, evidence objects and paper bindings as durable project state behind an evidence-gated control plane \cite{xia2026researchloop}. They are the closest prior work to Papersmith on anchoring and gating; neither of them states a tutor that takes the researcher through the concepts and procedures behind the claims.
+Two systems carry evidence beyond the writing stage. Paper Pilot defines eight manuscript-owner approval gates across its idea-to-claim pipeline and treats writing as a controlled decision-support process rather than autonomous authorship \cite{jha2026paperpilot}, and ResearchLoop keeps claims, evidence objects and paper bindings as durable project state behind an evidence-gated control plane \cite{xia2026researchloop}. They are the closest prior work to Papersmith on anchoring and gating; neither of them states a tutor that takes the researcher through the concepts and procedures behind the claims.
 
 \subsection{Multi-agent orchestration}
-MetaGPT encodes standardized operating procedures into an assembly line of specialized roles \cite{hong2023metagpt}, and AutoGen provides conversable agents that combine language models, human inputs and tools \cite{wu2023autogen}. Surveys of agents built on language models describe how such components are composed into autonomous systems \cite{wang2024agentsurvey}. Closer to research, PARNESS uses a thin DAG kernel with a four-field agent contract that decouples scheduling from domain semantics \cite{wang2026parness}, and AutoResearch combines execution validation, citation verification and claim-support auditing \cite{kumar2026autoresearch}. Sibyl-AutoResearch is a file-backed research system that exposes its state, roles, memory, gates and artefact traces for inspection \cite{wang2026sibyl}. These systems decouple and expose the pipeline, and some place gates in it; what they leave open is whether the person who signs the paper learns from it.
+MetaGPT encodes standardized operating procedures into an assembly line of specialized roles \cite{hong2023metagpt}, and AutoGen provides conversable agents that combine language models, human inputs and tools \cite{wu2023autogen}. Surveys of agents built on language models describe how such components are composed into autonomous systems \cite{wang2024agentsurvey}.
+
+Closer to research, PARNESS uses a thin DAG kernel with a four-field agent contract that decouples scheduling from domain semantics \cite{wang2026parness}, and AutoResearch combines execution validation, citation verification and claim-support auditing \cite{kumar2026autoresearch}. Sibyl-AutoResearch is a file-backed research system that exposes its state, roles, memory, gates and artefact traces for inspection \cite{wang2026sibyl}. These systems decouple and expose the pipeline, and some place gates in it; what they leave open is whether the person who signs the paper learns from it.
 
 \subsection{AI for scientific discovery}
-Coscientist designs, plans and performs chemical experiments with tool-augmented language models \cite{boiko2023coscientist}, FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics \cite{romeraparedes2023funsearch}, and SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts \cite{ghafarollahi2024sciagents}. Co-Scientist generates and refines hypotheses with a multi-agent system \cite{gottweis2025coscientist}, and Robin presents itself as the first multi-agent system to automate the key intellectual steps of the scientific process \cite{ghareeb2025robin}. These systems accelerate the discovery itself; how a researcher comes to understand that discovery and write it up lies outside their scope.
+Coscientist designs, plans and performs chemical experiments with tool-augmented language models \cite{boiko2023coscientist}, FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics \cite{romeraparedes2023funsearch}, and SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts \cite{ghafarollahi2024sciagents}.
+
+Co-Scientist generates and refines hypotheses with a multi-agent system \cite{gottweis2025coscientist}, and Robin presents itself as the first multi-agent system to automate the key intellectual steps of the scientific process \cite{ghareeb2025robin}. These systems accelerate the discovery itself; how a researcher comes to understand that discovery and write it up lies outside their scope.
 
 \subsection{Review, evaluation and claim verification}
-Language models already generate scientific feedback on research manuscripts at scale \cite{liang2023feedback}. Benchmarks score agents on replicating published research \cite{starace2025paperbench} and on conducting complete research experiments \cite{kon2025expbench}, and surveys of evaluation concentrate on the finished output of language models \cite{chang2024survey}. On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source \cite{rashkin2023attribution}, claim-level auditability is proposed as a first-class design target for deep research agents \cite{rasheed2026auditability}, CiteLLM discovers references that ground author-drafted claims inside the editor \cite{hong2026citellm}, and the reference entries of publishing agents carry pervasive field-level errors \cite{rao2026bibtex}. A recent survey calls the resulting distance between what research agents report and what can be checked the verification gap \cite{ding2026verificationgap}.
+Language models already generate scientific feedback on research manuscripts at scale \cite{liang2023feedback}. Benchmarks score agents on replicating published research \cite{starace2025paperbench} and on conducting complete research experiments \cite{kon2025expbench}, and surveys of evaluation concentrate on the finished output of language models \cite{chang2024survey}.
+
+On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source \cite{rashkin2023attribution}, claim-level auditability is proposed as a first-class design target for deep research agents \cite{rasheed2026auditability}, CiteLLM discovers references that ground author-drafted claims inside the editor \cite{hong2026citellm}, and the reference entries of publishing agents carry pervasive field-level errors \cite{rao2026bibtex}. A recent survey calls the resulting distance between what research agents report and what can be checked the verification gap \cite{ding2026verificationgap}.
 %% paper-writing block related-work.rw-panorama end
 
 %% paper-writing block related-work.rw-problem-blocks begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block related-work.rw-problem-blocks end
 
-%% paper-writing block related-work.rw-closing begin sha256=48c90606b58822d4f9f50a5a38d9c7f22283bd10349586252c0ee24af7bfe122
+%% paper-writing block related-work.rw-closing begin sha256=dd4f336c079d290a99d70b202e253def6b06efe1e536821cd4904a856b7771ad
 \subsection{Position of this work}
-Across the five families, the human appears as a source of feedback, an approver at gates or an operator of tools. A meta-analysis finds that human--AI combinations do not outperform the better of their parts on average \cite{vaccaro2024humanai}, so how the work is divided matters. Table~\ref{tab:comparison} compares the closest systems on the four criteria of Section~\ref{sec:introduction}, as each system's abstract states them. Anchoring to evidence and inspectable state are already held by Paper Pilot, ResearchLoop and Sibyl-AutoResearch, and approval gates by Paper Pilot and by the decision gates of HLER \cite{zhu2026hler}. Tutoring the researcher through the concepts and procedures is stated by none of them, and it is the criterion on which Papersmith differs.
+Across the five families, the human appears as a source of feedback, an approver at gates or an operator of tools. A meta-analysis finds that human--AI combinations do not outperform the better of their parts on average \cite{vaccaro2024humanai}, so how the work is divided matters. Table~\ref{tab:comparison} compares the closest systems on the four criteria of Section~\ref{sec:introduction}, as each system's abstract states them. Anchoring to evidence and inspectable state are already held by Paper Pilot, ResearchLoop and Sibyl-AutoResearch, and approval gates by Paper Pilot, with eight, and by HLER, whose workflow is bound by three human decision gates \cite{zhu2026hler}. Tutoring the researcher through the concepts and procedures is stated by none of them, and it is the criterion on which Papersmith differs.
 %% paper-writing block related-work.rw-closing end
 
-%% paper-writing block related-work.rw-synthesis-artefact begin sha256=e6e93fb713b8b5e6d24fa9b75c5c88d3729fbea96cf3976179aae5ba4531e59e
+%% paper-writing block related-work.rw-synthesis-artefact begin sha256=291b95cadfb94dd4f6e31e53bc40b74dffff5acc6f71e0f39fafdf7c888ce964
 \begin{table}[!htbp]
 \caption{Closest systems against the four criteria of the introduction, as each system's abstract states them: \checkmark{} stated, $\circ$ partly stated, -- not stated.}\label{tab:comparison}
 \footnotesize
@@ -150,11 +156,11 @@ System & Anchored claims & Decision gates & Tutoring & Inspectable state \\
 \hline
 The AI Scientist \cite{lu2024aiscientist} & -- & -- & -- & -- \\
 Agent Laboratory \cite{schmidgall2025agentlaboratory} & -- & $\circ$ & -- & -- \\
-AutoResearchClaw \cite{liu2026autoresearchclaw} & -- & $\circ$ & -- & -- \\
+AutoResearchClaw \cite{liu2026autoresearchclaw} & $\circ$ & $\circ$ & -- & -- \\
 OpenScholar \cite{asai2024openscholar} & $\circ$ & -- & -- & -- \\
 Paper Pilot \cite{jha2026paperpilot} & \checkmark & \checkmark & -- & $\circ$ \\
 ResearchLoop \cite{xia2026researchloop} & \checkmark & $\circ$ & -- & \checkmark \\
-AutoResearch \cite{kumar2026autoresearch} & $\circ$ & -- & -- & $\circ$ \\
+AutoResearch \cite{kumar2026autoresearch} & $\circ$ & $\circ$ & -- & $\circ$ \\
 Sibyl-AutoResearch \cite{wang2026sibyl} & -- & $\circ$ & -- & \checkmark \\
 HLER \cite{zhu2026hler} & -- & \checkmark & -- & -- \\
 Papersmith (this work) & \checkmark & \checkmark & \checkmark & \checkmark \\
@@ -181,7 +187,7 @@ The verbatim-evidence substrate takes the citation-backed synthesis of retrieval
 Decoupled workspace orchestration takes the decomposition of a complex task into subtasks carried out by specialized agents \cite{hong2023metagpt}. Papersmith applies that decomposition to the paper-production cycle, whose subtasks are decoupled skills coordinated by a command-line orchestrator from idea shaping to manuscript writing, and it keeps the product of every skill as a file in the workspace. Monolithic end-to-end agents run the cycle inside one automated run, while file-backed systems already expose their state \cite{wang2026sibyl}; what Papersmith adds is that the researcher decides at the gates between those states.
 %% paper-writing block materials-and-methods.mm-borrowed-machinery end
 
-%% paper-writing block materials-and-methods.mm-proposal begin sha256=d10d8441a76bc60180b3aaf1c0ed0c9991e33a7224d2f10a98ad63b73edd45a7
+%% paper-writing block materials-and-methods.mm-proposal begin sha256=4306823f1b0f848b3177d553dc49d4333edaebc62b48416b7e4db7f0b630bfae
 Papersmith is the workspace-orchestrated framework for AI-assisted scientific paper production that this paper explains: a scientific paper is built as a set of decoupled, tool-mediated workspaces in which agents work beside the researcher, not inside a single agent session that works in the researcher's place.
 
 \paragraph{Stages of the cycle.} A command-line orchestrator coordinates the decoupled skills, and a dashboard shows their state to the researcher. The cycle opens with idea shaping, in which an idea guide reads the researcher's sources, profile, experience and interests and proposes candidate topics with their evidence, without choosing for the researcher. A plausibility stage scouts the literature through abstracts and discusses the hypothesis against it, and a paper-type advisor relates the accepted idea to a catalogue of paper types, from an applied machine-learning paper to a review, an empirical study or a qualitative study, so that the researcher agrees on the reporting line the paper will follow. Literature ingestion turns the selected references into Markdown and builds the verbatim-evidence atlas. Proposal deliberation then builds the proposal in a fixed order (the central problem and its contributions, the hypotheses, the mathematics), each step locked until the one before it exists, and each agreement published as a revision only when the researcher accepts it.
@@ -196,7 +202,7 @@ The purpose of the framework is that the researcher who signs the paper has deci
 
 \begin{figure}[!htbp]
 \includegraphics[width=\textwidth]{Figures/fig-proposal-overview}
-\caption{Overview of the Papersmith production cycle. Numbered panels mark the contributions: (1) agent tutors, judges and approval gates, with hexagon gates where the agents stop until the researcher decides; (2) the verbatim-evidence substrate built at ingestion; (3) decoupled workspace orchestration. Solid arrows carry the production flow; dashed arrows carry coordination and decisions.}
+\caption{The Papersmith production cycle: (1) agent tutors, judges and approval gates (hexagons: the agents stop until the researcher decides); (2) the verbatim-evidence substrate; (3) decoupled workspace orchestration. Solid arrows: production flow; dashed: coordination and decisions.}
 \label{fig:proposal-overview}
 \end{figure}
 %% paper-writing block materials-and-methods.mm-proposal end
@@ -208,7 +214,7 @@ The purpose of the framework is that the researcher who signs the paper has deci
 %% manual section (outside the paper engine): framework in use, anonymized workspace
 \label{sec:framework-in-use}
 
-The assessment of Section~\ref{sec:results-and-discussion} reads this paper's own workspace; this section shows the framework on a second, real workspace, which only illustrates the stages. The workspace belongs to a physics-informed forecasting study in building energy, and it is described here without author names, title, or submission venue. It is a single case, so it illustrates the stages and their artefacts; it does not evaluate the study it supports. Every screenshot in this section was taken from the dashboard that \texttt{smith ui} serves, run on a copy of that workspace; the study's title, its authors, its target venue and local paths are masked in the captured pages, and nothing else was altered.
+The assessment of Section~\ref{sec:results-and-discussion} reads this paper's own workspace; this section shows the framework on a second, real workspace, which illustrates the stages and provides evidence for the gating and inspectability criteria. The workspace belongs to a physics-informed forecasting study in building energy, and it is described here without author names, title, or submission venue. It is a single case, so it shows the stages, their artefacts and their recorded decisions; it does not evaluate the study it supports. Every screenshot in this section was taken from the framework's dashboard, run on a copy of that workspace; the study's title, its authors, its target venue and local paths are masked in the captured pages, and nothing else was altered.
 
 \subsection{Stages and where they are visible}
 
@@ -222,8 +228,8 @@ The dashboard groups the production cycle into tabs. Table~\ref{tab:framework-st
 Stage & Dashboard tab & Feeding file & Design role \\
 \hline
 Progress & Pipeline and Progress & phase and gate records & shows the status of each phase and gate \\
-Idea and profile & Idea & \nolinkurl{.papersmith/idea_brief.json} & shapes candidate topics before a proposal exists \\
-Paper type & Paper Type & \nolinkurl{.papersmith/paper_type.json} & fixes the reporting line the paper must follow \\
+Idea and profile & Idea & \mbox{\nolinkurl{.papersmith/idea_brief.json}} & shapes candidate topics before a proposal exists \\
+Paper type & Paper Type & \mbox{\nolinkurl{.papersmith/paper_type.json}} & fixes the reporting line the paper must follow \\
 Proposal and model & Concept Map and Model & proposal revision, \mbox{\nolinkurl{model_spec.json}} & exposes contributions, hypotheses and equations as data \\
 Experiments & Experiments & protocol versions, \mbox{\nolinkurl{implementations/*/Results/}} & lists the declared protocol and the proof-of-concept path \\
 Novelty & Novelty and Findings & \mbox{\nolinkurl{novelty_gate.json}}, \mbox{\nolinkurl{manuscript_graph.json}} & records the gate decision and traces topic to conclusions \\
@@ -240,7 +246,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \subsection{A walk through the case, stage by stage}
 
-\paragraph{Progress.} Figure~\ref{fig:ui-pipeline} is the entry view of the dashboard. It lists the active proposal revision, five of six review gates passed, and a compiled manuscript of 32 pages. The stage line shows eight phases passed, two in progress and one pending. The two phases in progress are proposal deliberation (Phase~4) and proof of concept (Phase~5), while the scaffolding, writing, figure and compilation phases that follow them are marked as passed. The board therefore does not draw a straight line: it shows that the proposal kept being revised after the manuscript was first written, and that the proof of concept is still open.
+\paragraph{Progress.} Figure~\ref{fig:ui-pipeline} is the entry view of the dashboard. It lists the active proposal revision, five of six review gates passed, and a compiled manuscript of 32 pages. The stage line shows eight phases passed, two in progress and one pending. The two phases in progress are proposal deliberation (Phase~4) and proof of concept (Phase~5), while the scaffolding, writing, figure and compilation phases that follow them are marked as passed. The board therefore does not draw a straight line: it shows that the proposal kept being revised after the manuscript was first written, and that the proof of concept of the current protocol is still open; Section~\ref{sec:framework-in-use} explains below how an earlier proof of concept was approved.
 
 \begin{figure}[!htbp]
 \centering
@@ -265,6 +271,22 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \centering
 \includegraphics[width=0.85\textwidth]{Figures/fig-ui-concept.jpg}
 \caption{Concept Map and Model tab. The status line of the published revision, the revision's text, and the ordered steps that build the proposal (problem and contributions, hypotheses, mathematics, state-of-the-art citations, judge-reviewer), each with its own state.}\label{fig:ui-concept}
+\end{figure}
+
+
+\paragraph{A tutor turn.} The anonymized workspace holds no tutor session, so Figure~\ref{fig:tutor-turn} shows one recorded turn of the mathematics tutor from a third workspace of the same group, a quantum machine-learning proposal, shown with its owners' consent, translated from Spanish and abridged. The turn records what the dashboard's tutor panel returns each time: a reply with one hint that withholds the answer, one question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty of the proposal, and the next step. Here the researcher has only asked what a term means, so the assessment is at its lowest level and states that there is no evidence of understanding yet.
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}{0.94\textwidth}\small\setstretch{1.0}
+\textbf{Researcher.} Hi, can you explain what DRU is?\\[0.6ex]
+\textbf{Tutor, reply.} DRU means data re-uploading, the central idea of this proposal's circuit. Instead of encoding the input vector $x$ into the qubits once, the circuit re-introduces it in each of the $L$ layers, with trainable blocks in between: $U(x,\theta,\beta)=\prod_{l=1}^{L} W_l(\theta_l)\,S_l(x,\beta_l)$. [\ldots] \emph{Hint, without giving the answer yet:} take one qubit and $L=1$; after $R_y(x)$ the state is $\cos(x/2)|0\rangle+\sin(x/2)|1\rangle$, so any expectation value you measure is built from products of two of these amplitudes.\\[0.6ex]
+\textbf{Tutor, question.} If you upload $x$ twice on the same qubit ($L=2$), which frequencies of $x$ (terms $\cos(kx)$, $\sin(kx)$) can appear in $\langle Z\rangle$ that did not appear with $L=1$?\\[0.6ex]
+\textbf{Assessment.} Level 0, no evidence: ``First turn. The reader only asked [what DRU is]. They have not yet stated or derived anything about the mathematics.'' Gaps: identifying the encoding block and the trainable block as separate parts; connecting the $L$ repetitions of the encoding with the Fourier frequencies available in $\langle Z\rangle$.\\[0.6ex]
+\textbf{Link to the novelty.} The proposal claims that each re-upload of $x$ adds one more frequency, so expressivity grows with $L$ on only four qubits; seeing that one upload gives only frequency 1 is the first half of that argument.\\[0.6ex]
+\textbf{Next step.} Write out the single-qubit circuit with $L=2$ on paper, find the highest frequency $k$ that can appear, and upload a photo of the work.
+\end{minipage}}
+\caption{One recorded turn of the mathematics tutor (third workspace, translated and abridged): reply with a hint, question, assessment of understanding with its gaps, link to the novelty, and next step.}\label{fig:tutor-turn}
 \end{figure}
 
 \paragraph{State-of-the-art atlas.} The Graph Atlas tab draws the state-of-the-art atlas of the workspace (Figure~\ref{fig:ui-atlas}a). Each system is a group of planets, coloured by its family, and the links between systems carry a relation type (extends, supports, contradicts, addresses, shared family, yields). In the case, the atlas holds six families. The tab states that it leaves out none of the references the proposal cites, and that the thirteen references the manuscript cites are drawn only as placeholders, in a family of their own. Figure~\ref{fig:ui-atlas}b shows the same view for this paper's own workspace, which Figure~\ref{fig:atlas} later draws from the same file.
@@ -321,7 +343,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 The workspace records the following artefacts, read directly from its files at the time of this writing.
 
 \begin{itemize}
-\item \textbf{Proposal.} The proposal is at its twenty-second revision and is published. Its graph is rendered beside the revision, so each claim can be traced to a placed system.
+\item \textbf{Proposal.} The latest revision of the proposal is published. Its graph is rendered beside the revision, so each claim can be traced to a placed system.
 \item \textbf{Novelty gate.} The gate is approved. The approval record holds a rationale, with the date and the actor.
 \item \textbf{Protocol.} The experimental protocol exists in twenty-three versions. Each version is kept, so a later version can be compared with an earlier one.
 \item \textbf{Implementations.} Three implementation entries are registered in the workspace, one of them a set of worktrees.
@@ -379,10 +401,10 @@ Figure~\ref{fig:atlas} draws the atlas row of the table. Each pool family forms 
 \end{figure}
 %% paper-writing block results-and-discussion.rd-general-task end
 
-%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=0d5c73fd3e0a0b7a0ccf64db68ce29d7ab73baf67d9955e04c626f13c58b7b4e
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=fd71729f33037c410b5949d389f4596af76298f1ebb09ffcde118769f7880f41
 The general assessment reported what the paper's own workspace holds (Table~\ref{tab:own-workspace}); the reading that follows takes each contribution of Figure~\ref{fig:proposal-overview} against the criteria of Section~\ref{sec:introduction}.
 
-The first contribution (panel~(1)) promised tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new: explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}, collaboration at high-leverage decision points has been favoured over full autonomy \cite{liu2026autoresearchclaw}, and Paper Pilot defines approval gates across its pipeline \cite{jha2026paperpilot}. On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map and the experiments tutor beside the protocol (Figures~\ref{fig:ui-concept} and~\ref{fig:ui-experiments}), and no system in Table~\ref{tab:comparison} states a tutor of this kind. The case shows where tutoring sits, not what it achieves.
+The first contribution (panel~(1)) promised tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new: explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}, collaboration at high-leverage decision points has been favoured over full autonomy \cite{liu2026autoresearchclaw}, and Paper Pilot defines eight manuscript-owner approval gates across its pipeline \cite{jha2026paperpilot}. On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns: a hint that withholds the answer, a question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty, and the next step. No system in Table~\ref{tab:comparison} states a tutor of this kind. The case shows what a tutor turn records, not whether it improves understanding.
 
 The second contribution (panel~(2)) promised that every citation is anchored to a verbatim quote that a deterministic checker locates. On the anchoring criterion, the reading is a count: all 462 atlas quotes are verbatim in their pool abstracts, and each of the 93 citations of this manuscript, counted once per block of text, carries a quote located byte for byte in the ingested full text of its source. Evidence-locked citation rules have already been reported to produce no fabricated citations in a controlled benchmark \cite{jha2026paperpilot}, so anchoring is not novel by itself; its role here is to give the tutors and the gates claims that can be checked. The checker decides that a quote exists in its source, not that the source supports the claim, so the support of each claim is not measured.
 
