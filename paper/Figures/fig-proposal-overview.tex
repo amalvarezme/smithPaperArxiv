@@ -62,12 +62,12 @@
 % ===== contribution 2: the gate panel between novelty gating and execution =====
 \node[panel, below=8mm of nov, minimum width=80mm, minimum height=24mm] (p2) {};
 \node[ps-adac3846] at ($(p2.north west)+(3.5mm,-3.5mm)$) {2};
-\node[titlefont, anchor=west] at ($(p2.north west)+(7.5mm,-3.5mm)$) {\bfseries Tutors, judges and human decision gates}; % node: Tutors, judges and human decision gates
+\node[titlefont, anchor=west] at ($(p2.north west)+(7.5mm,-3.5mm)$) {\bfseries Agent tutors, judges and approval gates}; % node: Tutors, judges and human decision gates
 \node[gate, minimum width=12mm] (p2g) at ($(p2.center)+(0,-1.5mm)$) {gate};
-\node[ps-3953f9dd] at ($(p2.south)+(0,1.5mm)$) {agent stops until the operator decides};
+\node[ps-3953f9dd] at ($(p2.south)+(0,1.5mm)$) {agents stop until the researcher decides};
 
 % ===== row 2: execution, gate, writing, output =====
-\node[stage, below=8mm of p2] (remote) {Remote\\execution};
+\node[stage, below=8mm of p2] (remote) {Experiments\\(proof of concept)};
 \node[stage, left=16mm of remote] (writing) {Manuscript\\writing};
 \node[ps-0b8252b3] (gbr) at ($(writing.east)!0.5!(remote.west)$) {};
 \node[pill, left=6mm of writing] (output) {auditable\\manuscript};
@@ -79,7 +79,7 @@
 \node[ps-c6b6df0a] (abstract) at (8mm,-73mm) {ingested\\abstract};
 \node[ps-c6b6df0a] (quote) at (24.5mm,-73mm) {verbatim\\quote};
 \node[ctx, minimum width=32mm, minimum height=15mm] (atlas) at (52mm,-73mm) {};
-\node[ps-3953f9dd] at ($(atlas.north)+(0,-2.4mm)$) {SOTA atlas};
+\node[ps-3953f9dd] at ($(atlas.north)+(0,-2.4mm)$) {State-of-the-art atlas};
 \foreach \i/\x/\y in {a/-8/0.5, b/-2/1.5, c/5/1, d/9/-2, e/0/-3.5} {
   \node[dot] (d\i) at ($(atlas.center)+(\x mm,\y mm)$) {};
 }
@@ -91,7 +91,7 @@
 
 % ===== legend =====
 \node[ctx, dashed, below=2mm of p1, align=left] (legend)
-  {hexagon gates: operator stops\\ solid arrows: production flow\\ dashed arrows: coordination, decisions};
+  {hexagon gates: researcher decides\\ solid arrows: production flow\\ dashed arrows: coordination, decisions};
 
 % ===== production-flow arrows =====
 \draw[ps-d8f7e9c7] (papers.east) -- (ing.west);

@@ -10,6 +10,6 @@
     "solid arrows",
     "dashed arrows"
   ],
-  "caption": "Overview of the Papersmith production cycle. Papers enter literature ingestion and build the verbatim-evidence SOTA atlas, which grounds proposal deliberation, novelty gating, remote execution and manuscript writing. Numbered panels mark the contributions: (1) verbatim-evidence substrate; (2) tutors, judges and human decision gates, drawn as hexagon gates where the agent stops; and (3) decoupled workspace orchestration. Solid arrows carry the production flow; dashed arrows carry coordination and the operator's decisions.",
+  "caption": "Overview of the Papersmith production cycle. Papers enter literature ingestion and build the verbatim-evidence state-of-the-art atlas, which grounds proposal deliberation, novelty gating, the experiments and manuscript writing. Numbered panels mark the contributions: (1) verbatim-evidence substrate; (2) agent tutors, judges and approval gates, drawn as hexagon gates where the agents stop until the researcher decides; and (3) decoupled workspace orchestration. Solid arrows carry the production flow; dashed arrows carry coordination and the researcher's decisions.",
   "widthFraction": 1.0
 }
