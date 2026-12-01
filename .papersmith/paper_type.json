@@ -147,10 +147,10 @@
  "pool_sha256": "0a9004280a96a4dafc798cae461f18d8c523d9b71a12d3321290f9bc79a574f8",
  "computed_at": "2026-12-01T20:54:34Z",
  "agreed": "qualitative-participatory",
- "agreed_variant": null,
+ "agreed_variant": "experience-report",
  "agreed_by": "Andrés Marino Álvarez-Meza",
- "agreed_at": "2026-12-01T20:54:34Z",
+ "agreed_at": "2026-12-01T21:00:42Z",
  "agreed_idea_sha256": "b76def2804607619a80c884536a1a68bb0dcf249cdd97764a7b64910f17822c4",
- "agreed_rationale": "smith kind set",
+ "agreed_rationale": "A framework paper argued through a qualitative case study of two workspaces, with no experiment of its own.",
  "agreed_stale": false
 }

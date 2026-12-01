@@ -266,9 +266,9 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-paper-type.jpg}
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-paper-type.jpg}
 \caption{Two stages before the proposal. (a) Idea tab: the sixth step, with the draft for plausibility, its prompt gate and the researcher's approval. (b) Paper Type tab: the accepted idea scored against the catalogue of paper types, with the suggested type and the type the researcher agreed to.}\label{fig:ui-idea-type}
 \end{figure}
 
@@ -285,7 +285,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 
 \begin{figure}[!htbp]
 \centering
-\fbox{\begin{minipage}{0.94\textwidth}\small\setstretch{1.0}
+\fbox{\begin{minipage}{0.96\textwidth}\footnotesize\setstretch{1.0}
 \textbf{Researcher.} Hi, can you explain what DRU is?\\[0.6ex]
 \textbf{Tutor, reply.} DRU means data re-uploading, the central idea of this proposal's circuit. Instead of encoding the input vector $x$ into the qubits once, the circuit re-introduces it in each of the $L$ layers, with trainable blocks in between: $U(x,\theta,\beta)=\prod_{l=1}^{L} W_l(\theta_l)\,S_l(x,\beta_l)$. [\ldots] \emph{Hint, without giving the answer yet:} take one qubit and $L=1$; after $R_y(x)$ the state is $\cos(x/2)|0\rangle+\sin(x/2)|1\rangle$, so any expectation value you measure is built from products of two of these amplitudes.\\[0.6ex]
 \textbf{Tutor, question.} If you upload $x$ twice on the same qubit ($L=2$), which frequencies of $x$ (terms $\cos(kx)$, $\sin(kx)$) can appear in $\langle Z\rangle$ that did not appear with $L=1$?\\[0.6ex]
@@ -297,7 +297,7 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \end{figure}
 
 
-\paragraph{Multi-turn tutor threads.} To exercise the tutors beyond one turn, the authors ran both of them on this paper's own workspace through the same tutor module that the dashboard calls, and kept the threads it recorded. The learner's messages in these threads were written by the authors' AI coding agent acting as a learner under the authors' direction, not by a human researcher; the threads therefore test the mechanism (that each turn returns a hint, a question and an assessment, and that the assessment follows the quality of the answers), not human learning. Table~\ref{tab:tutor-threads} summarizes them. The mathematics tutor, working on the proposal's definitions of the unsupported-claim rate and the anchoring predicate, raised its assessment from ``recognizes'' to ``explains'' to ``derives'' as the answers improved, and held it at ``derives'' when the fourth answer still treated a signed difference of two rates as a count. The experiments tutor, working on the significance test of the planned citation-provenance experiment, assessed the design itself at ``controlled'' in both turns and flagged that 22 matched claims leave the confirmatory test with little power, a risk the protocol names without quantifying.
+\paragraph{Multi-turn tutor threads.} To exercise the tutors beyond one turn, the authors ran both of them on this paper's own workspace through the same tutor module that the dashboard calls, and kept the threads it recorded. The learner's messages in these threads were written on 1 December 2026, during the revision of this paper, by the authors' AI coding agent (Claude Opus 5.5) acting as a learner under the authors' direction, not by a human researcher. The agent was asked to answer each question as a learner trying to understand the proposal, starting from a question and correcting itself when the tutor pointed out a gap; the improving trajectory was not scripted, and the error that held the fourth assessment was not planned. The tutor runs on a model of the same family, and the quality of the answers was not rated independently of the tutor. The threads therefore test the mechanism (that each turn returns a hint, a question and an assessment, and that the assessment changes as the answers change), not human learning. Table~\ref{tab:tutor-threads} summarizes them. The mathematics tutor, working on the proposal's definitions of the unsupported-claim rate and the anchoring predicate (stated in the proposal revision, not in this paper), raised its assessment from ``recognizes'' to ``explains'' to ``derives'' as the answers improved, and held it at ``derives'' when the fourth answer still treated a signed difference of two rates as a count. The experiments tutor, working on the significance test of the planned citation-provenance experiment, assessed the design itself at ``controlled'' in both turns and flagged that 22 matched claims leave the confirmatory test with little power, a risk the protocol names without quantifying.
 
 \begin{table}[!htbp]
 \caption{Recorded tutor threads. The level is the tutor's own assessment after each tutor turn: of the learner's understanding for the mathematics tutor, and of the design's maturity for the experiments tutor.}\label{tab:tutor-threads}
@@ -318,9 +318,9 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-own-atlas.jpg}
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-own-atlas.jpg}
 \caption{State-of-the-art atlas with manuscript citations, as the Graph Atlas tab opens it. (a) The anonymized workspace. (b) This paper's own workspace. The legend at the top lists the families with their number of systems and the link types.}\label{fig:ui-atlas}
 \end{figure}
 
@@ -345,9 +345,9 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-ai-history.jpg}
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-ai-history.jpg}
 \caption{(a) Paper Sections tab: the canonical sections with their contract files, sizes and audit states. (b) AI History tab: phases, gates and the count of decisions taken with the agent.}\label{fig:ui-sections-history}
 \end{figure}
 
@@ -356,9 +356,9 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \begin{figure}[!htbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.6\textwidth]{Figures/fig-ui-archify.jpg}
+\includegraphics[width=0.56\textwidth]{Figures/fig-ui-archify.jpg}
 \caption{(a) Smith Doctor tab: framework, version and harness checks of the workspace. (b) Archify Flow tab: the framework's commands, skills and agents and the files that pass between them.}\label{fig:ui-doctor-flow}
 \end{figure}
 
@@ -395,7 +395,7 @@ The case supports the claim that the stages are visible and recorded. It does no
 Figure~\ref{fig:proposal-overview} gives the design that the reading starts from. Panel (1), the tutors, judges and gates, sits between the production stages: there the agents stop and the researcher decides before the next stage opens. Panel (2), the verbatim-evidence substrate, sits at literature ingestion: a prior system enters the atlas only together with the verbatim quote of its abstract, so each planet can be checked against its source. Panel (3), decoupled workspace orchestration, shows the stages as separate workspaces that the command-line orchestrator coordinates, which keeps each intermediate state inspectable. The figure states what each mechanism is designed to do; it reports no measurement.
 %% paper-writing block results-and-discussion.rd-illustrative end
 
-%% paper-writing block results-and-discussion.rd-general-task begin sha256=db1b3ed291a753d26c1610bd775e8c840c927f424ea59e0dfc17b36b3d542a47
+%% paper-writing block results-and-discussion.rd-general-task begin sha256=4be31a4b8659f493d4c2d43f0892f5394c39ba1bbe09560c90f6f1ebc02fb742
 % Manual text, outside the paper engine: the observed values are read from the workspace files
 % (guidance/case-workspaces/case-workspaces/case-workspaces.md records them with the checker output).
 Table~\ref{tab:own-workspace} reports the observed state of this paper's own workspace, read from its files at the time of writing. The general assessment names no metric, because this qualitative paper runs no experiment of its own: each entry is a state or a count taken from a file, and each can be checked against the file it comes from. The atlas row is consistent with the design of the verbatim-evidence substrate, as its checker finds every quote verbatim in its pool abstract, and the novelty row suggests that a gate leaves a recorded decision rather than a score.
@@ -411,7 +411,7 @@ Literature pool & \texttt{sota-pool/candidates.json} & 54 references with verbat
 Atlas & \texttt{sota-pool/atlas.json} & 43 systems, 462 planets and 59 links; the checker finds every quote verbatim in its pool abstract \\
 Proposal & latest proposal revision & published, with its graph rendered beside it \\
 Novelty gate & \texttt{novelty\_gate.json} & approved by the researcher with its rationale; the gate that applies to this qualitative paper, before manuscript writing \\
-Experiments & runs ledger & none: a qualitative paper has no experimental stage; the experimental path is shown on the anonymized workspace \\
+Experiments & runs ledger & none: no experiment was run; a planned citation-provenance protocol exists and is out of scope, and the experimental path is shown on the anonymized workspace \\
 \hline
 \end{tabular}
 \end{table}
@@ -425,10 +425,10 @@ Figure~\ref{fig:atlas} draws the atlas row of the table. Each pool family forms 
 \end{figure}
 %% paper-writing block results-and-discussion.rd-general-task end
 
-%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=0803aeaf680ed0e5659ebcc85b4fb6bf8553fc8ec356d8c46f83ffc1e1e538c9
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=17d7c4b20e73c3371eecb38eec92efc4df515b1d1998bf807f27b68d1162d400
 The general assessment reported what the paper's own workspace holds (Table~\ref{tab:own-workspace}); the reading that follows takes each contribution of Figure~\ref{fig:proposal-overview} against the criteria of Section~\ref{sec:introduction}.
 
-The first contribution (panel~(1)) promised tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new: explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}, collaboration at high-leverage decision points has been favoured over full autonomy \cite{liu2026autoresearchclaw}, and Paper Pilot defines eight manuscript-owner approval gates across its pipeline \cite{jha2026paperpilot}. On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns: a hint that withholds the answer, a question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty, and the next step. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively (Table~\ref{tab:tutor-threads}), one tutor turn comes from a human researcher, and two multi-turn threads on this paper's own workspace, with an AI agent as the disclosed learner, show the mathematics tutor raising its assessment from level 1 to level 3 as the answers improved and the experiments tutor assessing the maturity of a design. The case therefore shows that the tutors run, record and respond to the quality of the answers, not that tutoring improves a human researcher's understanding.
+The first contribution (panel~(1)) promised tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new: explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}, collaboration at high-leverage decision points has been favoured over full autonomy \cite{liu2026autoresearchclaw}, and Paper Pilot defines eight manuscript-owner approval gates across its pipeline \cite{jha2026paperpilot}. On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns: a hint that withholds the answer, a question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty, and the next step. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively (Table~\ref{tab:tutor-threads}), one tutor turn comes from a human researcher, and two multi-turn threads on this paper's own workspace, with an AI agent as the disclosed learner, show the mathematics tutor raising its assessment from level 1 to level 3 as the answers changed and the experiments tutor assessing the maturity of a design. Human use is the weaker record: across the nine Papersmith workspaces of the group stored on the corresponding author's machine, human researchers produced a single tutor turn (on 30 October 2026, later copied into a second workspace), at level 0, and no experiments-tutor turn. The tutors are optional panels that no gate requires, and the likely lesson is that a tutor that nothing asks for goes unused; tying a recorded assessment to the gate it precedes is the design change this experience suggests. The case therefore shows that the tutors run, record and change their assessment as the answers change, not that tutoring improves a human researcher's understanding.
 
 The second contribution (panel~(2)) promised that every citation is anchored to a verbatim quote that a deterministic checker locates. On the anchoring criterion, the reading is a count: all 462 atlas quotes are verbatim in their pool abstracts, and each of the 96 citations of this manuscript, counted once per block of text, carries a quote located byte for byte in the ingested full text of its source. Evidence-locked citation rules have already been reported to produce no fabricated citations in a controlled benchmark \cite{jha2026paperpilot}, so anchoring is not novel by itself; its role here is to give the tutors and the gates claims that can be checked. The checker decides that a quote exists in its source, not that the source supports the claim, so the support of each claim is not measured.
 
@@ -447,8 +447,10 @@ Although the stages of the framework follow a fixed order and each stage's statu
 The production cycle is a predefined decomposition into fixed stages, so a research step that the decomposition does not name has no stage of its own, and the paper cannot claim that the cycle covers it; as in assembly-line decompositions, assigning roles and stages in advance makes each step auditable but leaves no place for an unforeseen action \cite{hong2023metagpt}. The ingestion stage reads a pool of abstracts and the full texts of the cited references, whereas retrieval-augmented systems search corpora of millions of papers \cite{asai2024openscholar}, so the atlas can miss prior work that the pool did not reach. This paper's own study runs no experiment, which keeps every statement tied to artefacts a reader can open, but it also means that the experimental stages and gates are illustrated on one workspace rather than tested across many, while benchmarks already evaluate agents on complete research experiments \cite{kon2025expbench}. The gates bind the dashboard but not a terminal command, so an agent or a command can still write an artefact of a locked phase; the claim of the first contribution is therefore bounded to the researcher's interface, whereas decision architectures in which human gates bind the whole workflow already exist \cite{zhu2026hler}.
 %% paper-writing block limitations.lim-proposal-items end
 
-%% paper-writing block limitations.lim-validation-items begin sha256=30aafaaba84fcc42ef61377f33f1304d77cf98cd7dfd497ba66d5bc3679ee9b0
+%% paper-writing block limitations.lim-validation-items begin sha256=892a9a9d9d208bcad184cd7e7bc44a745652aee09a638513ff99adc5ae78384d
 Three decisions in the case study bound what its assessment can establish. First, the case reads two workspaces, so it cannot assert how the framework behaves on workspaces it never produced; benchmarks that grade agents on large externally sourced task populations \cite{starace2025paperbench} show the scale that such a claim would need. Second, the judgment of whether a claim is supported rests with the authors: a deterministic checker makes every verdict repeatable, yet it decides only that a quote exists in its source, and even the work that defined citation recall and precision leaves a deeper human analysis of citation accuracy to future work \cite{asai2024openscholar}. Third, the case is read at a single snapshot of each workspace, and evaluations of language-model output are known to vary between readings \cite{chang2024survey}, so no claim is made that the reading would reproduce over time.
+
+The position of the authors also shapes the reading. They developed Papersmith, chose the workspaces the case reads, scored the cells of Table~\ref{tab:comparison} from the abstracts, directed the AI learner of the tutor threads and judged the outcome. Table~\ref{tab:comparison} was scored by a single reader and checked by the final-judge agent, which corrected two cells; no second human coder scored it independently. Every artefact the case cites can be reopened, but the interpretation of those artefacts is the authors' own.
 %% paper-writing block limitations.lim-validation-items end
 
 %% paper-writing block limitations.lim-failure-mode begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -459,8 +461,8 @@ Papersmith also carries risks beyond its technical limits. Cheaper production of
 %% paper-writing block limitations.lim-closing end
 
 \section{Conclusions}\label{sec:conclusions}
-%% paper-writing block conclusions.concl-block-1 begin sha256=36c6391eba7396b24430b47447b51b1d0b990cb7724a804b55c1ad7893ba7b39
-This work introduced Papersmith, a framework that supports the researcher throughout the construction of a scientific paper instead of producing the paper in the researcher's place. Its production cycle rests on three contributions. Agent tutors, judges and approval gates build the researcher's understanding of the concepts, the mathematics and the experiments, criticize each artefact, and hold each decisive step for the researcher. The verbatim-evidence substrate gives every citation a quote that a deterministic checker locates in its source. Decoupled workspace orchestration runs every skill of the cycle, the experiments included, as a separate workspace. What distinguishes the framework is the tutoring: novelty is pursued as a team, and every turn of the work is decided by a researcher who was helped to understand it.
+%% paper-writing block conclusions.concl-block-1 begin sha256=563e4ed426bfb16bc5fe2beb085711e87673838fde5242b59f1267cfa464d3d1
+This work introduced Papersmith, a framework that supports the researcher throughout the construction of a scientific paper instead of producing the paper in the researcher's place. Its production cycle rests on three contributions. Agent tutors, judges and approval gates are designed to build the researcher's understanding of the concepts, the mathematics and the experiments, to criticize each artefact, and to hold each decisive step for the researcher. The verbatim-evidence substrate gives every citation a quote that a deterministic checker locates in its source. Decoupled workspace orchestration runs every skill of the cycle, the experiments included, as a separate workspace. What distinguishes the framework is the tutoring: its aim is that novelty be pursued as a team and that every turn of the work be decided by a researcher who was helped to understand it, an aim that this paper describes and does not yet measure.
 %% paper-writing block conclusions.concl-block-1 end
 
 %% paper-writing block conclusions.concl-block-2 begin sha256=b706e862336ea25c82caf8e370ae3a4574e8fae1f634e3389cc61609d4754ed8
@@ -472,8 +474,8 @@ The second finding concerns anchoring. The atlas and the citations of this manus
 The third finding concerns the decoupled workspace. Each stage leaves a file that can be opened, which answers the traces gap reported for runnable research agents. File-backed state is shared with the closest prior work, and the coverage of the full cycle by decoupled skills remains an argument rather than a measurement.
 %% paper-writing block conclusions.concl-block-2 end
 
-%% paper-writing block conclusions.concl-block-3 begin sha256=3fd2f9838cf0b0783e330991bb5cc1b2a4419445f56cdbbd3f5ce90b88accbb8
-For the researcher who writes the paper, the consequence is that each intermediate artefact can be audited while the manuscript is written, and that each decision was taken by the researcher with a tutor at hand. The paper that results is one its authors can defend, because they built it rather than received it.
+%% paper-writing block conclusions.concl-block-3 begin sha256=ffa79bec27f3c977881700aee5586f290bcaef00ec795c2d0243a05d0df9cd35
+For the researcher who writes the paper, the design means that each intermediate artefact can be audited while the manuscript is written and that a tutor is available at each decision. Whether researchers use the tutors, and whether the papers that result are ones their authors can better defend, is what the measured study proposed below must establish.
 %% paper-writing block conclusions.concl-block-3 end
 
 %% paper-writing block conclusions.concl-block-4 begin sha256=afc80a68d8f65a9b1a09da57063c11f5a4ec95bbe19791db93fdcc34195973af
@@ -508,9 +510,9 @@ Future work follows from the stated limitations. A first direction extends the i
 %% paper-writing block back-matter.bm-informed-consent begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block back-matter.bm-informed-consent end
 
-%% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=1dbe83ef97f901e692f720a95e01e024e19bc3f44b1cc62ef47386a7028a1469
+%% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=f0f6fcd66c94b73127446c1b2b8011dcf19d1e3e17a77104fa1fc1bf1eb9bfb3
 
-\textbf{Conflicts of Interest:} The authors declare no conflicts of interest.
+\textbf{Conflicts of Interest:} The authors developed Papersmith, the framework this paper describes and assesses. They declare no other conflicts of interest.
 %% paper-writing block back-matter.bm-conflicts-of-interest end
 
 %% paper-writing block back-matter.bm-acknowledgments begin sha256=c21bc00349c7ca6ee1fff66b9e362b1a312a6c19c6f1b2a5dd03591b9ee0cdbc
@@ -534,7 +536,7 @@ Future work follows from the stated limitations. A first direction extends the i
 \textbf{Declaration on the use of AI:} During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework (\url{https://github.com/LIAUNAL/papersmith-ai}) and run in the antigravity and pi harnesses, to deliberate the research proposal and to record the researcher declarations of this paper. The framework release used was papersmith version 0.74.0. The authors reviewed and edited all generated content and take full responsibility for the content of this publication.
 %% paper-writing block back-matter.bm-ai-use-declaration end
 
-\begingroup\small\singlespacing
+\begingroup\footnotesize\singlespacing
 \bibliographystyle{unsrtnat-keepcase}
 \bibliography{refs}
 \endgroup
