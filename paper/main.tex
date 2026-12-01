@@ -8,6 +8,7 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{caption}
 \usepackage[numbers,sort&compress,square]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
@@ -111,44 +112,25 @@ The remainder of this paper is organized as follows: Section~\ref{sec:related-wo
 Work related to Papersmith falls into six families, which the state-of-the-art pool of Section~\ref{sec:materials-and-methods} groups together with surveys and claim verification. Each family is reviewed below for what it offers the researcher who writes a paper and for where it leaves that researcher.
 %% paper-writing block related-work.rw-preamble end
 
-%% paper-writing block related-work.rw-panorama begin sha256=52dc963c45b84ca43146b6327f99b17ad85f64ec73bcab0fef4b764014e31894
-\subsection{End-to-end research agents}
-The AI Scientist generates ideas, writes code, runs experiments and writes the full manuscript in one automated run \cite{lu2024aiscientist}. Its successor drops the reliance on human-authored code templates, searches over experiments with an agentic tree, and produced the first entirely AI-generated paper accepted at a peer-reviewed workshop \cite{yamada2025aiscientistv2}, and the journal version of this line automates the life cycle from conception to publication, including its own peer review \cite{lu2026endtoend}. CycleResearcher trains open-source models to perform the full cycle of automated research and review \cite{weng2024cycleresearcher}, CodeScientist conducts code-based experiments on machine-generated ideas \cite{jansen2025codescientist}, and AgentRxiv lets agent laboratories upload and retrieve reports from a shared preprint server so that one run builds on another \cite{schmidgall2025agentrxiv}.
+%% paper-writing block related-work.rw-panorama begin sha256=8caa3ecccf491999a3fdab97bcd0f44d7f83c827a0bd1210a610499050202b2f
+The most visible family automates research from end to end. The AI Scientist generates ideas, writes code, runs experiments and writes the full manuscript in one automated run \cite{lu2024aiscientist}. Its successor drops the reliance on human-authored code templates, searches over experiments with an agentic tree, and produced the first entirely AI-generated paper accepted at a peer-reviewed workshop \cite{yamada2025aiscientistv2}, and the journal version of this line automates the life cycle from conception to publication, including its own peer review \cite{lu2026endtoend}. CycleResearcher trains open-source models to perform the full cycle of automated research and review \cite{weng2024cycleresearcher}, CodeScientist conducts code-based experiments on machine-generated ideas \cite{jansen2025codescientist}, and AgentRxiv lets agent laboratories upload and retrieve reports from a shared preprint server so that one run builds on another \cite{schmidgall2025agentrxiv}. Two systems of this family bring the human closer. Agent Laboratory accepts human feedback at each stage and reports that this feedback improves research quality \cite{schmidgall2025agentlaboratory}, and AutoResearchClaw favours collaboration at high-leverage decision points over full autonomy \cite{liu2026autoresearchclaw}. In both, the manuscript remains the output of the run, and the human is a source of feedback rather than someone the system is built to teach.
 
-Two systems of this family bring the human closer. Agent Laboratory accepts human feedback at each stage and reports that this feedback improves research quality \cite{schmidgall2025agentlaboratory}, and AutoResearchClaw favours collaboration at high-leverage decision points over full autonomy \cite{liu2026autoresearchclaw}. In both, the manuscript remains the output of the run, and the human is a source of feedback rather than someone the system is built to teach.
+Where these agents produce the manuscript in a single run, a second family grounds the writing in the literature it cites. PaperQA answers scientific questions by retrieval over full-text papers \cite{lala2023paperqa}, and OpenScholar synthesizes citation-backed answers from passages of millions of open-access papers \cite{asai2024openscholar}. STORM models the pre-writing stage by researching a topic from several perspectives and preparing an outline before any text is written \cite{shao2024storm}, and PaperOrchestra turns unconstrained pre-writing materials into submission-ready manuscripts with literature synthesis and generated figures \cite{song2026paperorchestra}. Two systems carry evidence beyond the writing stage. Paper Pilot defines eight manuscript-owner approval gates across its idea-to-claim pipeline and treats writing as a controlled decision-support process rather than autonomous authorship \cite{jha2026paperpilot}, and ResearchLoop keeps claims, evidence objects and paper bindings as durable project state behind an evidence-gated control plane \cite{xia2026researchloop}. They are the closest prior work to Papersmith on anchoring and gating; neither of them states a tutor that takes the researcher through the concepts and procedures behind the claims.
 
-\subsection{Literature-grounded synthesis and writing}
-PaperQA answers scientific questions by retrieval over full-text papers \cite{lala2023paperqa}, and OpenScholar synthesizes citation-backed answers from passages of millions of open-access papers \cite{asai2024openscholar}. STORM models the pre-writing stage by researching a topic from several perspectives and preparing an outline before any text is written \cite{shao2024storm}, and PaperOrchestra turns unconstrained pre-writing materials into submission-ready manuscripts with literature synthesis and generated figures \cite{song2026paperorchestra}.
+Anchoring and gating also depend on how the agents of a pipeline are coordinated, which is the concern of a third family, general multi-agent orchestration. MetaGPT encodes standardized operating procedures into an assembly line of specialized roles \cite{hong2023metagpt}, and AutoGen provides conversable agents that combine language models, human inputs and tools \cite{wu2023autogen}. Closer to research, PARNESS uses a thin DAG kernel with a four-field agent contract that decouples scheduling from domain semantics \cite{wang2026parness}, and AutoResearch combines execution validation, citation verification and claim-support auditing \cite{kumar2026autoresearch}. Sibyl-AutoResearch is a file-backed research system that exposes its state, roles, memory, gates and artefact traces for inspection \cite{wang2026sibyl}. These systems decouple and expose the pipeline, and some place gates in it; what they leave open is whether the person who signs the paper learns from it.
 
-Two systems carry evidence beyond the writing stage. Paper Pilot defines eight manuscript-owner approval gates across its idea-to-claim pipeline and treats writing as a controlled decision-support process rather than autonomous authorship \cite{jha2026paperpilot}, and ResearchLoop keeps claims, evidence objects and paper bindings as durable project state behind an evidence-gated control plane \cite{xia2026researchloop}. They are the closest prior work to Papersmith on anchoring and gating; neither of them states a tutor that takes the researcher through the concepts and procedures behind the claims.
+The question of what the researcher learns returns, from the opposite end, in a fourth family that puts agents to work on the discovery itself rather than on its write-up. Coscientist designs, plans and performs chemical experiments with tool-augmented language models \cite{boiko2023coscientist}, FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics \cite{romeraparedes2023funsearch}, and SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts \cite{ghafarollahi2024sciagents}. Co-Scientist generates and refines hypotheses with a multi-agent system \cite{gottweis2025coscientist}, and Robin presents itself as the first multi-agent system to automate the key intellectual steps of the scientific process \cite{ghareeb2025robin}. These systems accelerate the discovery itself; how a researcher comes to understand that discovery and write it up lies outside their scope.
 
-\subsection{Multi-agent orchestration}
-MetaGPT encodes standardized operating procedures into an assembly line of specialized roles \cite{hong2023metagpt}, and AutoGen provides conversable agents that combine language models, human inputs and tools \cite{wu2023autogen}.
-
-Closer to research, PARNESS uses a thin DAG kernel with a four-field agent contract that decouples scheduling from domain semantics \cite{wang2026parness}, and AutoResearch combines execution validation, citation verification and claim-support auditing \cite{kumar2026autoresearch}. Sibyl-AutoResearch is a file-backed research system that exposes its state, roles, memory, gates and artefact traces for inspection \cite{wang2026sibyl}. These systems decouple and expose the pipeline, and some place gates in it; what they leave open is whether the person who signs the paper learns from it.
-
-\subsection{AI for scientific discovery}
-Coscientist designs, plans and performs chemical experiments with tool-augmented language models \cite{boiko2023coscientist}, FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics \cite{romeraparedes2023funsearch}, and SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts \cite{ghafarollahi2024sciagents}.
-
-Co-Scientist generates and refines hypotheses with a multi-agent system \cite{gottweis2025coscientist}, and Robin presents itself as the first multi-agent system to automate the key intellectual steps of the scientific process \cite{ghareeb2025robin}. These systems accelerate the discovery itself; how a researcher comes to understand that discovery and write it up lies outside their scope.
-
-\subsection{Review, evaluation and claim verification}
-Language models already generate scientific feedback on research manuscripts at scale \cite{liang2023feedback}. Benchmarks score agents on replicating published research \cite{starace2025paperbench} and on conducting complete research experiments \cite{kon2025expbench}, and surveys of evaluation concentrate on the finished output of language models \cite{chang2024survey}.
-
-On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source \cite{rashkin2023attribution}, claim-level auditability is proposed as a first-class design target for deep research agents \cite{rasheed2026auditability}, CiteLLM discovers references that ground author-drafted claims inside the editor \cite{hong2026citellm}, and the reference entries of publishing agents carry pervasive field-level errors \cite{rao2026bibtex}. A recent survey calls the resulting distance between what research agents report and what can be checked the verification gap \cite{ding2026verificationgap}.
+Whatever system produces the research, its output still has to be judged, and a fifth family reviews, evaluates and verifies it. Language models already generate scientific feedback on research manuscripts at scale \cite{liang2023feedback}. Benchmarks score agents on replicating published research \cite{starace2025paperbench} and on conducting complete research experiments \cite{kon2025expbench}, and surveys of evaluation concentrate on the finished output of language models \cite{chang2024survey}. On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source \cite{rashkin2023attribution}, claim-level auditability is proposed as a first-class design target for deep research agents \cite{rasheed2026auditability}, CiteLLM discovers references that ground author-drafted claims inside the editor \cite{hong2026citellm}, and the reference entries of publishing agents carry pervasive field-level errors \cite{rao2026bibtex}. A recent survey calls the resulting distance between what research agents report and what can be checked the verification gap \cite{ding2026verificationgap}.
 %% paper-writing block related-work.rw-panorama end
 
 %% paper-writing block related-work.rw-problem-blocks begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block related-work.rw-problem-blocks end
 
-%% paper-writing block related-work.rw-closing begin sha256=f9368a3f0906f0a5c6cd7d5397744946d2b1cdfac47a5a227858d49b9f8ea11c
-\subsection{Research mentoring and writing tutors}
-A sixth family coaches the researcher directly. METIS is a tool-augmented, stage-aware mentor with literature search, curated guidelines, methodology checks and memory, built to move undergraduates from an idea to a paper and evaluated in multi-turn tutoring sessions \cite{kumar2026metis}. PaperMentor delivers actionable suggestions as inline comments in the editor while leaving the writing entirely to the human author \cite{liu2026papermentor}.
+%% paper-writing block related-work.rw-closing begin sha256=02e5c77d9fdbb84bd9ddef98bfc8797a7829e00da70e6b912aa710761d3bb83f
+That gap concerns what the agents report; a sixth family turns instead to the researcher and coaches that person directly. METIS is a tool-augmented, stage-aware mentor with literature search, curated guidelines, methodology checks and memory, built to move undergraduates from an idea to a paper and evaluated in multi-turn tutoring sessions \cite{kumar2026metis}. PaperMentor delivers actionable suggestions as inline comments in the editor while leaving the writing entirely to the human author \cite{liu2026papermentor}. Both share the stance of Papersmith that the human should do the work and learn from it. They differ in what they tutor and in what they record: they coach the writing and the methodology of a paper, while Papersmith tutors the mathematics and the experiments behind its novelty, records at each turn an assessment (of the researcher's understanding in the mathematics tutor, of the maturity of the design in the experiments tutor), and places that tutoring beside approval gates that hold each decision.
 
-Both share the stance of Papersmith that the human should do the work and learn from it. They differ in what they tutor and in what they record: they coach the writing and the methodology of a paper, while Papersmith tutors the mathematics and the experiments behind its novelty, records at each turn an assessment (of the researcher's understanding in the mathematics tutor, of the maturity of the design in the experiments tutor), and places that tutoring beside approval gates that hold each decision.
-
-\subsection{Position of this work}
-Across the six families, the human appears as a source of feedback, an approver at gates or an operator of tools. A meta-analysis finds that human--AI combinations do not outperform the better of their parts on average \cite{vaccaro2024humanai}, so how the work is divided matters. Table~\ref{tab:comparison} compares the closest systems on the four criteria of Section~\ref{sec:introduction}, as each system's abstract states them. Anchoring to evidence and inspectable state are already held by Paper Pilot, ResearchLoop and Sibyl-AutoResearch, and approval gates by Paper Pilot, with eight, and by HLER, whose workflow is bound by three human decision gates \cite{zhu2026hler}. Tutoring is stated by METIS and PaperMentor for the writing and the methodology of a paper; tutoring the mathematics and the experiments with a recorded assessment at each turn, beside approval gates, is stated by none of them, and it is the criterion on which Papersmith differs.
+Across the six families, then, the human appears as a source of feedback, an approver at gates or an operator of tools. A meta-analysis finds that human--AI combinations do not outperform the better of their parts on average \cite{vaccaro2024humanai}, so how the work is divided matters. Table~\ref{tab:comparison} compares the closest systems on the four criteria of Section~\ref{sec:introduction}, as each system's abstract states them. Anchoring to evidence and inspectable state are already held by Paper Pilot, ResearchLoop and Sibyl-AutoResearch, and approval gates by Paper Pilot, with eight, and by HLER, whose workflow is bound by three human decision gates \cite{zhu2026hler}. Tutoring is stated by METIS and PaperMentor for the writing and the methodology of a paper; tutoring the mathematics and the experiments with a recorded assessment at each turn, beside approval gates, is stated by none of them, and it is the criterion on which Papersmith differs.
 %% paper-writing block related-work.rw-closing end
 
 %% paper-writing block related-work.rw-synthesis-artefact begin sha256=c63c6455f33aa299ad8844bdf24ea91487c3f47922ab71d3e51a13cb04bebf3b
@@ -351,15 +333,41 @@ This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled 
 \caption{(a) Paper Sections tab (detail): the first rows of the table of canonical sections, with each section's contract file, word count, citations and figures. (b) AI History tab (detail): the count of decisions taken with the agent and the phases with their gates.}\label{fig:ui-sections-history}
 \end{figure}
 
-\paragraph{Audit and architecture.} The Smith Doctor tab reports the health of the workspace (Figure~\ref{fig:ui-doctor-flow}a). In the case, it finds 99 items in order, 4 absent, 7 to check and no failure; the items to check include a workspace one release behind the installed kit and harness files that have drifted from their generators. The Archify Flow tab draws the framework's own commands, skills and agents and the files they exchange (Figure~\ref{fig:ui-doctor-flow}b), so the stages of Figure~\ref{fig:ui-pipeline} can be traced to the component that runs each one.
+\paragraph{Audit and architecture.} The Smith Doctor tab reports the health of the workspace (Figure~\ref{fig:ui-doctor}). In the case, it finds 99 items in order, 4 absent, 7 to check and no failure; the items to check include a workspace one release behind the installed kit and harness files that have drifted from their generators. The Archify Flow tab draws the framework's own commands, skills and agents and the files they exchange (Figure~\ref{fig:ui-archify}, which shows every phase of the diagram in six parts), so the stages of Figure~\ref{fig:ui-pipeline} can be traced to the component that runs each one.
 
 \begin{figure}[!htbp]
 \centering
-\textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.728\textwidth]{Figures/fig-ui-doctor.jpg}\\[1.5ex]
-\textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.728\textwidth]{Figures/fig-ui-archify.jpg}
-\caption{(a) Smith Doctor tab (detail): the overall state of the workspace checks and the first framework check. (b) Archify Flow tab, detail of the flow diagram: from the novelty screener to the agreed paper type, with the agents, commands and files that pass between them.}\label{fig:ui-doctor-flow}
+\includegraphics[width=0.728\textwidth]{Figures/fig-ui-doctor.jpg}
+\caption{Smith Doctor tab (detail): the overall state of the workspace checks and the first framework check.}\label{fig:ui-doctor}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\textbf{(a)} Phases 1--3: harness, idea shaping, plausibility and paper type, ingestion\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-archify-a.jpg}\\[1.5ex]
+\textbf{(b)} Phase 4: proposal deliberation and the ordered proposal steps\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-archify-b.jpg}
+\caption{Archify Flow tab: the framework's commands, skills, agents and files, phase by phase (parts a--f). Each box is a command, a subagent, an artefact on disk, a human gate, a CLI step or part of the harness, as the legend at the end of part f decodes; arrows show what passes between them.}\label{fig:ui-archify}
+\end{figure}
+
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+\textbf{(c)} Phase 5: protocol, datasets, replication, proof of concept and its verification, full experiments, credentials, remote launch and findings\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-archify-c.jpg}\\[1.5ex]
+\textbf{(d)} Phases 6--7: scaffolding and declarations\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-archify-d.jpg}
+\caption{Archify Flow tab (continued): parts c and d.}
+\end{figure}
+
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+\textbf{(e)} Phases 8--9: writing, figures and grounding\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-archify-e.jpg}\\[1.5ex]
+\textbf{(f)} Phases 10--11: paper, journal choice and translation, audit, and the legend of the diagram\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-archify-f.jpg}
+\caption{Archify Flow tab (continued): parts e and f.}
 \end{figure}
 
 \subsection{Observed state of the workspace}
