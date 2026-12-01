@@ -1,0 +1,156 @@
+{
+ "scores": [
+  {
+   "type": "applied-ai",
+   "status": "available",
+   "line": "experimental",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "machine learning",
+    "deep learning",
+    "architecture",
+    "transformer",
+    "outperform",
+    "algorithm",
+    "baseline",
+    "network",
+    "propos",
+    "neural",
+    "model"
+   ],
+   "variant": null
+  },
+  {
+   "type": "review",
+   "status": "available",
+   "line": "review",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "state of the art",
+    "meta-analysis",
+    "literature",
+    "systematic",
+    "survey of",
+    "review"
+   ],
+   "variant": null
+  },
+  {
+   "type": "observational-measurement",
+   "status": "available",
+   "line": "observational-measurement",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "multidimensional",
+    "prediction",
+    "validation",
+    "population",
+    "regression",
+    "accuracy",
+    "ranking",
+    "survey",
+    "cohort",
+    "policy",
+    "index"
+   ],
+   "variant": null
+  },
+  {
+   "type": "experiment-intervention",
+   "status": "available",
+   "line": "experiment-intervention",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "intervention",
+    "treatment",
+    "plots",
+    "trial"
+   ],
+   "variant": "human-trial"
+  },
+  {
+   "type": "qualitative-participatory",
+   "status": "available",
+   "line": "qualitative-participatory",
+   "score": 100,
+   "raw": 3.0,
+   "matched": [
+    "qualitative",
+    "case study"
+   ],
+   "pool_matched": [
+    "practice guideline",
+    "qualitative",
+    "case study",
+    "workshop",
+    "scenario"
+   ],
+   "variant": "qualitative-mixed"
+  },
+  {
+   "type": "hardware",
+   "status": "available",
+   "line": "hardware",
+   "score": 25,
+   "raw": 0.75,
+   "matched": [],
+   "pool_matched": [
+    "instrument",
+    "prototype",
+    "embedded"
+   ],
+   "variant": null
+  },
+  {
+   "type": "lab-simulation",
+   "status": "available",
+   "line": "lab-simulation",
+   "score": 17,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "simulation",
+    "synthesis"
+   ],
+   "variant": null
+  },
+  {
+   "type": "data-resource",
+   "status": "available",
+   "line": "data-resource",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "repository",
+    "annotation",
+    "challenge",
+    "benchmark",
+    "database",
+    "dataset",
+    "corpus"
+   ],
+   "variant": null
+  }
+ ],
+ "suggested": "qualitative-participatory",
+ "confidence": "high",
+ "idea_sha256": "b76def2804607619a80c884536a1a68bb0dcf249cdd97764a7b64910f17822c4",
+ "pool_sha256": "0a9004280a96a4dafc798cae461f18d8c523d9b71a12d3321290f9bc79a574f8",
+ "computed_at": "2026-12-01T20:54:34Z",
+ "agreed": "qualitative-participatory",
+ "agreed_variant": null,
+ "agreed_by": "Andrés Marino Álvarez-Meza",
+ "agreed_at": "2026-12-01T20:54:34Z",
+ "agreed_idea_sha256": "b76def2804607619a80c884536a1a68bb0dcf249cdd97764a7b64910f17822c4",
+ "agreed_rationale": "smith kind set",
+ "agreed_stale": false
+}
