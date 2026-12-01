@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "approved",
+  "decided_at": "2026-11-29T14:29:37+00:00",
+  "actor": "operator",
+  "rationale": "Paper cualitativo, sin experimentos. Items experimentales del checklist (particion sin fuga, pruebas de significancia, soporte empirico de hipotesis) no aplican; la comparacion contra SOTA se sostiene con 54 candidatos en 7 familias.",
+  "target_stage": "scaffolding",
+  "history": [],
+  "poc": {
+    "status": "pending",
+    "decided_at": null,
+    "actor": null,
+    "rationale": "",
+    "target_stage": null
+  }
+}

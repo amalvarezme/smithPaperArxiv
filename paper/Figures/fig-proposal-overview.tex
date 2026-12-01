@@ -1,0 +1,119 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\tikzset{
+  ps-adac3846/.style={badge},
+  ps-c6b6df0a/.style={chip},
+  ps-d4e16358/.style={coord},
+  ps-d8f7e9c7/.style={flow},
+  ps-7aee0888/.style={flow, line width=0.8pt},
+  ps-0b8252b3/.style={gate, minimum width=8mm},
+  ps-3953f9dd/.style={lab},
+  ps-fad7abc8/.style={tile},
+}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{amber}{RGB}{224,159,62}
+\definecolor{ambertint}{RGB}{253,244,228}
+\definecolor{grayar}{RGB}{122,122,122}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw=ink, line width=0.9pt, rounded corners=2pt, fill=cooltint,
+    align=center, inner sep=2.5pt, minimum width=24mm, minimum height=10mm,
+    font=\fontsize{9pt}{10.8pt}\selectfont},
+  gate/.style={draw=ink, line width=0.9pt, shape=regular polygon, regular polygon sides=6,
+    fill=white, inner sep=1pt,
+    font=\fontsize{9pt}{10.8pt}\selectfont},
+  panel/.style={draw=amber, line width=1.5pt, rounded corners=3pt, fill=ambertint},
+  ctx/.style={draw=ink, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=2.5pt, font=\fontsize{9pt}{10.8pt}\selectfont},
+  pill/.style={ctx, rounded corners=5pt},
+  chip/.style={ctx, minimum width=13mm},
+  titlefont/.style={font=\fontsize{9pt}{10.8pt}\selectfont},
+  badge/.style={draw=ink, line width=0.7pt, circle, fill=white, inner sep=0.3pt,
+    minimum size=3.6mm, font=\fontsize{9pt}{10.8pt}\selectfont},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=1.5pt, draw=ink},
+  coord/.style={-{Stealth[length=2.1mm]}, line width=1.0pt, draw=grayar, dashed},
+  tile/.style={draw=ink, line width=0.6pt, fill=white, minimum width=5.5mm, minimum height=7mm, inner sep=0pt},
+  lab/.style={font=\fontsize{9pt}{10.8pt}\selectfont, align=center, inner sep=1pt},
+  dot/.style={draw=ink, line width=0.6pt, circle, fill=cool, minimum size=1.6mm, inner sep=0pt},
+]
+
+% ===== row 1: papers, ingestion, deliberation, novelty gating =====
+\node[stage] (ing) at (0,0) {Literature\\ingestion};
+\node[stage, right=12mm of ing] (del) {Proposal\\deliberation};
+\node[stage, right=12mm of del] (nov) {Novelty\\gating};
+\node[ps-0b8252b3] (ga) at ($(ing.east)!0.5!(del.west)$) {};
+\node[ps-0b8252b3] (gb) at ($(del.east)!0.5!(nov.west)$) {};
+
+% papers input group
+\node[ctx, fill=cooltint, minimum width=16mm, minimum height=13mm] (papers) at ($(ing.west)+(-12mm,0)$) {};
+\node[ps-fad7abc8] at ($(papers.center)+(-3.2mm,2.2mm)$) {};
+\node[ps-fad7abc8] at ($(papers.center)+(3.2mm,2.2mm)$) {};
+\node[ps-3953f9dd] at ($(papers.center)+(0,-3.4mm)$) {papers};
+
+% ===== top band: contribution 3, the orchestrator =====
+\node[panel, above=5mm of del.north, minimum width=127mm, minimum height=16mm, align=center] (orch)
+  {{\bfseries Decoupled workspace orchestration}\\ CLI orchestrator coordinates the decoupled skills;\\ every intermediate state inspectable and gated}; % node: Decoupled workspace orchestration
+\node[ps-adac3846] at ($(orch.west)+(4mm,3.5mm)$) {3};
+
+% ===== contribution 2: the gate panel between novelty gating and execution =====
+\node[panel, below=8mm of nov, minimum width=80mm, minimum height=24mm] (p2) {};
+\node[ps-adac3846] at ($(p2.north west)+(3.5mm,-3.5mm)$) {2};
+\node[titlefont, anchor=west] at ($(p2.north west)+(7.5mm,-3.5mm)$) {\bfseries Tutors, judges and human decision gates}; % node: Tutors, judges and human decision gates
+\node[gate, minimum width=12mm] (p2g) at ($(p2.center)+(0,-1.5mm)$) {gate};
+\node[ps-3953f9dd] at ($(p2.south)+(0,1.5mm)$) {agent stops until the operator decides};
+
+% ===== row 2: execution, gate, writing, output =====
+\node[stage, below=8mm of p2] (remote) {Remote\\execution};
+\node[stage, left=16mm of remote] (writing) {Manuscript\\writing};
+\node[ps-0b8252b3] (gbr) at ($(writing.east)!0.5!(remote.west)$) {};
+\node[pill, left=6mm of writing] (output) {auditable\\manuscript};
+
+% ===== bottom band: contribution 1, the substrate =====
+\node[panel, minimum width=100mm, minimum height=26mm] (p1) at (49mm,-77mm) {};
+\node[ps-adac3846] at ($(p1.south west)+(4.5mm,3.2mm)$) {1};
+\node[titlefont, anchor=west] at ($(p1.south west)+(8mm,3.2mm)$) {\bfseries Verbatim-evidence substrate}; % node: Verbatim-evidence substrate
+\node[ps-c6b6df0a] (abstract) at (8mm,-73mm) {ingested\\abstract};
+\node[ps-c6b6df0a] (quote) at (24.5mm,-73mm) {verbatim\\quote};
+\node[ctx, minimum width=32mm, minimum height=15mm] (atlas) at (52mm,-73mm) {};
+\node[ps-3953f9dd] at ($(atlas.north)+(0,-2.4mm)$) {SOTA atlas};
+\foreach \i/\x/\y in {a/-8/0.5, b/-2/1.5, c/5/1, d/9/-2, e/0/-3.5} {
+  \node[dot] (d\i) at ($(atlas.center)+(\x mm,\y mm)$) {};
+}
+\draw[grayar, line width=0.5pt] (da) -- (db) -- (dc) -- (dd) -- (de) -- (da) -- (dc);
+\node[pill] (checker) at (82mm,-73mm) {deterministic\\checker};
+\draw[ps-7aee0888] (abstract) -- (quote);
+\draw[ps-7aee0888] (quote) -- (atlas);
+\draw[ps-7aee0888] (atlas) -- (checker);
+
+% ===== legend =====
+\node[ctx, dashed, below=2mm of p1, align=left] (legend)
+  {hexagon gates: operator stops\\ solid arrows: production flow\\ dashed arrows: coordination, decisions};
+
+% ===== production-flow arrows =====
+\draw[ps-d8f7e9c7] (papers.east) -- (ing.west);
+\draw[ps-d8f7e9c7] (ing.east) -- (ga);
+\draw[ps-d8f7e9c7] (ga) -- (del.west);
+\draw[ps-d8f7e9c7] (del.east) -- (gb);
+\draw[ps-d8f7e9c7] (gb) -- (nov.west);
+\draw[ps-d8f7e9c7] (nov.south) -- node[lab, right=1pt] {surviving\\proposal} (p2.north);
+\draw[ps-d8f7e9c7] (p2.south) -- (remote.north);
+\draw[ps-d8f7e9c7] (remote.west) -- (gbr);
+\draw[ps-d8f7e9c7] (gbr) -- (writing.east);
+\draw[ps-d8f7e9c7] (writing.west) -- (output.east);
+\draw[ps-d8f7e9c7] (ing.south) -- ++(0,-4mm) -- (-24mm,-9mm) |- ($(p1.west)+(0,4mm)$);
+\node[lab, anchor=west] at (-24mm,-30mm) {builds the atlas};
+\draw[ps-d8f7e9c7] ($(atlas.north)+(-12mm,0)$) -- ($(writing.south)+(8mm,0)$);
+\draw[ps-d4e16358] (16mm,-64mm) -- (16mm,-9mm) -- (30mm,-9mm) -- (30mm,-5mm);
+
+% ===== orchestrator coordination arrows =====
+\draw[ps-d4e16358] (orch.south -| ing.north) -- (ing.north);
+\draw[ps-d4e16358] (orch.south -| del.north) -- (del.north);
+\draw[ps-d4e16358] (orch.south -| nov.north) -- (nov.north);
+\draw[ps-d4e16358] (orch.east) -- ++(12mm,0) |- (p2.east);
+
+\end{tikzpicture}
+\end{document}

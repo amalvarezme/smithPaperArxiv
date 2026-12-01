@@ -1,0 +1,1734 @@
+\documentclass[11pt,onecolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\title{}
+\author{}
+\date{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+%% paper-writing block title-and-keywords.title begin sha256=4914cebb83dfe0424fbe5dcf57d5e0d59fddf32f2ea773964de72d9304492d9b
+\title{Papersmith: A Workspace-Orchestrated Framework for AI-Assisted Scientific Paper Production}
+\author{%
+\begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
+\centering
+Diego Armando Perez-Rosero$^{1}$, Carlos Andres Perez$^{1}$, Lucas Miguel Iturriago-Salas$^{1}$, Jorge Ivan Montes-Monsalve$^{1,2}$, and Andres Marino Alvarez-Meza$^{1}$\\[1ex]
+\small
+$^{1}$Lab-AI and Signal Processing and Recognition Group, Universidad Nacional de Colombia, Sede Manizales, Colombia\\
+$^{2}$Departamento de Informatica y Computacion, Universidad Nacional de Colombia, Sede Manizales, Colombia
+\end{minipage}}
+%% paper-writing block title-and-keywords.title end
+\maketitle
+\begin{abstract}
+%% paper-writing block abstract.slot-1 begin sha256=86b815f8da25ca4288e40e7f438cef7935f0001a79765a87e4b880dd8fabac2c
+This work examines a framework for writing scientific manuscripts with language models through the artefacts its own workspace holds on disk, without running any experiment.
+%% paper-writing block abstract.slot-1 end
+%% paper-writing block abstract.slot-2 begin sha256=53fa20aa94409527ef5a6a9f435a4e10dcc6901f78bac143c0b5c1b2260d6b89
+However, manuscripts drafted end to end by a single autonomous agent leave every statement without a verifiable source. The operator's judgment arrives as an optional review of the finished draft, and the whole production cycle runs inside one opaque session.
+%% paper-writing block abstract.slot-2 end
+%% paper-writing block abstract.slot-3 begin sha256=a7b55ab66d12e40c34889e32e9f9fd9b8ae16fb7824c6a5bc5288f5f078d2980
+This work introduces Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production that anchors claims to a deterministically checked verbatim quote, positions the operator's decisions as cycle gates, and runs it as inspectable skills.
+%% paper-writing block abstract.slot-3 end
+%% paper-writing block abstract.slot-4 begin sha256=87e0fe4255b1948adebf15e5403cf960148dcbcfa9478eb9e1e72f1d8a1490b4
+The framework comprises three components: (i) the verbatim-evidence substrate, which anchors every manuscript claim to a verbatim abstract quote held in a state-of-the-art constellation validated by a deterministic checker; (ii) tutors, judges and human decision gates, in which tutor and judge agents accompany the operator and the agent stops at explicit stages until the operator decides; and (iii) decoupled workspace orchestration, a command-line orchestrator that coordinates decoupled skills across the production cycle instead of a single monolithic agent.
+%% paper-writing block abstract.slot-4 end
+%% paper-writing block abstract.slot-5 begin sha256=3bc4769fbf2ecc7f17a7a454a2639bea674a4ea14369324c30d3c14b9b908be5
+The validation is an argued case study of the framework's own workspace, whose atlas serves as the demonstration, with its hypotheses left unmeasured.
+%% paper-writing block abstract.slot-5 end
+%% paper-writing block abstract.slot-6 begin sha256=25f535b24b33e4c7d89385aa85a1f68f7ff792ee6f31c73cbd3bc6d0782b1588
+The case shows that every anchored sentence carries a quote that a deterministic checker can verify. Intermediate states stay inspectable and gated.
+%% paper-writing block abstract.slot-6 end
+%% paper-writing block abstract.slot-7 begin sha256=2e96f1bc676493beaf40ff3dfe1e7d1701b985c4c501dc991a9588d8a0a154e0
+Qualitatively, the proposed Papersmith keeps each claim's provenance checkable while writing, with operator gates during production and an inspectable workspace state.
+%% paper-writing block abstract.slot-7 end
+\end{abstract}
+%% paper-writing block title-and-keywords.keywords begin sha256=1e6a657a50658223276c802e2ce140666a3dd106f9db523a2f9c1b121ab405ae
+\textbf{Keywords:} LLM agents; scientific paper production; provenance; workspace orchestration; human-in-the-loop.
+%% paper-writing block title-and-keywords.keywords end
+
+\section{Introduction}\label{sec:introduction}
+%% paper-writing block introduction.block-1 begin sha256=112325eb5ce15e9f8bd1431c79e09d3f8c1f666b4ff3fff22967d03849fbc3f5
+Scientific paper production has joined the tasks that large language model pipelines perform end to end, from ideation and experimentation to the writing of the manuscript itself \cite{lu2024aiscientist}. What such a manuscript contains, sentence by sentence, is claims --- statements of results, methods, and comparisons --- and each claim either carries the source that holds it or does not. The verbatim quotes that support those claims are the record on which the text's trustworthiness rests, and it is the record this work makes inspectable. A claim whose supporting quote cannot be located is indistinguishable from one that was never grounded, and fabricated generated content already reads as believable scientific text \cite{gao2023chatgpt}. The cost reaches past a single paper, because the content these models generate can be plausible yet nonfactual \cite{huang2024survey}. Production that cannot show where the evidence for each written claim lives leaves provenance as a judgment passed after acceptance, and the need this work answers is a writing process that makes that judgment while the text is being produced.
+%% paper-writing block introduction.block-1 end
+
+%% paper-writing block introduction.block-2 begin sha256=e7b33d6c9260b8c1925d60467a77893a8870743df164685c8a399b74a0d3f42d
+Agentic systems built on large language models now reach into the production of scientific text itself, and frameworks are presented that cover the full research pipeline of ideation, planning, experimentation, and paper writing \cite{lu2024aiscientist}. Assistance of this kind remains only partially resolved, because the language model generates plausible statements whose sources are not part of the text it produces \cite{huang2024survey}. Three specific difficulties define the technical problem. The first is per-claim source anchoring: a manuscript generated end to end leaves each statement without a verifiable source, and abstracts with completely fabricated cohort numbers already read as believable scientific text \cite{gao2023chatgpt}. The second is the position of the human decision: current pipelines take the operator's involvement when the draft is finished, although feedback given at each stage of the work measurably improves its quality \cite{schmidgall2025agentlaboratory}. The third is the measurement of the written work: evaluation concentrates on the finished artefact's performance, so a statement's evidential trace stays unmeasured while the paper is being written \cite{chang2024survey}. An adequate framework should therefore hold every drafted statement to a verbatim source quote validated by a deterministic checker, turn the operator's decisions into gates in a workspace that stays inspectable while drafting proceeds, and make the deficiency countable as the share of drafted statements lacking a verbatim source quote.
+%% paper-writing block introduction.block-2 end
+
+%% paper-writing block introduction.block-3 begin sha256=562c66e263c905535beed9399f7df44974b24538356c510fa4bc9c2637548a28
+The first family takes the whole cycle at once: end-to-end autonomous research agents generate research ideas, write code, run experiments, and produce a complete manuscript inside a single automated run \cite{lu2024aiscientist}. CodeScientist pushes the same design into discovery itself, conducting hundreds of automated experiments on machine-generated ideas \cite{jansen2025codescientist}. However, the manuscript arrives as one artefact of that run, and the first difficulty stands: individual statements carry no verifiable source, so the text's provenance is decided nowhere along the way. A second family therefore grounds writing in the literature itself: retrieval-augmented agents process the scientific corpus at scale so that the text they synthesize rests on located passages \cite{lala2023paperqa}. However, that grounding is confined to the writing stage itself, and the operator stays outside the stages that precede and follow the text. Because that confinement leaves a single system owning every stage, a third family distributes the work: multi-agent orchestration frameworks break complex tasks into subtasks along an assembly line of specialized roles \cite{hong2023metagpt}. However, coordination is not anchoring: roles divide the labour, the pipeline stops for no operator decision, and each statement enters the next stage without its source.
+
+Orchestration itself soon reaches past paper writing: a fourth family folds hypothesis generation and experimentation into structured AI-for-science pipelines that accelerate scientific discovery \cite{gottweis2025coscientist}. However, what such systems are measured on is the finished research act: benchmarks score agents on complete research experiments, in units far coarser than the single statement a reader must trust \cite{kon2025expbench}. A fifth family adjudicates the output after the fact: evaluation benchmarks ask whether an agent can replicate state-of-the-art research, and editorial practice meets generated abstracts with output detectors applied once the text is complete \cite{starace2025paperbench}. However, that judgment runs on a finished artefact, after the decisions that shaped it have already been taken \cite{gao2023chatgpt}. Existing solutions therefore resolve the three difficulties separately and not simultaneously: coverage without per-claim anchoring in the first family, grounding without gates in the second, and orchestration without measurement in the third. No methodological family in this landscape jointly satisfies the requirements stated above, so the share of drafted statements lacking a verbatim source quote remains whatever each family leaves behind.
+%% paper-writing block introduction.block-3 end
+
+%% paper-writing block introduction.block-4a begin sha256=0b47ff5d551f1cb8cdc766cc3b35aa25189f48db55a71cce6ba95b60e1117167
+
+To address these limitations, this work introduces Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production, to anchor every drafted statement to a verbatim source quote, to gate the production cycle behind the operator's decisions, and to keep each claim's evidential trace measurable. Its core idea is to run the production cycle as a workspace of decoupled skills, with every intermediate state inspectable and gated under a deterministic checker. The verbatim-evidence substrate extends the citation-backed synthesis of OpenScholar\cite{asai2024openscholar} from one writing stage to the whole cycle, and its three main contributions are as follows:
+%% paper-writing block introduction.block-4a end
+
+%% paper-writing block introduction.block-4b begin sha256=0776c422fee741785504ca137fa930076e1e21d9c0b9a65d320bfe81e9b9d60a
+\begin{itemize}
+\item Verbatim-evidence substrate: anchors every claim of the manuscript to a verbatim abstract quote through a SOTA constellation validated by a deterministic checker, addressing manuscripts generated end-to-end without per-claim source anchoring.
+\item Tutors, judges and human decision gates: tutor and judge agents accompany the operator, and explicit stages stop the agent until the operator decides between production stages, addressing human involvement reduced to optional post-hoc feedback.
+\item Decoupled workspace orchestration: coordinates decoupled skills across the full paper-production cycle with a CLI orchestrator, instead of the single monolithic autonomous agent behind end-to-end generation.
+\end{itemize}
+%% paper-writing block introduction.block-4b end
+
+%% paper-writing block introduction.block-5 begin sha256=a1a97f4dc7c002de451583203c2f104503204bb6b1a8b3535af7108b59b121a8
+
+This paper runs no experiment, so its assessment rests on criteria applied to every family of the pool, from end-to-end autonomous agents to peer review of AI research agents. A system is judged by whether each claim is anchored to a verbatim source quote that a deterministic checker verifies, whether a human decision gates production, and whether the evidential trace of each claim is measurable and its intermediate states inspectable. The evidence is inspectable by construction: the atlas, the proposal with its graph, and the novelty decision can each be read and checked. The qualitative findings are that the distinctive part lies in integrating anchoring, gates and decoupled orchestration, which makes each claim's evidential trace measurable. The potential impact is a way of producing papers whose claims can be inspected without rerunning the pipeline.
+%% paper-writing block introduction.block-5 end
+
+%% paper-writing block introduction.block-6 begin sha256=b534330e1e75b8e4cd36bb11b44f1ed5cfe465ce6e12a484c390fa70555a3b5e
+The remainder of this paper is organized as follows: Section 2 describes the proposed framework. Section 3 details the case study design. Section 4 reports the findings and discussion. Section 5 discusses the limitations of the study. Finally, Section 6 presents the concluding remarks.
+%% paper-writing block introduction.block-6 end
+
+%% paper-writing block related-work.rw-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-preamble end
+
+%% paper-writing block related-work.rw-panorama begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-panorama end
+
+%% paper-writing block related-work.rw-problem-blocks begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-problem-blocks end
+
+%% paper-writing block related-work.rw-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-closing end
+
+%% paper-writing block related-work.rw-synthesis-artefact begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-synthesis-artefact end
+
+\section{Materials and Methods}\label{sec:materials-and-methods}
+%% paper-writing block materials-and-methods.mm-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block materials-and-methods.mm-preamble end
+
+%% paper-writing block materials-and-methods.mm-dataset begin sha256=c52ab7018ba7587c3b19b29bb8bfaf9fa2de5e75a28d2e221bbbbcc0a1d58b77
+This case study reads artefacts on disk from the paper's own workspace, while the anonymized workspace of Section~\ref{sec:framework-in-use} illustrates the production stages and is not evaluated. Nothing in the case is sampled, adjudicated or scored, and since the paper runs no experiment, no run and no measured value enters the manuscript.
+
+The state-of-the-art pool, \texttt{sota-pool/candidates.json}, holds 54 references, each stored with its verbatim abstract and grouped into 7 families. Those families cover claim and citation verification, peer review and evaluation of AI research agents, end-to-end autonomous research agents, general multi-agent orchestration frameworks, literature-grounded synthesis and writing systems, AI-for-science discovery and autonomous experimentation, and surveys of LLMs across the research cycle. Beside the pool, the cited references enter the workspace in full text, ingested as Markdown under \texttt{guidance/}, so that every quote the manuscript cites can be traced byte for byte to its source.
+
+From the paper's own workspace, the case also reads the atlas, \texttt{sota-pool/atlas.json}, which holds 43 systems, 462 planets and 59 links. Within the same workspace, the proposal is published at revision r08, with its graph rendered beside that revision. The file \texttt{.papersmith/novelty\_gate.json} records the novelty decision, with its rationale, as approved by the operator on 29 November 2026, and that decision gates the scaffolding of the manuscript. The observed state of the paper's own workspace is documented in the evidence folder \texttt{guidance/case-workspaces/}.
+%% paper-writing block materials-and-methods.mm-dataset end
+
+%% paper-writing block materials-and-methods.mm-borrowed-machinery begin sha256=d60679c538bf38ed4736e640b0d1f88ec4d3aaf271391604f1cf9655a8352d6d
+The machinery the proposal borrows stands on the established systems it extends, one body per pillar in the introduction's order, and each body carries the reading the proposal relies on before it hands over to the proposal.
+
+The first pillar's machinery is the citation-backed synthesis the retrieval-augmented writing systems established \cite{asai2024openscholar}, in which a query is answered by identifying relevant passages of the literature and synthesizing a response that carries its citations with it. The reading the proposal relies on lifts that guarantee from one writing stage to the whole production cycle: a statement enters the manuscript only together with the verbatim quote that anchors it, and the anchor is held to a deterministic check rather than a judgment. The machinery closes on its own limitation in the problem's words: applied only at the writing stage, the statement's evidential trace stays unmeasured while the rest of the cycle runs, which is the deficiency the substrate exists to remove.
+
+The second pillar's machinery is the stage-structured agent pipeline, of which the assembly line of specialized roles is the established pattern \cite{hong2023metagpt}, together with the measured result that human involvement providing feedback at each stage improves overall research quality \cite{schmidgall2025agentlaboratory}. The reading the proposal relies on makes the operator's decision a property of the workflow's shape: the pipeline is written so that it stops, and the stages between the stops are the gates. The machinery closes on its own limitation in the problem's words: an assembly line coordinates its roles but never stops for a decision, so the operator's involvement arrives as optional post-hoc feedback on a finished draft rather than as a gate between production stages.
+
+The third pillar's machinery is orchestration itself: the decomposition of a complex task into subtasks that specialized agents carry out in sequence, each step inspectable by the stage that consumes it \cite{hong2023metagpt}. The reading the proposal relies on applies that decomposition to the paper-production cycle, whose subtasks are the decoupled skills a command-line orchestrator coordinates from ingestion through manuscript writing. The machinery closes on its own limitation in the problem's words: end-to-end pipelines run the whole cycle inside a single opaque session, so no intermediate state is inspectable while writing proceeds, and the deficiency the decoupled workspace removes is the one the measurement counts.
+%% paper-writing block materials-and-methods.mm-borrowed-machinery end
+
+%% paper-writing block materials-and-methods.mm-proposal begin sha256=a11903bf765aadb2b8e834bf439af3b7fb88f172104f37b89f0a43498aa9a585
+Papersmith is the workspace-orchestrated framework for AI-assisted scientific paper production that this paper explains: scientific papers are produced as decoupled, tool-mediated workspaces rather than inside a single agent session.
+
+A CLI workspace orchestrator coordinates the decoupled skills, and those skills cover literature ingestion, proposal deliberation, SOTA-atlas construction, novelty gating, remote execution, and manuscript writing. The orchestration wraps those skills around verbatim-evidence SOTA constellations and explicit human decision gates, not around a single monolithic autonomous agent. Because the proposal is a system rather than a formulation, its general combination is carried by the enumeration of stages in the paragraphs that follow and by the summary diagram that closes this subsection.
+
+The proposal rests on three pillars. The first pillar is the verbatim-evidence substrate, which anchors every claim of a manuscript to a verbatim quote taken from an ingested abstract through a SOTA constellation, and the constellation itself is validated by a deterministic checker, so no statement without such an anchor reaches the drafted text. The paper's own atlas serves as the living demonstration of this substrate.
+
+The second pillar is tutors, judges and human decision gates: tutor and judge agents accompany the operator's understanding and criticize each artifact, and the workflow places explicit stages where the agent stops and the operator decides between production stages, so the operator's judgment is an architectural element rather than an ingredient added to a finished draft. The third pillar is the decoupled workspace orchestration, in which a CLI orchestrator coordinates the decoupled skills across the production cycle while every intermediate state remains inspectable and gated.
+
+The purpose of the framework is to make every claim of the resulting manuscript auditable while the paper is being written, not only after acceptance. In combination, the three pillars form one production cycle. In the current release, the only gated phase of that cycle is manuscript scaffolding, gated by the novelty decision. That gate locks the actions of the operator's dashboard, so it is architectural for the operator's interface and advisory for direct tool use. The framework thereby covers the full paper-production cycle while the workspace keeps every intermediate state visible to the operator.
+
+The contributions of the framework are as follows:
+\begin{itemize}
+\item Verbatim-evidence substrate
+\item Tutors, judges and human decision gates
+\item Decoupled workspace orchestration
+\end{itemize}
+Figure~\ref{fig:proposal-overview} summarizes the framework: its inputs, the decoupled workspaces of the production cycle, and one panel per contribution, in the order named above.
+
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{Figures/fig-proposal-overview}
+\caption{Overview of the Papersmith production cycle. Papers enter literature ingestion and build the verbatim-evidence SOTA atlas, which grounds proposal deliberation, novelty gating, remote execution and manuscript writing. Numbered panels mark the contributions: (1) verbatim-evidence substrate; (2) tutors, judges and human decision gates, drawn as hexagon gates where the agent stops; and (3) decoupled workspace orchestration. Solid arrows carry the production flow; dashed arrows carry coordination and the operator's decisions.}
+\label{fig:proposal-overview}
+\end{figure}
+%% paper-writing block materials-and-methods.mm-proposal end
+
+\section{Case Study Design}\label{sec:experimental-setup}
+%% paper-writing block experimental-setup.es-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block experimental-setup.es-preamble end
+
+%% manual section (outside the paper engine): framework in use, anonymized workspace
+\label{sec:framework-in-use}
+
+The assessment of Section~\ref{sec:results-and-discussion} reads this paper's own workspace; this section shows the framework on a second, real workspace, which only illustrates the stages. The workspace belongs to a physics-informed forecasting study in building energy, and it is described here without author names, title, or submission venue. It is a single case, so it illustrates the stages and their artefacts; it does not evaluate the study it supports.
+
+\subsection{Stages and where they are visible}
+
+The dashboard groups the production cycle into tabs. Table~\ref{tab:framework-stages} pairs each stage with the tab that shows it and the file that feeds it. Each row is a design fact: the tab reads that file and nothing else.
+
+\begin{table}[!htbp]
+\caption{Stages of the production cycle, the dashboard tab for each one, and the file that feeds it.}\label{tab:framework-stages}
+\footnotesize
+\begin{tabular}{p{0.16\linewidth}p{0.18\linewidth}p{0.24\linewidth}p{0.28\linewidth}}
+\hline
+Stage & Dashboard tab & Feeding file & Design role \\
+\hline
+Idea and profile & Idea & idea brief & shapes candidate topics before a proposal exists \\
+Paper type & Paper Type & agreed type record & fixes the reporting line the paper must follow \\
+Proposal and model & Concept Map and Model & \texttt{model\_spec.json} & exposes pillars and hypotheses as data \\
+Experiments & Experiments & protocol versions & lists the declared protocol and its revisions \\
+Novelty & Novelty and Findings & \texttt{novelty\_gate.json} & records the gate decision and its rationale \\
+Atlas & Graph Atlas & \texttt{atlas.json}, \texttt{atlas.manuscript.json} & draws the proposal inside the SOTA constellation \\
+Sections & Paper Sections & contract files & opens each section against its contract \\
+Review & PDF Preview & paper review record & carries the final reviewer's passes \\
+Audit & Smith Doctor & workspace checks & reports framework health and drift \\
+\hline
+\end{tabular}
+\end{table}
+
+Two tabs do not depend on the workspace's content: the Pipeline tab shows the ordering of the stages, and the AI History tab lists the sessions that produced each artefact.
+
+\subsection{Observed state of the workspace}
+
+The workspace records the following artefacts, read directly from its files at the time of this writing.
+
+\begin{itemize}
+\item \textbf{Proposal.} The proposal is at its twenty-second revision and is published. Its graph is rendered beside the revision, so each claim can be traced to a placed system.
+\item \textbf{Novelty gate.} The gate is approved. The approval record holds a rationale, with the date and the actor.
+\item \textbf{Protocol.} The experimental protocol exists in twenty-three versions. Each version is kept, so a later version can be compared with an earlier one.
+\item \textbf{Implementations.} Three implementation entries are registered in the workspace, one of them a set of worktrees.
+\item \textbf{Runs.} No run is recorded in the runs ledger. The Telemetry and Costs tab is therefore empty, and the section reports that absence instead of inferring a result from it.
+\end{itemize}
+
+\subsection{What the tabs show about the design}
+
+Three design properties appear in the case without any performance measurement.
+
+First, \textbf{the gate blocks a stage until its decision is recorded.} The Novelty tab gates the scaffolding of the manuscript on an operator decision, and the decision is stored with its rationale. The gate shows its state rather than a score.
+
+Second, \textbf{the atlas places the proposal among prior systems.} The proposal enters the same constellation as the cited systems, and each link is drawn between two existing nodes. A reader can therefore check which prior systems the proposal extends.
+
+Third, \textbf{revisions are kept, not overwritten.} Each proposal revision and each protocol version stays on disk, so the history of a decision can be read after it is taken.
+
+\subsection{Limits of the case}
+
+The case supports the claim that the stages are visible and recorded. It does not support any claim about the forecasting method, the accuracy of its predictions, or the superiority of one method over another. The workspace has no recorded runs, so the case cannot show execution behaviour. A second case, with recorded runs, would be needed to show it.
+
+\section{Findings and Discussion}\label{sec:results-and-discussion}
+%% paper-writing block results-and-discussion.rd-illustrative begin sha256=ea6d6b6ed2477925a8e7efcdbc3b2a68db166128a11032cd96ab7bdb80093a4d
+Figure~\ref{fig:proposal-overview} gives the design that the illustrative reading starts from. Panel (1), the verbatim-evidence substrate, sits at literature ingestion: a prior system enters the SOTA atlas only together with the verbatim quote of its abstract, so each planet can be checked against its source. Panel (2), tutors, judges and human decision gates, sits between the production stages, where the agent stops and the operator decides before the next stage opens. Panel (3), decoupled workspace orchestration, shows the stages as separate workspaces that the CLI coordinates, which keeps each intermediate state inspectable. The figure states what each mechanism is designed to do. It reports no measurement and compares the framework with no other system.
+%% paper-writing block results-and-discussion.rd-illustrative end
+
+%% paper-writing block results-and-discussion.rd-general-task begin sha256=d75a680e50f3457cf8f59232c92b6c6c5b79687c01039b32ac33186e95799676
+% Manual text, outside the paper engine: the observed values are read from the workspace files
+% (guidance/case-workspaces/case-workspaces/case-workspaces.md records them with the checker output).
+Table~\ref{tab:own-workspace} reports the observed state of this paper's own workspace, read from its files at the time of writing. The general assessment names no metric, because the paper runs no experiment: each entry is a state or a count taken from a file, and each can be checked against the file it comes from. The atlas row is consistent with the design of the verbatim-evidence substrate, as its checker finds every quote verbatim in its pool abstract, and the novelty row suggests that the single enforced gate leaves a recorded decision rather than a score.
+
+\begin{table}[!htbp]
+\caption{Artefacts of the paper's own workspace as recorded in its files. Each row names the artefact, the file it is read from, and the state that file records at the time of writing.}\label{tab:own-workspace}
+\footnotesize
+\begin{tabular}{p{0.15\linewidth}p{0.3\linewidth}p{0.45\linewidth}}
+\hline
+Artefact & File & Observed state \\
+\hline
+SOTA pool & \texttt{sota-pool/candidates.json} & 54 references with verbatim abstracts, in 7 families \\
+Atlas & \texttt{sota-pool/atlas.json} & 43 systems, 462 planets and 59 links; the checker finds every quote verbatim in its pool abstract \\
+Proposal & proposal revision r08 & published, with its graph rendered beside it \\
+Novelty gate & \texttt{novelty\_gate.json} & approved by the operator with its rationale; the only enforced gate, on manuscript scaffolding \\
+Experiments & runs ledger & none: the paper runs no experiment \\
+\hline
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:atlas} draws the atlas row of the table. Each pool family forms its own cluster, and the links that cross between clusters indicate where the constellation relates systems of different families, which is where the proposal is placed among prior work. The drawing reports no score; it shows only what the atlas file holds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{Figures/fig-atlas}
+\caption{The state-of-the-art atlas of this paper's own workspace, drawn from \texttt{sota-pool/atlas.json}. Each dot is one system, coloured by its pool family and sized by its number of planets; the number after each family name counts its systems. Solid grey lines are links between families and dotted lines are links within a family.}\label{fig:atlas}
+\end{figure}
+%% paper-writing block results-and-discussion.rd-general-task end
+
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=c210e705df6fafe110cb6ebfb9fb755ab9b15a5354b004787c64e5cc89e1f94b
+The general assessment reported what the paper's own workspace holds (Table~\ref{tab:own-workspace}); the question it leaves is what each pillar of Figure~\ref{fig:proposal-overview} promised and how much of that promise can be inspected. The Verbatim-evidence substrate (Figure~\ref{fig:proposal-overview}, panel~(1)) promised that every claim is anchored to a verbatim abstract quote through a SOTA constellation that a deterministic checker validates. Its reading is inspection, not measurement: every anchored sentence carries a quote the checker can verify, and the judged support rate is not computed here. Evidence-locked citation rules have already been reported to produce no fabricated citations in a controlled benchmark \cite{jha2026paperpilot}. Anchoring is therefore not novel by itself.
+
+Tutors, judges and human decision gates (Figure~\ref{fig:proposal-overview}, panel~(2)) promised tutor agents that accompany the operator and judge agents that criticize each artefact, around stages at which the agent stops and the operator decides. The release enforces a sole gate, the novelty decision (Table~\ref{tab:framework-stages}, novelty row), so gate density is not what this pillar can claim. Architectural for the operator's interface, that gate is only advisory for direct tool use. Published results are consistent with gating in general: explicit human decision gates bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}. Collaboration targeted at high-leverage decision points has also been favoured over full autonomy and over exhaustive step-by-step oversight \cite{liu2026autoresearchclaw}.
+
+Decoupled workspace orchestration (Figure~\ref{fig:proposal-overview}, panel~(3)) promised a CLI orchestrator that coordinates the decoupled skills and keeps every intermediate state inspectable and gated. Among runnable AI-scientist systems, only a minority release the seeds or execution traces needed to reproduce a run \cite{ding2026verificationgap}. This traces gap supports the half of the pillar that keeps every intermediate state inspectable, since its stages each leave a file a reader can open (Table~\ref{tab:framework-stages}), while its coverage of the full paper-production cycle remains argued. End-to-end agents are presented as frameworks for fully automatic scientific discovery \cite{lu2024aiscientist}. Yet a benchmark of complete research experiments finds only a very small share of them executed correctly end to end \cite{kon2025expbench}. The distance between these positions suggests that coverage of the full paper-production cycle remains open.
+%% paper-writing block results-and-discussion.rd-contribution-blocks end
+
+%% paper-writing block results-and-discussion.rd-cost begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results-and-discussion.rd-cost end
+
+\section{Limitations}\label{sec:limitations}
+%% paper-writing block limitations.lim-opening-concession begin sha256=db8b4416b58ff4600624015080e72268813f38b8b3722659fa7b4122ade0574d
+Although the framework's production stages follow a fixed order and each stage's status is read from evidence on disk, so that the stages stay visible in the workspace, several limitations must be acknowledged. The case is a qualitative description and not a measurement: the quantities defined in the formulation are kept for later measurement, and none is reported here.
+%% paper-writing block limitations.lim-opening-concession end
+
+%% paper-writing block limitations.lim-proposal-items begin sha256=0ed0d51924dcf544f9babf151c96033724d152da7a6a5a44372d40ffba89d37c
+Although the production cycle is a predefined decomposition into fixed stages that keeps every intermediate state inspectable, the stages are fixed in advance, so a step the decomposition does not name has no stage of its own. The paper therefore cannot claim that the cycle covers a research step outside that decomposition. Retrieval-augmented systems identify relevant passages across corpora far larger than a pool of abstracts \cite{asai2024openscholar}. Although assigning roles and stages in advance makes each step auditable, it leaves no place for an action that the decomposition did not foresee, as in assembly-line decompositions \cite{hong2023metagpt}. Although performing no experiments keeps every statement of the paper tied to artefacts a reader can open, the decision gates are not tested against the coverage of the full cycle. Benchmarks already evaluate AI agents on complete research experiments \cite{kon2025expbench}. Although the novelty decision gives the operator an explicit stage at which the agent stops and the operator decides, it is the only enforced gate of the current release, and it is architectural for the operator's interface but advisory for direct tool use, so an agent or a terminal command can still write an artifact of a locked phase. The claim of the second pillar is therefore bounded to the operator's interface and cannot extend to every route into a locked phase. Decision architectures in which human gates bind the whole workflow to commitments made before downstream results are visible already exist \cite{zhu2026hler}.
+%% paper-writing block limitations.lim-proposal-items end
+
+%% paper-writing block limitations.lim-validation-items begin sha256=7776534aff6526a08bedeb09e02d5551ace97d0e36514ef4fe22ed50606cd32b
+Three decisions in the case study bound what its assessment can establish. First, the assessment reads the framework's own workspace, and its evidence is the atlas, the proposal graph and the artefacts on disk, while the anonymized workspace only illustrates the stages. Although keeping the evidence on disk lets every reading be repeated from artefacts the framework already computes, it restricts what the case can say about other workspaces. Its consequence is that the assessment cannot assert how the framework behaves on workspaces it never produced. Benchmarks already grade agents against large externally sourced task populations \cite{starace2025paperbench}. Second, the judgment of whether a claim is supported rests with the authors, and no separate judgment or independent comparison arm is run. A deterministic checker makes every verdict repeatable, yet it decides only that a quote exists in its source, not that the source supports the claim. Whether anchored sentences are better supported cannot be measured here, because the judged support rate defined in the formulation is not computed. The work that defined citation recall and precision leaves deeper human analysis of citation accuracy for future work \cite{asai2024openscholar}. Third, the case is read at a single snapshot of the atlas and the graph; although that keeps it tied to artefacts a reader can open, no repeated reading shows whether its judgments would hold. Even human evaluations can have high variance and instability \cite{chang2024survey}. The case therefore cannot assert that its judgments would reproduce under repeated application.
+%% paper-writing block limitations.lim-validation-items end
+
+%% paper-writing block limitations.lim-failure-mode begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-failure-mode end
+
+%% paper-writing block limitations.lim-closing begin sha256=a8700877f1eefb9f7e6845a8561c82c8c4a0e79c256e0e2065a4d80077aff794
+Benchmarks that score agents on complete research experiments are already being built.
+%% paper-writing block limitations.lim-closing end
+
+\section{Conclusions}\label{sec:conclusions}
+%% paper-writing block conclusions.concl-block-1 begin sha256=1a55f3c59a8f5e0735b78c4335912a21c3d983b470c3fe007f7a81e626da19f1
+This work introduced Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production. Its production cycle rests on three components. First, the verbatim-evidence substrate anchors every claim to a verbatim quote taken from an ingested abstract. Second, tutors, judges and human decision gates let tutor and judge agents accompany the operator, while explicit stages stop the agent until the operator decides. Third, decoupled workspace orchestration coordinates the decoupled skills across the production cycle. What distinguishes the framework is that every intermediate state stays inspectable and gated, rather than a single autonomous run.
+%% paper-writing block conclusions.concl-block-1 end
+
+%% paper-writing block conclusions.concl-block-2 begin sha256=0f17a9a175e29e10fcf98f23ea32f48fed8b99e2ea73910f895478463f13ea48
+
+The first finding concerns the hypothesis that verbatim anchoring keeps citations supported (pillar C1). In Papersmith, every anchored sentence carries a quote that a deterministic checker can verify against its source, so the anchoring of each claim can be inspected rather than assumed. Whether anchored drafts are better supported than unanchored ones would be read from a judged support rate, which is defined here but not computed. The unsupported-claim rate is defined but not reported. Related results from other groups support the idea, but none of them tests Papersmith, so the claim remains inspectable rather than measured.
+
+The second finding concerns the hypothesis that gates beat post-hoc feedback for auditability (pillar C2, tutors, judges and human decision gates). In this pillar, tutor and judge agents accompany the operator and criticize each artifact, while the gates stop the agent until the operator decides. Human decisions positioned as gates that lock the operator's actions until a decision is recorded make each intermediate artifact auditable while writing, which optional feedback on finished drafts does not. The current release has a single such gate, the novelty decision, and it binds the operator's interface rather than direct tool use. The finding is argued from the architecture and is not measured. Published results from other groups support gates in general but not the reading in which more gates are always better, so the claim concerns gates placed where the operator's judgment is the scarce resource.
+
+The third finding concerns the hypothesis that decoupled skills cover the paper-production cycle without a monolith (pillar C3). A workspace of decoupled skills orchestrated by a CLI is argued to cover the full cycle that monolithic end-to-end agents claim, while keeping every intermediate state inspectable and gated. The observability half of this hypothesis is supported by the gap in traces, since only a minority of runnable systems release traces. The coverage half remains argued rather than measured: monolithic agents claim fully automatic discovery, while a benchmark of complete research experiments finds only a very small share executed correctly. What the traces gap shows is that inspectable, gated states answer a visible problem, whereas the claim of full coverage is still an argument.
+%% paper-writing block conclusions.concl-block-2 end
+
+%% paper-writing block conclusions.concl-block-3 begin sha256=e41635f6bba4e20bb913cf9ab30a29a0c8881791aec1679f738e4f67ebc83b7a
+For the operator who writes the paper, the consequence is that each intermediate artifact is auditable while the manuscript is written. The operator's decisions are explicit stages of the production cycle, not a review added to a finished draft.
+%% paper-writing block conclusions.concl-block-3 end
+
+%% paper-writing block conclusions.concl-block-4 begin sha256=2be8ec47585c99f4f9c81e5ffa92342673ea601996c6da786b9425c5b4e68017
+
+Future work follows from the stated limitations. A first direction extends the ingestion stage to retrieve passages across corpora far larger than a pool of abstracts \cite{asai2024openscholar}. A second direction tests whether roles and stages assigned in advance still cover an action the decomposition did not foresee \cite{hong2023metagpt}. A third direction measures the coverage of the full production cycle against benchmarks that already evaluate AI agents on complete research experiments \cite{kon2025expbench}.
+%% paper-writing block conclusions.concl-block-4 end
+
+\section*{Back matter}
+%% paper-writing block back-matter.bm-author-contributions begin sha256=5a53e48e0a626e0c3d50dbac9395b44c4f7313494cdf55ed0f2df5cb4bfa7bfa
+
+\textbf{Author contributions:} Conceptualization: D.A.P.-R. and A.M.A.-M. Software: C.A.P. and L.M.I.-S. Investigation: C.A.P., L.M.I.-S. and J.I.M.-M. Writing -- original draft: D.A.P.-R. Writing -- review \& editing: L.M.I.-S., J.I.M.-M. and A.M.A.-M. Supervision: A.M.A.-M. All authors have read and agreed to the published version of the manuscript.
+%% paper-writing block back-matter.bm-author-contributions end
+
+%% paper-writing block back-matter.bm-funding begin sha256=196ba5bf8c0a8183b939c4514a964f02b8849cd9e1b42eb346a62986806cf713
+
+\textbf{Funding:} This research received no external funding.
+%% paper-writing block back-matter.bm-funding end
+
+%% paper-writing block back-matter.bm-data-availability begin sha256=d929bb03d49b32d6862206306ed13090e4a8d3699b54885a981cec1953447db0
+
+\textbf{Data availability:} This expository study generated no datasets; the workspace artefacts its case study reads are available from the authors on request, and the anonymized workspace it illustrates is not public.
+%% paper-writing block back-matter.bm-data-availability end
+
+%% paper-writing block back-matter.bm-code-availability begin sha256=04f2b114bf395adf6f5b770373a7fdd2e6294c06f255d87fe6e914a72a3d4599
+
+\textbf{Code availability:} The code of the papersmith framework, which this study presents, is openly available at \url{https://github.com/LIAUNAL/papersmith-ai} (accessed on 2026-11-10).
+%% paper-writing block back-matter.bm-code-availability end
+
+%% paper-writing block back-matter.bm-ethics-statement begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-ethics-statement end
+
+%% paper-writing block back-matter.bm-informed-consent begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-informed-consent end
+
+%% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=1dbe83ef97f901e692f720a95e01e024e19bc3f44b1cc62ef47386a7028a1469
+
+\textbf{Conflicts of Interest:} The authors declare no conflicts of interest.
+%% paper-writing block back-matter.bm-conflicts-of-interest end
+
+%% paper-writing block back-matter.bm-acknowledgments begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-acknowledgments end
+
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-supplementary-materials end
+
+%% paper-writing block back-matter.bm-abbreviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-abbreviations end
+
+%% paper-writing block back-matter.bm-highlights begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-highlights end
+
+%% paper-writing block back-matter.bm-graphical-abstract begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-graphical-abstract end
+
+%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=8ee32ff9ee67e09c979cdd74a4e9712ad9388badbd665475161848005fb52e13
+\textbf{Declaration on the use of AI:} During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework (\url{https://github.com/LIAUNAL/papersmith-ai}) and run in the antigravity and pi harnesses, to deliberate the research proposal and to record the operator declarations of this paper. The framework release used was papersmith version 0.74.0. The authors reviewed and edited all generated content and take full responsibility for the content of this publication.
+%% paper-writing block back-matter.bm-ai-use-declaration end
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+%% paper-writing block back-matter.bm-appendices begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-appendices end
+\end{document}
+%% paper-writing declarations begin sha256=cfb548592f7ad7d8c6f185c561a92da5a736fe8a6865b0f86d0b4fa0cc9afdcf
+%% {
+%%   "generation": 113,
+%%   "records": [
+%%     {
+%%       "fixed": true,
+%%       "generation": 6,
+%%       "id": "repository-url",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T01:12:56.288618+00:00",
+%%       "value": "https://github.com/LIAUNAL/papersmith-ai (checked 2026-11-10)"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 7,
+%%       "id": "grant-title",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T01:13:07.384744+00:00",
+%%       "value": "None: this research received no external funding (operator decision 2026-11-10)"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 8,
+%%       "id": "grant-code",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T01:13:07.524655+00:00",
+%%       "value": "None: no funder or code to declare (operator decision 2026-11-10)"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 9,
+%%       "id": "ethics-approval",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T01:13:07.635613+00:00",
+%%       "value": "Not applicable: divulgative, non-empirical study with no human or animal subjects (operator decision 2026-11-10)"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 10,
+%%       "id": "author-roles",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T02:29:32.472237+00:00",
+%%       "value": "{\"order\": [\"Diego Armando Perez-Rosero\", \"Carlos Andres Perez\", \"Lucas Miguel Iturriago-Salas\", \"Jorge Ivan Montes-Monsalve\", \"Andres Marino Alvarez-Meza\"], \"affiliations\": {\"default\": \"Lab-AI and Signal Processing and Recognition Group, Universidad Nacional de Colombia, Sede Manizales, Colombia\", \"jorge-ivan-montes-monsalve\": \"Lab-AI and Signal Processing and Recognition Group, Universidad Nacional de Colombia, Sede Manizales, Colombia; Departamento de Informatica y Computacion, Universidad Nacional de Colombia, Sede Manizales, Colombia\"}, \"roles\": {\"Diego Armando Perez-Rosero\": \"Conceptualization, Software, Writing - original draft\", \"Carlos Andres Perez\": \"Software, Investigation\", \"Lucas Miguel Iturriago-Salas\": \"Software, Investigation, Writing - review & editing\", \"Jorge Ivan Montes-Monsalve\": \"Investigation, Writing - review & editing\", \"Andres Marino Alvarez-Meza\": \"Supervision, Conceptualization, Writing - review & editing\"}, \"recorded_from\": \"operator decision 2026-11-10; GitHub contributors + ORCID/HERMES verification\"}"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 11,
+%%       "id": "keyword-bounds",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T02:29:45.062842+00:00",
+%%       "value": "arXiv preprint: no journal keyword bounds; 5-8 keywords drawn from the paper's own taxonomy (LLM agents, scientific paper production, SOTA atlas, human-in-the-loop, provenance)"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 12,
+%%       "id": "classification-line",
+%%       "kind": "declaration",
+%%       "recorded": "2026-11-11T02:29:45.193279+00:00",
+%%       "value": "arXiv cs.AI (primary); cross-list cs.SE, cs.HC"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 23,
+%%       "id": "skeleton",
+%%       "kind": "fact",
+%%       "recorded": "2026-11-11T11:33:20.188714+00:00",
+%%       "resolution": "measured by the skeleton verb on 2026-11-11 (SKELETON_ALREADY_DECIDED answers respected): relatedWork=False, datasetPlacement='materials-and-methods'; body sections in order: introduction, materials-and-methods, experimental-setup, results-and-discussion, limitations, conclusions (no Related Work section); plus title-and-keywords, abstract, back-matter; 43 block pairs opened empty in paper/main.tex"
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars",
+%%             "Hypotheses",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "1ba9314b37752ad88d5738c1cdf5d805cbc4c8587af1907c12eda7ba938fdf9b",
+%%       "fixed": true,
+%%       "generation": 29,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r03.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-12T23:10:38.184521+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r03.md",
+%%       "root": "proposals",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-proposal",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 30,
+%%       "id": "materials-and-methods.mm-proposal::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-12T23:10:46.804148+00:00",
+%%       "sections": [
+%%         "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%         "Central problem and pillars",
+%%         "Hypotheses",
+%%         "The proposal in the SOTA sky"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Overview",
+%%             "Experiment [exp:E1-prov]",
+%%             "Question and arms",
+%%             "Claim set",
+%%             "Metrics",
+%%             "Validation scheme",
+%%             "Adjudication and honesty constraints"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "e854e9031c4211c7b7eb07b763694264bb24e0f93ac2eb4f3528e6b00456c35e",
+%%       "fixed": true,
+%%       "generation": 31,
+%%       "id": "separation::experiments::experiments::experiments-citation-provenance-v02.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T01:25:07.509767+00:00",
+%%       "revision": "experiments-citation-provenance-v02.md",
+%%       "root": "experiments",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "limitations.lim-validation-items",
+%%       "fact": "experimental-design",
+%%       "fixed": false,
+%%       "generation": 76,
+%%       "id": "limitations.lim-validation-items::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T01:25:16.263704+00:00",
+%%       "sections": [
+%%         "Overview",
+%%         "Experiment [exp:E1-prov]",
+%%         "Question and arms",
+%%         "Claim set",
+%%         "Metrics",
+%%         "Validation scheme",
+%%         "Adjudication and honesty constraints"
+%%       ]
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 35,
+%%       "id": "dataset",
+%%       "kind": "fact",
+%%       "recorded": "2026-11-13T01:50:11.556766+00:00",
+%%       "resolution": "The experiment's claim corpus is the frozen E1 claim set at .scratch/runs/e1/claim-set-frozen/ — 17 files sha256-verified against its own MANIFEST.json (16 hashes re-verified this session against the live paths; the manifest's paper/main.tex entry matches the frozen snapshot included in the set). It holds the audited claim corpus of experiment E1-citation-provenance: the per-block claim adjudication JSONL for Arm A (the pipeline's own pre-existing validate records: introduction.block-2..block-6, materials-and-methods.mm-proposal, conclusions.concl-block-1/3/4, limitations.lim-proposal-items/lim-validation-items/lim-closing and the back-matter availability/AI-use blocks) cut from main.tex at freeze, plus experiments-citation-provenance-v01.md, the pre-registered protocol."
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 37,
+%%       "id": "implementation",
+%%       "kind": "fact",
+%%       "recorded": "2026-11-13T01:50:22.898214+00:00",
+%%       "resolution": "The implementation is the papersmith pipeline under measurement in E1-citation-provenance: the paper_cli.py verb set of the paper-writing skill plus the E1 adjudicator/runner shipped under experiments/ (e1_citation_provenance/), run keyless and stdlib-only on the workspace's own manuscript state; Arm B used the glm5.3-flash model through the same runner. No hardware-accelerated training run is involved in the measured pipeline; the measured artefact is the adjudication of manuscript claims against verbatim source spans."
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 38,
+%%       "id": "results",
+%%       "kind": "fact",
+%%       "recorded": "2026-11-13T01:50:23.095935+00:00",
+%%       "resolution": "E1-citation-provenance results, quoted from the frozen metrics (.scratch/runs/e1/stats-frozen/): Arm A (anchored, 65 claims): citation recall 1.0, precision 1.0, F1 1.0; ghost-reference rate 0.0; unsupported-claim rate 6.15% (4/65; all four are stale-locator cases from post-validation source changes, and the two residual genuine-history unsupported are described in metrics/arm_a.json as superseded-history accounting). Arm B (unanchored, glm5.3-flash, 3 seeds, 214 claim adjudications): unsupported-claim rate 1.00 ± 0.00 under the pre-registered strict verbatim operationalization; ghost-reference rate 0.0 (all citations trace to the source pool; the failure mode is unanchored content, not invented references). Statistics: claim-level McNemar not computable (0 exact-text pairs across arms — declared deviation); section-level Wilcoxon signed-rank exact over n=3 section pairs, W=6, p=0.25 per endpoint (all three signs favor Arm A; mean section difference +0.9877 for the unsupported-negative endpoint; significance structurally unattainable at n=3 — the exact floor is 0.25), declared as an effect-plus-deviation, never a fabricated p. The blind human spot-check (12 items, ≥5% per seed) is a protocol component whose operator answers are pending and is not claimed complete."
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "introduction.block-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Provenance — frozen MANIFEST sha256 ledger",
+%%             "Pre-registered protocol (experiments-citation-provenance-v01.md)",
+%%             "Claim adjudication ledgers"
+%%           ]
+%%         },
+%%         {
+%%           "block": "abstract.slot-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Identity"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "ea4a988545286472e992b5d93c59ea3906630ee344209f84bc3f430bca0992eb",
+%%       "fixed": true,
+%%       "generation": 39,
+%%       "id": "separation::evidence::claim-set-frozen::claim-set-frozen.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "claim-set-frozen",
+%%       "recorded": "2026-11-13T02:25:53.989607+00:00",
+%%       "revision": "claim-set-frozen.md",
+%%       "root": "evidence",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Overview",
+%%             "Experiment [exp:E1-prov]",
+%%             "Question and arms",
+%%             "Claim set",
+%%             "Metrics",
+%%             "Validation scheme",
+%%             "Adjudication and honesty constraints"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "e854e9031c4211c7b7eb07b763694264bb24e0f93ac2eb4f3528e6b00456c35e",
+%%       "fixed": true,
+%%       "generation": 40,
+%%       "id": "separation::experiments::experiments::experiments-citation-provenance-v02.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T02:25:54.203212+00:00",
+%%       "revision": "experiments-citation-provenance-v02.md",
+%%       "root": "experiments",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "fact": "dataset",
+%%       "fixed": true,
+%%       "generation": 41,
+%%       "id": "introduction.block-1::dataset",
+%%       "kind": "binding",
+%%       "lineage": "claim-set-frozen",
+%%       "recorded": "2026-11-13T02:26:02.332345+00:00",
+%%       "sections": [
+%%         "Provenance — frozen MANIFEST sha256 ledger",
+%%         "Pre-registered protocol (experiments-citation-provenance-v01.md)",
+%%         "Claim adjudication ledgers"
+%%       ]
+%%     },
+%%     {
+%%       "block": "abstract.slot-5",
+%%       "fact": "experimental-design",
+%%       "fixed": false,
+%%       "generation": 75,
+%%       "id": "abstract.slot-5::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T02:26:02.572128+00:00",
+%%       "sections": [
+%%         "Overview",
+%%         "Experiment [exp:E1-prov]",
+%%         "Question and arms",
+%%         "Claim set",
+%%         "Metrics",
+%%         "Validation scheme",
+%%         "Adjudication and honesty constraints"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Overview",
+%%             "Experiment [exp:E1-prov]",
+%%             "Question and arms",
+%%             "Claim set",
+%%             "Metrics",
+%%             "Validation scheme",
+%%             "Adjudication and honesty constraints"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "e854e9031c4211c7b7eb07b763694264bb24e0f93ac2eb4f3528e6b00456c35e",
+%%       "fixed": true,
+%%       "generation": 44,
+%%       "id": "separation::experiments::experiments::experiments-citation-provenance-v02.md::round-3",
+%%       "kind": "separation",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T03:09:41.021925+00:00",
+%%       "revision": "experiments-citation-provenance-v02.md",
+%%       "root": "experiments",
+%%       "round": 3,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "fact": "experimental-design",
+%%       "fixed": false,
+%%       "generation": 73,
+%%       "id": "introduction.block-5::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T03:10:07.527168+00:00",
+%%       "sections": [
+%%         "Overview",
+%%         "Experiment [exp:E1-prov]",
+%%         "Question and arms",
+%%         "Claim set",
+%%         "Metrics",
+%%         "Validation scheme",
+%%         "Adjudication and honesty constraints"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Provenance — frozen MANIFEST sha256 ledger",
+%%             "Pre-registered protocol (experiments-citation-provenance-v01.md)",
+%%             "Claim adjudication ledgers",
+%%             "Identity"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "ea4a988545286472e992b5d93c59ea3906630ee344209f84bc3f430bca0992eb",
+%%       "fixed": true,
+%%       "generation": 46,
+%%       "id": "separation::evidence::claim-set-frozen::claim-set-frozen.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "claim-set-frozen",
+%%       "recorded": "2026-11-13T03:12:44.102156+00:00",
+%%       "revision": "claim-set-frozen.md",
+%%       "root": "evidence",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "experimental-setup.es-assessment",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Overview",
+%%             "Experiment [exp:E1-prov]",
+%%             "Question and arms",
+%%             "Claim set",
+%%             "Metrics",
+%%             "Validation scheme",
+%%             "Adjudication and honesty constraints"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "e854e9031c4211c7b7eb07b763694264bb24e0f93ac2eb4f3528e6b00456c35e",
+%%       "fixed": true,
+%%       "generation": 48,
+%%       "id": "separation::experiments::experiments::experiments-citation-provenance-v02.md::round-4",
+%%       "kind": "separation",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T03:17:58.946447+00:00",
+%%       "revision": "experiments-citation-provenance-v02.md",
+%%       "root": "experiments",
+%%       "round": 4,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "experimental-setup.es-assessment",
+%%       "fact": "experimental-design",
+%%       "fixed": false,
+%%       "generation": 85,
+%%       "id": "experimental-setup.es-assessment::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments",
+%%       "recorded": "2026-11-13T03:17:59.094403+00:00",
+%%       "sections": [
+%%         "Overview",
+%%         "Experiment [exp:E1-prov]",
+%%         "Question and arms",
+%%         "Claim set",
+%%         "Metrics",
+%%         "Validation scheme",
+%%         "Adjudication and honesty constraints"
+%%       ]
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 51,
+%%       "id": "formulation",
+%%       "kind": "fact",
+%%       "recorded": "2026-11-13T03:35:53.670374+00:00",
+%%       "resolution": "The mathematical formulation is the accepted proposal r03 (proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r03.md): Papersmith as a workspace-orchestrated framework for AI-assisted scientific paper production, stated through its central problem (unverifiable provenance of claims in AI-assisted scientific manuscripts, measured as the share of drafted statements lacking a verbatim source quote), its three pillars C1-C3 (Verbatim-evidence substrate; Human decision gates as architecture; Decoupled workspace orchestration), its hypotheses H1-H3 with their pool evidence, and its mechanism across decoupled, tool-mediated workspaces (literature ingestion, proposal deliberation, SOTA-atlas construction, novelty gating, remote execution, manuscript writing)."
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "1ba9314b37752ad88d5738c1cdf5d805cbc4c8587af1907c12eda7ba938fdf9b",
+%%       "fixed": true,
+%%       "generation": 52,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r03.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-13T03:36:07.612793+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r03.md",
+%%       "root": "proposals",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "condition": {
+%%         "ignore": [
+%%           ".gitkeep",
+%%           ".paper-writing.json",
+%%           "e1_citation_provenance",
+%%           "experiments-citation-provenance-paired-v01.md",
+%%           "experiments-citation-provenance-paired-v02.md",
+%%           "experiments-citation-provenance-paired-v03.md",
+%%           "experiments-citation-provenance-paired-v04.md"
+%%         ],
+%%         "path": "experiments",
+%%         "type": "directory-empty-except"
+%%       },
+%%       "declined": true,
+%%       "fixed": true,
+%%       "generation": 61,
+%%       "id": "experimental-design",
+%%       "kind": "fact",
+%%       "reason": "Paper cualitativo sin experimentos (decision del operador, 2026-11-29); el protocolo E1 queda fuera de este paper y su material se conserva en experiments/.",
+%%       "recorded": "2026-11-29T14:46:44.343412+00:00"
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Competitive positioning (new in r08)"
+%%           ]
+%%         },
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization",
+%%             "Open items for this revision"
+%%           ]
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+%%       "fixed": true,
+%%       "generation": 62,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-29T15:04:09.678908+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md",
+%%       "root": "proposals",
+%%       "round": 1,
+%%       "score": 2
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "Formalization",
+%%             "Open items for this revision",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Competitive positioning (new in r08)"
+%%           ]
+%%         },
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization",
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+%%       "fixed": true,
+%%       "generation": 63,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-29T15:04:19.426047+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md",
+%%       "root": "proposals",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "Formalization",
+%%             "Open items for this revision",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Competitive positioning (new in r08)"
+%%           ]
+%%         },
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization",
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "experimental-setup.es-training-details",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+%%       "fixed": true,
+%%       "generation": 67,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md::round-3",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T03:14:37.555477+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md",
+%%       "root": "proposals",
+%%       "round": 3,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-borrowed-machinery",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 69,
+%%       "id": "materials-and-methods.mm-borrowed-machinery::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T03:14:40.571660+00:00",
+%%       "sections": [
+%%         "Central problem and pillars"
+%%       ]
+%%     },
+%%     {
+%%       "block": "experimental-setup.es-training-details",
+%%       "fact": "formulation",
+%%       "fixed": false,
+%%       "generation": 71,
+%%       "id": "experimental-setup.es-training-details::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T03:14:40.747833+00:00",
+%%       "sections": [
+%%         "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "Formalization",
+%%             "Open items for this revision",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Competitive positioning (new in r08)"
+%%           ]
+%%         },
+%%         {
+%%           "block": "experimental-setup.es-assessment",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "Formalization"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization",
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+%%       "fixed": true,
+%%       "generation": 72,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md::round-4",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:13:45.730243+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md",
+%%       "root": "proposals",
+%%       "round": 4,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "experimental-setup.es-assessment",
+%%       "fact": "formulation",
+%%       "fixed": false,
+%%       "generation": 84,
+%%       "id": "experimental-setup.es-assessment::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:13:53.310211+00:00",
+%%       "sections": [
+%%         "Hypotheses",
+%%         "Formalization"
+%%       ]
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 79,
+%%       "id": "introduction.block-5::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:13:59.097262+00:00",
+%%       "sections": [
+%%         "Competitive positioning (new in r08)"
+%%       ]
+%%     },
+%%     {
+%%       "block": "limitations.lim-validation-items",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 81,
+%%       "id": "limitations.lim-validation-items::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:13:59.357880+00:00",
+%%       "sections": [
+%%         "Formalization",
+%%         "Open items for this revision"
+%%       ]
+%%     },
+%%     {
+%%       "block": "abstract.slot-5",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 83,
+%%       "id": "abstract.slot-5::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:13:59.630042+00:00",
+%%       "sections": [
+%%         "Central problem and pillars",
+%%         "Hypotheses"
+%%       ]
+%%     },
+%%     {
+%%       "block": "limitations.lim-failure-mode",
+%%       "fact": "results",
+%%       "fixed": false,
+%%       "generation": 88,
+%%       "id": "limitations.lim-failure-mode::results",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:33:36.549258+00:00",
+%%       "sections": [
+%%         "Limitations"
+%%       ]
+%%     },
+%%     {
+%%       "block": "concl-block-2",
+%%       "fact": "results",
+%%       "fixed": false,
+%%       "generation": 89,
+%%       "id": "concl-block-2::results",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:33:36.719996+00:00",
+%%       "sections": [
+%%         "Central problem and pillars"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "Formalization",
+%%             "Open items for this revision",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Competitive positioning (new in r08)"
+%%           ]
+%%         },
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization",
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-4",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-6",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-7",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "The proposal in the SOTA sky"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "limitations.lim-opening-concession",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "limitations.lim-failure-mode",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "conclusions.concl-block-2",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+%%       "fixed": true,
+%%       "generation": 90,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md::round-5",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:40:31.951926+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md",
+%%       "root": "proposals",
+%%       "round": 5,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "abstract.slot-4",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 95,
+%%       "id": "abstract.slot-4::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:40:36.726316+00:00",
+%%       "sections": [
+%%         "Central problem and pillars",
+%%         "Hypotheses"
+%%       ]
+%%     },
+%%     {
+%%       "block": "abstract.slot-6",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 96,
+%%       "id": "abstract.slot-6::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:40:36.881299+00:00",
+%%       "sections": [
+%%         "Hypotheses"
+%%       ]
+%%     },
+%%     {
+%%       "block": "limitations.lim-opening-concession",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 98,
+%%       "id": "limitations.lim-opening-concession::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:40:37.146347+00:00",
+%%       "sections": [
+%%         "Formalization"
+%%       ]
+%%     },
+%%     {
+%%       "block": "limitations.lim-failure-mode",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 99,
+%%       "id": "limitations.lim-failure-mode::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:40:37.270822+00:00",
+%%       "sections": [
+%%         "Open items for this revision"
+%%       ]
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-2",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 100,
+%%       "id": "conclusions.concl-block-2::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:40:37.394565+00:00",
+%%       "sections": [
+%%         "Hypotheses"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "How it works: ingestion, proposal deliberation, the SOTA atlas, novelty gating, remote execution, and manuscript generation across decoupled, tool-mediated workspaces",
+%%             "Central problem and pillars"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses",
+%%             "Formalization",
+%%             "Open items for this revision",
+%%             "The proposal in the SOTA sky"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Competitive positioning (new in r08)"
+%%           ]
+%%         },
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization",
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-4",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Central problem and pillars",
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-6",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-7",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "The proposal in the SOTA sky",
+%%             "Central problem and pillars"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "limitations.lim-opening-concession",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Formalization"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "limitations.lim-failure-mode",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Open items for this revision"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "conclusions.concl-block-2",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Hypotheses"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+%%       "fixed": true,
+%%       "generation": 101,
+%%       "id": "separation::proposals::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste::research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md::round-6",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:41:12.865240+00:00",
+%%       "revision": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md",
+%%       "root": "proposals",
+%%       "round": 6,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "abstract.slot-7",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 103,
+%%       "id": "abstract.slot-7::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste",
+%%       "recorded": "2026-11-30T20:41:13.247812+00:00",
+%%       "sections": [
+%%         "The proposal in the SOTA sky",
+%%         "Central problem and pillars"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Evidence the case reads",
+%%             "Own workspace: observed state",
+%%             "Anonymized workspace"
+%%           ]
+%%         },
+%%         {
+%%           "block": "abstract.slot-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Evidence the case reads"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "be190e3690c84f403bef93b92b8bc6c556fe6193eee0f484c9255850bfa9cebb",
+%%       "fixed": true,
+%%       "generation": 104,
+%%       "id": "separation::evidence::case-workspaces::case-workspaces.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "case-workspaces",
+%%       "recorded": "2026-11-30T22:33:15.167103+00:00",
+%%       "revision": "case-workspaces.md",
+%%       "root": "evidence",
+%%       "round": 1,
+%%       "score": 1
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Evidence the case reads",
+%%             "Own workspace: observed state",
+%%             "Anonymized workspace",
+%%             "Identity"
+%%           ]
+%%         },
+%%         {
+%%           "block": "abstract.slot-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Evidence the case reads"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "be190e3690c84f403bef93b92b8bc6c556fe6193eee0f484c9255850bfa9cebb",
+%%       "fixed": true,
+%%       "generation": 105,
+%%       "id": "separation::evidence::case-workspaces::case-workspaces.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "case-workspaces",
+%%       "recorded": "2026-11-30T22:33:19.499847+00:00",
+%%       "revision": "case-workspaces.md",
+%%       "root": "evidence",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-dataset",
+%%       "fact": "dataset",
+%%       "fixed": true,
+%%       "generation": 112,
+%%       "id": "materials-and-methods.mm-dataset::dataset",
+%%       "kind": "binding",
+%%       "lineage": "case-workspaces",
+%%       "recorded": "2026-11-30T22:37:18.223147+00:00",
+%%       "sections": [
+%%         "Evidence the case reads",
+%%         "Own workspace: observed state",
+%%         "Anonymized workspace",
+%%         "Identity"
+%%       ]
+%%     },
+%%     {
+%%       "block": "abstract.slot-1",
+%%       "fact": "dataset",
+%%       "fixed": true,
+%%       "generation": 113,
+%%       "id": "abstract.slot-1::dataset",
+%%       "kind": "binding",
+%%       "lineage": "case-workspaces",
+%%       "recorded": "2026-11-30T22:37:18.378480+00:00",
+%%       "sections": [
+%%         "Evidence the case reads"
+%%       ]
+%%     }
+%%   ]
+%% }
+%% paper-writing declarations end
+%% paper-writing provenance begin sha256=ed5eaad1782b503ff9c74c2c12044977341b2d12b5ad4865ed8c6fe38dc19d8b
+%% {
+%%   "records": [
+%%     {
+%%       "block": "back-matter.bm-ai-use-declaration",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
+%%       "generation": 30,
+%%       "written": "2026-11-12T23:38:34.914419+00:00"
+%%     },
+%%     {
+%%       "block": "results-and-discussion.rd-general-task",
+%%       "contract": "sections/03-results-and-discussion.md",
+%%       "contract_sha256": "861fe4a5f92f5815450f9741f52c4f210fe37fad96dc8115df81780ae375d4c1",
+%%       "generation": 53,
+%%       "written": "2026-11-13T04:53:28.464858+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/06-introduction.md",
+%%       "contract_sha256": "300f8533d8837cc3013bd8309d87bfb068d8c0facbd206f90354782c45303359",
+%%       "generation": 85,
+%%       "written": "2026-11-30T20:22:55.665306+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-opening-concession",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/04-limitations.md",
+%%       "contract_sha256": "530a7006c357456716c341c8b9e75f38d8f3d653d91d73c4a3ce6cf6aebe293d",
+%%       "generation": 103,
+%%       "written": "2026-11-30T20:42:25.594757+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-7",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/08-abstract.md",
+%%       "contract_sha256": "bffe6eb410f559dedd1a9d5314e273fb66af21dcd86bfd1c02d65ee2edbed9ff",
+%%       "generation": 103,
+%%       "written": "2026-11-30T20:43:46.214647+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-6",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/08-abstract.md",
+%%       "contract_sha256": "bffe6eb410f559dedd1a9d5314e273fb66af21dcd86bfd1c02d65ee2edbed9ff",
+%%       "generation": 103,
+%%       "written": "2026-11-30T20:44:45.689403+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/06-introduction.md",
+%%       "contract_sha256": "300f8533d8837cc3013bd8309d87bfb068d8c0facbd206f90354782c45303359",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:08:26.598036+00:00"
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-proposal",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/01-materials-and-methods.md",
+%%       "contract_sha256": "35014fd1df614686bd7885dbdae71339a574e35b15e91d312ce797e7ef9cbad5",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:08:27.312393+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-4",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/08-abstract.md",
+%%       "contract_sha256": "bffe6eb410f559dedd1a9d5314e273fb66af21dcd86bfd1c02d65ee2edbed9ff",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:08:27.667860+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-1",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/07-conclusions.md",
+%%       "contract_sha256": "36003fdd38e27d4594a3ba990afa1f539beb530c9c12bd82c7fa9ec979d12622",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:08:27.875654+00:00"
+%%     },
+%%     {
+%%       "block": "results-and-discussion.rd-illustrative",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/03-results-and-discussion.md",
+%%       "contract_sha256": "833e360ab3515b853194089e0bcc69da2e6d3a3844000ba395a4d184371bec02",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:08:28.075039+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-proposal-items",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/04-limitations.md",
+%%       "contract_sha256": "530a7006c357456716c341c8b9e75f38d8f3d653d91d73c4a3ce6cf6aebe293d",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:27:26.205864+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-2",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/07-conclusions.md",
+%%       "contract_sha256": "36003fdd38e27d4594a3ba990afa1f539beb530c9c12bd82c7fa9ec979d12622",
+%%       "generation": 103,
+%%       "written": "2026-11-30T22:27:26.498160+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/06-introduction.md",
+%%       "contract_sha256": "300f8533d8837cc3013bd8309d87bfb068d8c0facbd206f90354782c45303359",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:43:17.448715+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-validation-items",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/04-limitations.md",
+%%       "contract_sha256": "530a7006c357456716c341c8b9e75f38d8f3d653d91d73c4a3ce6cf6aebe293d",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:43:17.774711+00:00"
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-dataset",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/01-materials-and-methods.md",
+%%       "contract_sha256": "35014fd1df614686bd7885dbdae71339a574e35b15e91d312ce797e7ef9cbad5",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:43:18.356330+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-data-availability",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/10-back-matter.md",
+%%       "contract_sha256": "74d1552f16d3905df798cce2048cd74e4aa35f71091ca3b00a117ce2ad582fc7",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:43:54.690984+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-1",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/08-abstract.md",
+%%       "contract_sha256": "bffe6eb410f559dedd1a9d5314e273fb66af21dcd86bfd1c02d65ee2edbed9ff",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:44:17.694349+00:00"
+%%     },
+%%     {
+%%       "block": "results-and-discussion.rd-contribution-blocks",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/03-results-and-discussion.md",
+%%       "contract_sha256": "833e360ab3515b853194089e0bcc69da2e6d3a3844000ba395a4d184371bec02",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:50:05.458011+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4a",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/06-introduction.md",
+%%       "contract_sha256": "300f8533d8837cc3013bd8309d87bfb068d8c0facbd206f90354782c45303359",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:54:56.020530+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-closing",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/04-limitations.md",
+%%       "contract_sha256": "530a7006c357456716c341c8b9e75f38d8f3d653d91d73c4a3ce6cf6aebe293d",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:54:56.383903+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-3",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/07-conclusions.md",
+%%       "contract_sha256": "36003fdd38e27d4594a3ba990afa1f539beb530c9c12bd82c7fa9ec979d12622",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:54:56.607988+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-4",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/07-conclusions.md",
+%%       "contract_sha256": "36003fdd38e27d4594a3ba990afa1f539beb530c9c12bd82c7fa9ec979d12622",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:54:56.825550+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-5",
+%%       "contract": "/home/andresmarino/Documents/smithPaperArxiv/sections/08-abstract.md",
+%%       "contract_sha256": "bffe6eb410f559dedd1a9d5314e273fb66af21dcd86bfd1c02d65ee2edbed9ff",
+%%       "generation": 113,
+%%       "written": "2026-11-30T22:55:31.923570+00:00"
+%%     }
+%%   ]
+%% }
+%% paper-writing provenance end

@@ -1,0 +1,190 @@
+{
+  "title": "Papersmith: a workspace-orchestrated framework for AI-assisted scientific paper production",
+  "target_journal": "arXiv (divulgative/expository preprint)",
+  "authors": "",
+  "trl": "Phase 4 steps complete (proposal r07, 2026-11-20: H1 restated on the judged support rate V, new Ec. 4 with support verifiers independent of the checker, E1 declared as a protocol with criteria fixed before the run; Ec. 1-3, H2, H3 and pillars unchanged from r06)",
+  "executive_summary": "This expository paper explains how Papersmith produces scientific papers as decoupled, tool-mediated workspaces around verbatim-evidence SOTA constellations and explicit human decision gates. It contrasts the framework against the agentic paper-writing landscape, organized into families, to characterize where its architecture is distinctive and where its ingredients are already known.",
+  "novelty": {
+    "problem_statement": "Unverifiable provenance of claims in AI-assisted scientific manuscripts, measured as the share of drafted statements lacking a verbatim source quote, across agentic paper-writing workflows.",
+    "problem_tree": {
+      "central": {
+        "text": "Unverifiable provenance of claims in AI-assisted scientific manuscripts, measured as the share of drafted statements lacking a verbatim source quote, across agentic paper-writing workflows."
+      },
+      "causes": [
+        {
+          "id": "DC1",
+          "text": "Manuscripts generated end-to-end by monolithic agents without per-claim source anchoring."
+        },
+        {
+          "id": "DC2",
+          "text": "Human involvement reduced to optional post-hoc feedback rather than decision gates between production stages."
+        },
+        {
+          "id": "DC3",
+          "text": "Agent evaluation focused on end-product quality while leaving each claim's evidential trace unmeasured."
+        }
+      ],
+      "effects": [
+        {
+          "id": "EF1",
+          "text": "Hallucinated or unverifiable citations surviving into published drafts.",
+          "caused_by": [
+            "DC1"
+          ]
+        },
+        {
+          "id": "EF2",
+          "text": "Operators unable to audit which claims are grounded while writing, rather than after acceptance.",
+          "caused_by": [
+            "DC2",
+            "DC3"
+          ]
+        }
+      ]
+    },
+    "pillars": [
+      {
+        "id": "C1",
+        "name": "Verbatim-evidence substrate",
+        "badge": "evidence",
+        "color": "#38bdf8",
+        "summary": "Every claim anchored to a verbatim abstract quote through a SOTA constellation validated by a deterministic checker.",
+        "details": "The writing workspace is built on a pool of resolved references whose abstracts are quoted verbatim, mapped into a checked atlas (check_atlas.py refuses any quote that is not a verbatim substring of the stored abstract). The paper's own atlas serves as the living demonstration."
+      },
+      {
+        "id": "C2",
+        "name": "Tutors, judges and human decision gates",
+        "badge": "tutors-judges",
+        "color": "#34d399",
+        "summary": "Tutor agents that accompany the operator's understanding and judge agents that criticize each artifact, around explicit stages where the operator decides.",
+        "details": "Papersmith does not promise automatic papers. Socratic mathematics and experiments tutors accompany the operator's understanding; a venue-style reviewer, a novelty screener, an experiments reviewer, and contract, grounding and figure auditors criticize each artifact. Deliberation stages and the novelty gate keep the decision with the operator, so human feedback is preserved as the decision rather than reduced to optional post-hoc comments. The paper argues the architectural role, not the ingredient."
+      },
+      {
+        "id": "C3",
+        "name": "Decoupled workspace orchestration",
+        "badge": "orchestration",
+        "color": "#a78bfa",
+        "summary": "A CLI orchestrator coordinating decoupled skills across the production cycle, instead of a single monolithic autonomous agent.",
+        "details": "Literature ingestion, proposal deliberation, atlas construction, novelty gating, remote execution and manuscript writing live as decoupled skills inside one workspace contract, in explicit contrast to end-to-end autonomous research agents and pure agent-chaining frameworks."
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "H1",
+        "title": "Verbatim anchoring keeps citations supported",
+        "statement": "On the same claims and sources, a workflow anchoring citations to verbatim quotes via a deterministic checker yields a higher judged support rate than an unanchored LLM, V(D_A) > V(D_B) (Ec. 4), with citation F1 not lower beyond a declared margin; U (Ec. 1) is descriptive.",
+        "pillars": [
+          "C1"
+        ],
+        "status": "provisional",
+        "evidence": "Pool evidence: OpenScholar reports GPT-4o hallucinating citations 78-90% of the time while its own citation-backed pipeline reaches human-expert accuracy (arXiv:2411.14199); PaperQA motivates RAG provenance against hallucination (arXiv:2312.07559). The contrast argues the substrate role, not the retrieval ingredient."
+      },
+      {
+        "id": "H2",
+        "title": "Gates beat post-hoc feedback for auditability",
+        "statement": "Positioning human decisions as gates that lock the operator's actions until a decision is recorded makes intermediate artifacts auditable while writing; the current release has one such gate, the novelty decision, binding the interface rather than direct tool use.",
+        "pillars": [
+          "C2"
+        ],
+        "status": "provisional",
+        "evidence": "Pool evidence: Agent Laboratory reports that human involvement providing feedback at each stage significantly improves overall research quality (arXiv:2501.04227); the gate-as-architecture reading is the paper's own contribution, graded provisional-tension by the screening."
+      },
+      {
+        "id": "H3",
+        "title": "Decoupled skills cover the cycle without a monolith",
+        "statement": "A workspace of decoupled skills orchestrated by a CLI can cover the full paper-production cycle that monolithic end-to-end agents claim, while keeping every intermediate state inspectable and gated.",
+        "pillars": [
+          "C3"
+        ],
+        "status": "provisional",
+        "evidence": "Pool evidence: The AI Scientist claims fully automatic end-to-end discovery (arXiv:2408.06292) while EXP-Bench measures only 0.5% of complete research experiments executed correctly (arXiv:2505.24785), and MetaGPT's assembly line shows decomposition works (arXiv:2308.00352); the workspace-orchestrator composition is provisional-novel by pool silence."
+      }
+    ]
+  },
+  "contribution_type": {
+    "type": "Concept & Feasibility",
+    "why": "r06 argues a design point. H1 is a comparative feasibility claim: U(D_A) < U(D_B) (Ec. 1), plus citation F1 under an independent judgment. It is now planned as a 22-claim paired test (exp:E1-prov), which has not been run. H2 'is argued from the architecture and is not measured by E1'. Ec. 1-3 define a rate, a substring predicate and an unlocking rule, and none of them is a theorem. So the contribution is that an architecture with tutors, judges and gates is feasible.",
+    "affinity": {
+      "Concept & Feasibility": {
+        "score": 86,
+        "why": "Fits the type: the architecture is shown through the paper's own atlas and a planned paired test of H1, with two NLI judges independent of the locator. Risk to the bar: 22 claims may give fewer than 6 discordant pairs (inconclusive), and H2 is only argued."
+      },
+      "Use-Inspired": {
+        "score": 55,
+        "why": "The use case is real: auditable claim provenance, and tutors that support the operator's understanding. But no non-ML baseline such as manual reference checking is planned, and the target is paper production in general rather than one domain."
+      },
+      "General": {
+        "score": 38,
+        "why": "The five-family comparison reads as General. But beyond E1 (one manuscript, 22 claims, citation attachment on fixed claims), no broad empirical advance over prior systems is planned."
+      },
+      "Theory": {
+        "score": 7,
+        "why": "Ec. 1-3 define a rate, an existential substring predicate and a product of gate indicators. No theorem, proof or bound is derived, and U(D)=0 for a refusing pipeline is said to hold by construction."
+      },
+      "Negative Results": {
+        "score": 6,
+        "why": "No central expectation is refuted yet. The protocol's novelty clause (if Arm B is judged as supportive, the substrate 'adds auditability but not support') could become a negative result only after the run."
+      }
+    }
+  },
+  "conceptual_map": {
+    "layers": [
+      {
+        "name": "Layer 1: Papersmith architecture",
+        "color": "#38bdf8",
+        "tag": "framework",
+        "description": "The workspace orchestrator and its decoupled skills: plausibility/atlas, ingestion, deliberation, novelty gate, remote execution, manuscript writing.",
+        "nodes": [
+          {
+            "name": "CLI workspace orchestrator",
+            "desc": "One workspace contract binding skills, phases and gates."
+          },
+          {
+            "name": "SOTA atlas with verbatim evidence",
+            "desc": "Pool of resolved abstracts quoted verbatim into a checked 3D constellation."
+          },
+          {
+            "name": "Tutors, judges and decision gates",
+            "desc": "Tutors and judges that accompany the operator, and acceptance doors where the agent stops."
+          }
+        ]
+      },
+      {
+        "name": "Layer 2: The agentic landscape",
+        "color": "#34d399",
+        "tag": "sota",
+        "description": "The families the contrast organizes: end-to-end autonomous agents, literature-grounded synthesis, multi-agent orchestration, AI-for-science discovery, peer review and evaluation, surveys.",
+        "nodes": [
+          {
+            "name": "End-to-end autonomous research agents",
+            "desc": "AI Scientist, Agent Laboratory, AgentRxiv, CodeScientist, CycleResearcher, MLR-Copilot."
+          },
+          {
+            "name": "Literature-grounded synthesis and writing",
+            "desc": "PaperQA, OpenScholar, LitLLM, STORM."
+          },
+          {
+            "name": "Peer review and evaluation of AI agents",
+            "desc": "PaperBench, EXP-Bench, AgentReview, GPT-4 research feedback."
+          }
+        ]
+      },
+      {
+        "name": "Layer 3: The contrast",
+        "color": "#a78bfa",
+        "tag": "argument",
+        "description": "Where Papersmith stands: a third point between monolithic autonomy and agent chaining, argued family by family.",
+        "nodes": [
+          {
+            "name": "Third point between two poles",
+            "desc": "Neither monolithic autonomy nor pure agent-chaining: decoupled workspaces with verbatim evidence and gates."
+          },
+          {
+            "name": "Fair, non-promotional characterization",
+            "desc": "The taxonomy presented as one defensible map; ingredients credited to prior work, roles argued as the contribution."
+          }
+        ]
+      }
+    ]
+  }
+}

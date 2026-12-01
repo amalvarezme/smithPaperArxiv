@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "ideas": {
+    "problem:central": [
+      {
+        "id": "10.1145/3703155",
+        "why": "Survey documents that LLMs generate plausible yet nonfactual content, so claims an AI-assisted manuscript produces can be factually unfounded and need independent verification.",
+        "quote": "Nevertheless, LLMs are prone to hallucination, generating plausible yet nonfactual content."
+      },
+      {
+        "id": "10.1038/s41746-023-00819-6",
+        "why": "ChatGPT wrote believable medical abstracts whose cohort data was completely generated, showing manuscript claims whose provenance cannot be verified from the text.",
+        "quote": "Conclusion ChatGPT writes believable scientific abstracts, though with completely generated data."
+      },
+      {
+        "id": "10.1145/3571730",
+        "why": "Survey of NLG hallucination shows generated fluency hides unintended fabricated text that fails user expectations in real scenarios, which is the provenance risk the proposal targets.",
+        "quote": "However, it is also apparent that deep learning based generation is prone to hallucinate unintended text, which degrades the system performance and fails to meet user expectations in many real-world scenarios."
+      }
+    ],
+    "cause:DC1": [
+      {
+        "id": "10.1145/3703155",
+        "why": "Attributes hallucinations to the generation process itself: model outputs need detection and mitigation because generation alone yields plausible-but-nonfactual spans, i.e. no per-claim anchoring.",
+        "quote": "Nevertheless, LLMs are prone to hallucination, generating plausible yet nonfactual content."
+      },
+      {
+        "id": "10.1038/s41746-023-00819-6",
+        "why": "Shows end-to-end generation of whole abstracts from only a title and journal, with fabricated cohort numbers and no grounding in any real experiment.",
+        "quote": "Generated abstracts had a similar patient cohort size as original abstracts, though the exact numbers were fabricated."
+      },
+      {
+        "id": "2503.22708",
+        "why": "Demonstrates a semi-automated discovery agent that writes complete papers end to end, the monolithic generation mode whose claims lack verbatim evidence anchors.",
+        "quote": "Despite the surge of interest in autonomous scientific discovery (ASD) of software artifacts (e.g."
+      }
+    ],
+    "cause:DC2": [
+      {
+        "id": "10.1145/3802522",
+        "why": "Argues high-stakes AI systems need explicit abstention mechanisms that call for human intervention at decision time, not merely later correction, motivating built-in gates over post-hoc feedback.",
+        "quote": "The rapid integration of AI systems into high-stakes domains has revealed persistent issues of user distrust, algorithmic aversion, and over-reliance, highlighting the need for decision-making frameworks in which humans and machines synergistically collaborate towards the solution of the task."
+      },
+      {
+        "id": "10.1038/s41562-024-02024-1",
+        "why": "Meta-analysis shows human-AI combinations often underperform the better party unless the integration is deliberately designed, evidence that loose, optional collaboration does not substitute for structured oversight.",
+        "quote": "Each study was required to include an original human-participants experiment that evaluated the performance of humans alone, AI alone and human-AI combinations."
+      },
+      {
+        "id": "10.1038/s41746-023-00819-6",
+        "why": "Recommends post-hoc AI output detectors in the editorial process, illustrating that current practice reacts after generation instead of gating claims as they are made.",
+        "quote": "Abstract evaluation for journals and medical conferences must adapt policy and practice to maintain rigorous scientific standards; we suggest inclusion of AI output detectors in the editorial process and clear disclosure if these technologies are used."
+      }
+    ],
+    "cause:DC3": [
+      {
+        "id": "10.1145/3641289",
+        "why": "Organizes LLM evaluation into what/where/how dimensions whose benchmarks test task performance and not the evidential trace behind generated research text.",
+        "quote": "Secondly, we answer the ‘where’ and ‘how’ questions by diving into the evaluation methods and benchmarks, which serve as crucial components in assessing the performance of LLMs."
+      },
+      {
+        "id": "10.1145/3703155",
+        "why": "Reviews hallucination detection methods and benchmarks that measure factual consistency of outputs, none of which audit an evidential trace per claim.",
+        "quote": "Subsequently, we present a thorough overview of hallucination detection methods and benchmarks."
+      },
+      {
+        "id": "10.1038/s41746-023-00819-6",
+        "why": "Evaluates generated abstracts with detectors, plagiarism screens and blinded reviewers judging surface credibility, with no check of whether claims trace to real evidence.",
+        "quote": "We evaluated the abstracts using an artificial intelligence (AI) output detector, plagiarism detector, and had blinded human reviewers try to distinguish whether abstracts were original or generated."
+      }
+    ],
+    "pillar:C1": [
+      {
+        "id": "10.1007/s10462-026-11605-7",
+        "why": "RAG survey shows an external knowledge base grounds LLM output, addressing hallucination and domain expertise, the substrate the pillar requires.",
+        "quote": "Abstract Large language models (LLMs) have demonstrated great success in various fields, benefiting from their huge amount of parameters that store knowledge.However, LLMs still suffer from several key issues, such as hallucination problems, knowledge update issues, and lacking domain-specific"
+      },
+      {
+        "id": "10.1162/coli_a_00486",
+        "why": "Defines the AIS framework under which generated output is verified against an independent, provided source, i.e. attributability to held sources.",
+        "quote": "To this end, we present an evaluation framework, Attributable to Identified Sources (AIS), stipulating that NLG output pertaining to the external world is to be verified against an independent, provided source."
+      },
+      {
+        "id": "2411.14199",
+        "why": "OpenScholar synthesizes citation-backed responses by identifying relevant passages across 45 million open-access papers, precedent for evidence-anchored scientific writing.",
+        "quote": "We introduce OpenScholar, a specialized retrieval-augmented LM that answers scientific queries by identifying relevant passages from 45 million open-access papers and synthesizing citation-backed responses."
+      }
+    ],
+    "pillar:C2": [
+      {
+        "id": "10.1145/3802522",
+        "why": "Taxonomizes paradigms where AI abstains and hands the step to a human expert, the architectural form of a human decision gate.",
+        "quote": "Hybrid Decision-Making Systems (HDMS) have emerged as a paradigm where humans and AI jointly contribute to the same task, leveraging and integrating human strengths like domain expertise, contextual understanding and flexible reasoning, alongside machines’ computational power."
+      },
+      {
+        "id": "10.1038/s41562-024-02024-1",
+        "why": "Quantifies when human-AI combinations outperform either alone, guiding where a human gate should decide rather than the model.",
+        "quote": "Despite such a large body of work, we lack a broad conceptual understanding of when combinations of humans and AI are better than either alone."
+      },
+      {
+        "id": "10.1145/3841472",
+        "why": "Concludes successful human-AI systems are the product of human-centered design with governance frameworks in high-stakes domains, not automatic results of stronger models.",
+        "quote": "Our review shows that successful HAI systems are not the automatic result of stronger models but the product of careful, human-centered design."
+      }
+    ],
+    "pillar:C3": [
+      {
+        "id": "10.1007/s11704-024-40231-1",
+        "why": "Surveys LLM agents under a unified framework of separated construction modules, applications and evaluation, supporting decoupled skills rather than one monolithic loop.",
+        "quote": "We first discuss the construction of LLM-based autonomous agents, proposing a unified framework that encompasses much of previous work."
+      },
+      {
+        "id": "2308.08155",
+        "why": "AutoGen builds LLM applications from multiple agents with flexible, programmably defined interaction behaviors, the orchestration pattern the pillar generalizes to workspaces.",
+        "quote": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks."
+      }
+    ],
+    "hypothesis:H1": [
+      {
+        "id": "10.1162/coli_a_00486",
+        "why": "Operationalizes attributing generated statements to identified sources with a validated annotation pipeline, backing the claim that verbatim anchoring keeps citations auditable.",
+        "quote": "To this end, we present an evaluation framework, Attributable to Identified Sources (AIS), stipulating that NLG output pertaining to the external world is to be verified against an independent, provided source."
+      },
+      {
+        "id": "10.1007/s10462-026-11605-7",
+        "why": "Reviews retrieval grounding and its evaluation, the mechanism by which anchored claims stay checkable against the retrieved evidence.",
+        "quote": "Abstract Large language models (LLMs) have demonstrated great success in various fields, benefiting from their huge amount of parameters that store knowledge.However, LLMs still suffer from several key issues, such as hallucination problems, knowledge update issues, and lacking domain-specific"
+      },
+      {
+        "id": "2411.14199",
+        "why": "Shows synthesis quality depends on citation-backed answers, i.e. anchoring claims to verbatim passages is measurable and auditable.",
+        "quote": "We introduce OpenScholar, a specialized retrieval-augmented LM that answers scientific queries by identifying relevant passages from 45 million open-access papers and synthesizing citation-backed responses."
+      }
+    ],
+    "hypothesis:H2": [
+      {
+        "id": "10.1145/3802522",
+        "why": "Shows abstention-driven human integration improves reliability over autonomous AI action, evidence that gating beats unstructured correction paths.",
+        "quote": "This survey offers a structured overview of learning paradigms for HDMS, with a particular focus on uncertainty-driven abstention mechanisms, which determine when an AI system should act autonomously or when it should call for human intervention."
+      },
+      {
+        "id": "10.1038/s41562-024-02024-1",
+        "why": "Finds decision tasks suffer losses in human-AI combinations, implying post-hoc human feedback cannot recover what an embedded decision gate preserves.",
+        "quote": "Inspired by the increasing use of artificial intelligence (AI) to augment humans, researchers have studied human-AI systems involving different tasks, systems and populations."
+      },
+      {
+        "id": "10.1038/s41746-023-00819-6",
+        "why": "Human reviewers missed 14% of original abstracts as generated and found differentiation surprisingly hard, showing post-hoc screening is weak relative to a generation-time gate.",
+        "quote": "We evaluated the abstracts using an artificial intelligence (AI) output detector, plagiarism detector, and had blinded human reviewers try to distinguish whether abstracts were original or generated."
+      }
+    ],
+    "hypothesis:H3": [
+      {
+        "id": "10.1007/s11704-024-40231-1",
+        "why": "Reviews diverse LLM-agent applications across social science, natural science and engineering, supporting that separate skills can cover the whole research cycle.",
+        "quote": "Then, we present a overview of the diverse applications of LLM-based autonomous agents in social science, natural science, and engineering."
+      },
+      {
+        "id": "2308.08155",
+        "why": "AutoGen agents combine LLMs, human inputs and tools in programmable interaction modes, showing decoupled capabilities composing end-to-end workflows.",
+        "quote": "AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools."
+      },
+      {
+        "id": "2502.18864",
+        "why": "Co-Scientist organizes specialized agents into a structured scientific pipeline, evidence that a cycle of decoupled skills can execute research tasks.",
+        "quote": "To augment this process, we introduce Co-Scientist, a multi-agent AI system built on Gemini for structured scientific thinking and hypothesis generation."
+      }
+    ],
+    "layer:Layer 1: Papersmith architecture": [
+      {
+        "id": "2308.08155",
+        "why": "Foundational multi-agent orchestration the decoupled-skills workspace contrasts with and builds on.",
+        "quote": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks."
+      },
+      {
+        "id": "2308.00352",
+        "why": "Assembly-line role decomposition, the nearest structural neighbor of the workspace orchestrator.",
+        "quote": "MetaGPT utilizes an assembly line paradigm to assign diverse roles to various agents, efficiently breaking down complex tasks into subtasks involving many agents working together."
+      },
+      {
+        "id": "2408.06292",
+        "why": "The end-to-end agent architecture this workspace design answers with gates and evidence.",
+        "quote": "This paper presents the first comprehensive framework for fully automatic scientific discovery, enabling frontier large language models to perform research independently and communicate their findings."
+      }
+    ],
+    "layer:Layer 2: The agentic landscape": [
+      {
+        "id": "2501.04306",
+        "why": "The systematic survey organizing LLMs across the research cycle, the rival stage-wise map.",
+        "quote": "In recent years, the rapid advancement of Large Language Models (LLMs) has transformed the landscape of scientific research, offering unprecedented support across various stages of the research cycle."
+      },
+      {
+        "id": "2312.07559",
+        "why": "Literature-grounded RAG systems, one of the families the landscape layer presents.",
+        "quote": "Applying such models to the scientific literature may enable large-scale, systematic processing of scientific knowledge."
+      },
+      {
+        "id": "2502.18864",
+        "why": "AI co-scientist discovery systems, representing the AI-for-science family.",
+        "quote": "These real-world validations demonstrate the potential of Co-Scientist to accelerate scientific discovery and usher in an era of AI empowered scientists."
+      },
+      {
+        "id": "2504.01848",
+        "why": "Benchmarks evaluating AI research agents, representing the peer-review and evaluation family.",
+        "quote": "We introduce PaperBench, a benchmark evaluating the ability of AI agents to replicate state-of-the-art AI research."
+      }
+    ],
+    "layer:Layer 3: The contrast": [
+      {
+        "id": "2501.04227",
+        "why": "Per-stage human feedback, the strongest pool evidence for the gate-as-architecture contrast.",
+        "quote": "We deploy Agent Laboratory with various state-of-the-art LLMs and invite multiple researchers to assess its quality by participating in a survey, providing human feedback to guide the research process, and then evaluate the final paper."
+      },
+      {
+        "id": "2505.24785",
+        "why": "Measures complete-experiment success of agents, grounding the monolith's empirical gap.",
+        "quote": "We introduce EXP-Bench, a novel benchmark designed to systematically evaluate AI agents on complete research experiments sourced from influential AI publications."
+      },
+      {
+        "id": "2408.06292",
+        "why": "The monolithic pole the third-point argument is drawn against.",
+        "quote": "We introduce The AI Scientist, which generates novel research ideas, writes code, executes experiments, visualizes results, describes its findings by writing a full scientific paper, and then runs a simulated review process for evaluation."
+      }
+    ],
+    "equation:1": [
+      {
+        "id": "10.1162/coli_a_00486",
+        "why": "AIS defines the per-statement attribution judgment against a provided source; Eq. 1 aggregates its failures into a rate over claim-bearing sentences.",
+        "quote": "stipulating that NLG output pertaining to the external world is to be verified against an independent, provided source"
+      },
+      {
+        "id": "2411.14199",
+        "why": "Reports the share of hallucinated citations of an unanchored model, the kind of rate Eq. 1 measures for a draft.",
+        "quote": "While GPT4o hallucinates citations 78 to 90% of the time"
+      },
+      {
+        "id": "10.1145/3571730",
+        "why": "Situates Eq. 1 within the body of work that measures hallucinated text in generated output.",
+        "quote": "many studies have been presented in measuring and mitigating hallucinated texts"
+      }
+    ],
+    "equation:2": [
+      {
+        "id": "2312.07559",
+        "why": "Motivates binding generated answers to retrieved sources for provenance, which Eq. 2 turns into a verbatim binding predicate.",
+        "quote": "Retrieval-Augmented Generation (RAG) models have been proposed to reduce hallucinations and provide provenance for how an answer was generated"
+      },
+      {
+        "id": "2411.14199",
+        "why": "Shows citation-backed synthesis from identified passages, the substrate Eq. 2 checks quote by quote.",
+        "quote": "synthesizing citation-backed responses"
+      },
+      {
+        "id": "10.1145/3703155",
+        "why": "Notes the limits of retrieval-augmented LLMs against hallucination, supporting the caveat that a quote existing in a source does not prove support.",
+        "quote": "the current limitations faced by retrieval-augmented LLMs in combating hallucinations"
+      }
+    ],
+    "equation:3": [
+      {
+        "id": "2501.04227",
+        "why": "Agent Laboratory lets users intervene at each stage of the research process, the stage-wise human role that Eq. 3 makes a gate condition.",
+        "quote": "while enabling users to provide feedback and guidance at each stage"
+      },
+      {
+        "id": "2308.00352",
+        "why": "MetaGPT verifies intermediate results between workflow stages, the stage-ordered checking that Eq. 3 encodes as unlocking.",
+        "quote": "allowing agents with human-like domain expertise to verify intermediate results and reduce errors"
+      },
+      {
+        "id": "10.1145/3802522",
+        "why": "Frames when an AI system should act autonomously or defer to a human, the decision Eq. 3 assigns to recorded operator gates.",
+        "quote": "which determine when an AI system should act autonomously or when it should call for human intervention"
+      }
+    ],
+    "experiment:E1-prov": [
+      {
+        "id": "10.1162/coli_a_00486",
+        "why": "AIS frames E1's endpoint: each claim's output is verified against an independent, provided source, which the NLI judges apply per claim-citation pair.",
+        "quote": "stipulating that NLG output pertaining to the external world is to be verified against an independent, provided source"
+      },
+      {
+        "id": "2411.14199",
+        "why": "OpenScholar motivates the unanchored arm: an LLM writing with citations is reported to hallucinate them, the failure E1 measures on fixed claims.",
+        "quote": "While GPT4o hallucinates citations 78 to 90% of the time, OpenScholar achieves citation accuracy on par with human experts."
+      },
+      {
+        "id": "2312.07559",
+        "why": "PaperQA states the provenance goal the anchored arm pursues; E1 tests whether verbatim anchoring adds support beyond retrieval alone.",
+        "quote": "Retrieval-Augmented Generation (RAG) models have been proposed to reduce hallucinations and provide provenance for how an answer was generated."
+      }
+    ],
+    "equation:4": [
+      {
+        "id": "10.1162/coli_a_00486",
+        "why": "AIS verifies generated output against an independent, provided source; Eq. 4 makes that verification an entailment check by a model independent of the verbatim checker.",
+        "quote": "is to be verified against an independent, provided source"
+      },
+      {
+        "id": "2411.14199",
+        "why": "OpenScholar evaluates citation accuracy against human experts, the kind of citation-support rate Eq. 4 measures for a draft.",
+        "quote": "OpenScholar achieves citation accuracy on par with human experts"
+      },
+      {
+        "id": "10.1145/3703155",
+        "why": "Situates the automatic support verifier of Eq. 4 among hallucination detection methods for generated text.",
+        "quote": "we present a thorough overview of hallucination detection methods and benchmarks"
+      }
+    ]
+  }
+}

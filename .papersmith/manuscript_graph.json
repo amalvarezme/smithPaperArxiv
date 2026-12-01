@@ -1,0 +1,736 @@
+{
+  "edges": [
+    {
+      "from": "pillar:C1",
+      "rel": "predicts",
+      "to": "hypothesis:H1"
+    },
+    {
+      "from": "pillar:C2",
+      "rel": "predicts",
+      "to": "hypothesis:H2"
+    },
+    {
+      "from": "pillar:C3",
+      "rel": "predicts",
+      "to": "hypothesis:H3"
+    },
+    {
+      "from": "topic",
+      "rel": "frames",
+      "to": "problem"
+    },
+    {
+      "from": "problem",
+      "rel": "decomposes_into",
+      "to": "pillar:C1"
+    },
+    {
+      "from": "problem",
+      "rel": "decomposes_into",
+      "to": "pillar:C2"
+    },
+    {
+      "from": "problem",
+      "rel": "decomposes_into",
+      "to": "pillar:C3"
+    },
+    {
+      "from": "sota:arXiv:2606.12848",
+      "rel": "supports",
+      "to": "pillar:C2"
+    }
+  ],
+  "generated_from": {
+    ".papersmith/model_spec.json": "344e8807d6413472f9be8dc4ac5e6e3a118c45942731d928cdd2e9cae9ce11fd",
+    "experiments/experiments-citation-provenance-paired-v04.md": "21bc809af1bf11078aff28e33ee37ae8921dc7f2329129d43e1670d6d2c8ba69",
+    "paper/.paper-writing/evidence": "287f709efea4d791ebb61af41df05e09f472fdb5609839a44a0aaa3ab931a44a",
+    "paper/couplings.json": "6e2dcc841bb534f77d657a76755d684a1b886eaad85706692cea51049f3b8178",
+    "paper/main.tex": "fe2493d3eb8999388850805ec9e3c16df660808179a7346ff30610bf33b839e6",
+    "paper/refs.bib": "786c72597784a84585c7e4b2ad2ee72cd20abd2a1e36476966ddc7e4f6033eaf",
+    "papersmith.yaml": "1c031d3f4d7366405e7d4e5f0920a2f190d8026d3ba4e89c7e7fb12ea9d5e35b",
+    "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
+    "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json": "69a535c517922432feb5dd74cf0d26b77983aaef242bfc796f5b59c84344a1b9",
+    "sota-pool/atlas.json": "6ef44ccb2c7767b054807df95234494efde08a40efb7056dd04595d9718b2579",
+    "sota-pool/candidates.json": "0a9004280a96a4dafc798cae461f18d8c523d9b71a12d3321290f9bc79a574f8"
+  },
+  "nodes": [
+    {
+      "detail": "Scientific paper production; Agentic workspace orchestration",
+      "id": "topic",
+      "label": "Explain the papersmith-ai framework (divulgative paper): how it orchestrates decoupled research workspaces, ingestion, deliberation, SOTA atlas, novelty gates, and manuscript generation; contrast it against similar state-of-the-art agentic paper-writing frameworks",
+      "paper_blocks": [],
+      "source": {
+        "locator": "topic",
+        "path": "papersmith.yaml"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "topic"
+    },
+    {
+      "detail": "The central problem the proposal could resolve.",
+      "id": "problem",
+      "label": "Unverifiable provenance of claims",
+      "paper_blocks": [],
+      "source": {
+        "locator": "planet problem (slot problem)",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "problem"
+    },
+    {
+      "contribution": "contribution-1",
+      "detail": "Every claim anchored to a verbatim abstract quote through a SOTA constellation validated by a deterministic checker. The writing workspace is built on a pool of resolved references whose abstracts are quoted verbatim, mapped into a checked atlas (check_atlas.py refuses any quote that is not a verbatim substring of the stored abstract). The paper's own atlas serves as the living demonstration.",
+      "id": "pillar:C1",
+      "label": "Verbatim-evidence substrate",
+      "paper_blocks": [],
+      "source": {
+        "locator": "pillars[0]",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "pillar"
+    },
+    {
+      "contribution": "contribution-2",
+      "detail": "Tutor agents that accompany the operator's understanding and judge agents that criticize each artifact, around explicit stages where the operator decides. Papersmith does not promise automatic papers. Socratic mathematics and experiments tutors accompany the operator's understanding; a venue-style reviewer, a novelty screener, an experiments reviewer, and contract, grounding and figure auditors criticize each artifact. Deliberation stages and the novelty gate keep the decision with the operator, so human feedback is preserved as the decision rather than reduced to optional post-hoc comments. The paper argues the architectural role, not the ingredient.",
+      "id": "pillar:C2",
+      "label": "Tutors, judges and human decision gates",
+      "paper_blocks": [],
+      "source": {
+        "locator": "pillars[1]",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "pillar"
+    },
+    {
+      "contribution": "contribution-3",
+      "detail": "A CLI orchestrator coordinating decoupled skills across the production cycle, instead of a single monolithic autonomous agent. Literature ingestion, proposal deliberation, atlas construction, novelty gating, remote execution and manuscript writing live as decoupled skills inside one workspace contract, in explicit contrast to end-to-end autonomous research agents and pure agent-chaining frameworks.",
+      "id": "pillar:C3",
+      "label": "Decoupled workspace orchestration",
+      "paper_blocks": [],
+      "source": {
+        "locator": "pillars[2]",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "pillar"
+    },
+    {
+      "detail": "Given the same claims and sources, a workflow whose citations are anchored to verbatim quotes by a deterministic checker yields a higher judged support rate than an unanchored LLM (Ec. 4), not measured in this paper.",
+      "id": "hypothesis:H1",
+      "label": "Given the same claims and sources, a workflow whose citations are anchored to verbatim quotes by a deterministic checker yields a higher judged support rate than an unanchored LLM (Ec. 4), not measured in this paper.",
+      "paper_blocks": [],
+      "pillar": "C1",
+      "source": {
+        "locator": "hypotheses[0]",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "title": "Verbatim anchoring keeps citations supported",
+      "type": "hypothesis"
+    },
+    {
+      "detail": "Positioning human decisions as gates that lock the operator's actions until a decision is recorded makes intermediate artifacts auditable while writing.",
+      "id": "hypothesis:H2",
+      "label": "Positioning human decisions as gates that lock the operator's actions until a decision is recorded makes intermediate artifacts auditable while writing.",
+      "paper_blocks": [],
+      "pillar": "C2",
+      "source": {
+        "locator": "hypotheses[1]",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "title": "Gates beat post-hoc feedback for auditability",
+      "type": "hypothesis"
+    },
+    {
+      "detail": "A workspace of decoupled skills orchestrated by a CLI can cover the full paper-production cycle that monolithic end-to-end agents claim, while keeping every intermediate state inspectable and gated.",
+      "id": "hypothesis:H3",
+      "label": "A workspace of decoupled skills orchestrated by a CLI can cover the full paper-production cycle that monolithic end-to-end agents claim, while keeping every intermediate state inspectable and gated.",
+      "paper_blocks": [],
+      "pillar": "C3",
+      "source": {
+        "locator": "hypotheses[2]",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "title": "Decoupled skills cover the cycle without a monolith",
+      "type": "hypothesis"
+    },
+    {
+      "cite_keys": [
+        "lu2024aiscientist"
+      ],
+      "detail": "Agentic frameworks cover the full research pipeline of ideation, planning, experimentation, and paper writing.; End-to-end autonomous research agents generate research ideas, write code, run experiments, and produce a complete manuscript inside a single automated run.; End-to-end agents claim fully automatic scientific discovery.",
+      "id": "sota:2408.06292",
+      "label": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+      "paper_blocks": [
+        "introduction.block-2",
+        "introduction.block-3",
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[2408.06292]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "schmidgall2025agentlaboratory"
+      ],
+      "detail": "Feedback given at each stage of the work measurably improves research quality, while the operator's involvement currently arrives when the draft is finished.",
+      "id": "sota:2501.04227",
+      "label": "Agent Laboratory: Using LLM Agents as Research Assistants",
+      "paper_blocks": [
+        "introduction.block-2"
+      ],
+      "source": {
+        "locator": "systems[2501.04227]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "jansen2025codescientist"
+      ],
+      "detail": "Semi-automated discovery systems conduct large numbers of automated experiments on machine-generated ideas.",
+      "id": "sota:2503.22708",
+      "label": "CodeScientist: End-to-End Semi-Automated Scientific Discovery with Code-based Experimentation",
+      "paper_blocks": [
+        "introduction.block-3"
+      ],
+      "source": {
+        "locator": "systems[2503.22708]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "lala2023paperqa"
+      ],
+      "detail": "Retrieval-augmented agents process the scientific corpus at scale and synthesize text resting on cited sources.",
+      "id": "sota:2312.07559",
+      "label": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+      "paper_blocks": [
+        "introduction.block-3"
+      ],
+      "source": {
+        "locator": "systems[2312.07559]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "hong2023metagpt"
+      ],
+      "detail": "Assembly-line decompositions assign a pipeline's roles and stages in advance.; Multi-agent orchestration frameworks break complex tasks into subtasks along specialized agent roles.; Assembly-line decompositions assign a pipeline's roles and stages in advance.",
+      "id": "sota:2308.00352",
+      "label": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+      "paper_blocks": [
+        "conclusions.concl-block-4",
+        "introduction.block-3",
+        "limitations.lim-proposal-items"
+      ],
+      "source": {
+        "locator": "systems[2308.00352]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "gottweis2025coscientist"
+      ],
+      "detail": "AI-for-science systems fold hypothesis generation and experimentation into structured pipelines that accelerate scientific discovery.",
+      "id": "sota:2502.18864",
+      "label": "Accelerating scientific discovery with Co-Scientist",
+      "paper_blocks": [
+        "introduction.block-3"
+      ],
+      "source": {
+        "locator": "systems[2502.18864]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "starace2025paperbench"
+      ],
+      "detail": "Evaluation benchmarks ask whether an agent can replicate state-of-the-art research, and editorial practice applies output detectors to finished generated text.; Benchmarks already grade AI agents against large externally sourced task populations.",
+      "id": "sota:2504.01848",
+      "label": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+      "paper_blocks": [
+        "introduction.block-3",
+        "limitations.lim-validation-items"
+      ],
+      "source": {
+        "locator": "systems[2504.01848]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kon2025expbench"
+      ],
+      "detail": "Benchmarks already evaluate AI agents on complete research experiments.; Benchmarks score research agents on complete research experiments rather than on single written statements.; Benchmarks that score agents on complete research experiments are already being built.; Benchmarks already evaluate AI agents on complete research experiments.; On a benchmark of complete research experiments, only a very small share of experiments is executed correctly end to end.",
+      "id": "sota:2505.24785",
+      "label": "EXP-Bench: Can AI Conduct AI Research Experiments?",
+      "paper_blocks": [
+        "conclusions.concl-block-4",
+        "introduction.block-3",
+        "limitations.lim-closing",
+        "limitations.lim-proposal-items",
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[2505.24785]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "asai2024openscholar"
+      ],
+      "detail": "Retrieval-augmented systems that synthesize citation-backed responses over corpora far beyond a pool of abstracts show the full-text direction is live.; OpenScholar synthesizes citation-backed scientific answers grounded in identified passages from a large open-access corpus.; Retrieval-augmented systems that identify relevant passages across corpora far larger than a pool of abstracts already exist.; The work that defined citation recall and precision leaves more detailed human analysis of citation accuracy for future work.",
+      "id": "sota:2411.14199",
+      "label": "OpenScholar: Synthesizing Scientific Literature with Retrieval-augmented LMs",
+      "paper_blocks": [
+        "conclusions.concl-block-4",
+        "introduction.block-4a",
+        "limitations.lim-proposal-items",
+        "limitations.lim-validation-items"
+      ],
+      "source": {
+        "locator": "systems[2411.14199]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "huang2024survey"
+      ],
+      "detail": "The language model generates plausible statements whose sources are not part of the text it produces.",
+      "id": "sota:10.1145/3703155",
+      "label": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+      "paper_blocks": [
+        "introduction.block-2"
+      ],
+      "source": {
+        "locator": "systems[10.1145/3703155]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "chang2024survey"
+      ],
+      "detail": "Evaluation of language-model systems concentrates on the performance of the finished artefact.; Variance and instability are recognized hazards in the evaluation of language models.",
+      "id": "sota:10.1145/3641289",
+      "label": "A Survey on Evaluation of Large Language Models",
+      "paper_blocks": [
+        "introduction.block-2",
+        "limitations.lim-validation-items"
+      ],
+      "source": {
+        "locator": "systems[10.1145/3641289]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "gao2023chatgpt"
+      ],
+      "detail": "A manuscript generated end to end leaves each statement without a verifiable source, and fabricated cohort numbers read as believable scientific text.; The judgment of generated research text runs on the finished artefact, after the decisions that shaped it have been taken.",
+      "id": "sota:10.1038/s41746-023-00819-6",
+      "label": "Comparing scientific abstracts generated by ChatGPT to real abstracts with detectors and blinded human reviewers",
+      "paper_blocks": [
+        "introduction.block-2",
+        "introduction.block-3"
+      ],
+      "source": {
+        "locator": "systems[10.1038/s41746-023-00819-6]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "zhu2026hler"
+      ],
+      "detail": "Human decision gates can bind a whole research workflow to commitments made before downstream results are visible.; Human decision gates bind a research workflow to commitments made before downstream results are visible.",
+      "id": "sota:arXiv:2606.12848",
+      "label": "(Human) Attention Is (Still) All You Need: Human oversight makes AI-assisted social science reliable",
+      "paper_blocks": [
+        "limitations.lim-proposal-items",
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[arXiv:2606.12848]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "ding2026verificationgap"
+      ],
+      "detail": "A minority of runnable AI-scientist systems release the seeds or execution traces needed to reproduce a run.",
+      "id": "sota:arXiv:2608.05179",
+      "label": "Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap",
+      "paper_blocks": [
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[arXiv:2608.05179]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "jha2026paperpilot"
+      ],
+      "detail": "Evidence-locked citation rules can yield zero fabricated citations in a controlled benchmark.",
+      "id": "sota:2608.28596",
+      "label": "Paper Pilot: A Human-in-the-Loop Expert System for Evidence-Traceable Scientific Manuscript Generation in Applied Sciences",
+      "paper_blocks": [
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[2608.28596]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "liu2026autoresearchclaw"
+      ],
+      "detail": "Targeted collaboration at high-leverage decision points outperforms both full autonomy and exhaustive oversight.",
+      "id": "sota:2605.20025",
+      "label": "AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration",
+      "paper_blocks": [
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[2605.20025]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "detail": "",
+      "id": "base_concept:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "paper-writing (materials-and-methods.mm-borrowed-machinery)",
+        "reason": "no displayed equation in materials-and-methods.mm-borrowed-machinery",
+        "state": "missing"
+      },
+      "type": "base_concept"
+    },
+    {
+      "concept_kind": "equation",
+      "detail": "U(D) = \\frac{1}{|S(D)|} \\sum_{s \\in S(D)} \\bigl(1 - a(s)\\bigr)",
+      "id": "novelty_concept:proposal-1",
+      "label": "(1) Formalization",
+      "paper_blocks": [],
+      "source": {
+        "locator": "\\tag{1}",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "equation",
+      "detail": "a(s) = \\mathbb{1}\\bigl[\\exists (r,q) \\in B(s) : \\nu(q) \\sqsubseteq \\nu(T(r))\\bigr]",
+      "id": "novelty_concept:proposal-2",
+      "label": "(2) Formalization",
+      "paper_blocks": [],
+      "source": {
+        "locator": "\\tag{2}",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "equation",
+      "detail": "u_k = \\begin{cases} 1 & \\text{if } k \\in \\mathcal{U} \\\\ \\mathbb{1}\\bigl[\\sigma_{k-1} = \\mathrm{PASS}\\bigr] \\prod_{g \\in \\mathcal{G}_k} \\mathbb{1}\\bigl[\\gamma(g) = \\mathrm{PASS}\\bigr] & \\text{otherwise} \\end{cases}",
+      "id": "novelty_concept:proposal-3",
+      "label": "(3) Formalization",
+      "paper_blocks": [],
+      "source": {
+        "locator": "\\tag{3}",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "equation",
+      "detail": "V(D) = \\frac{1}{|S(D)|} \\sum_{s \\in S(D)} \\mathbb{1}\\bigl[C(s) \\neq \\emptyset\\bigr] \\, \\mathcal{J}\\Bigl(\\big\\Vert_{r \\in C(s)} \\tilde T(r,s),\\; s\\Bigr)",
+      "id": "novelty_concept:proposal-4",
+      "label": "(4) Formalization",
+      "paper_blocks": [],
+      "source": {
+        "locator": "\\tag{4}",
+        "path": "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:Verbatim-evidence substrate",
+      "label": "Verbatim-evidence substrate",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:Tutors, judges and human decision gates",
+      "label": "Tutors, judges and human decision gates",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "concept_kind": "contribution",
+      "detail": "",
+      "id": "novelty_concept:contribution:Decoupled workspace orchestration",
+      "label": "Decoupled workspace orchestration",
+      "paper_blocks": [],
+      "source": {
+        "locator": "facts.contributions",
+        "path": "paper/couplings.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "novelty_concept"
+    },
+    {
+      "detail": "Success criterion: the anchored arm's per-claim support rate is higher than the unanchored arm's under a two-sided mid-p McNemar test at alpha 0.05 with at least 6 discordant pairs, and the one-sided 95% paired-bootstrap lower bound of the citation-F1 difference (Arm A minus Arm B) lies above minus 0.10.",
+      "id": "experiment:E1-prov",
+      "label": "Citation provenance on a fixed claim set",
+      "paper_blocks": [],
+      "source": {
+        "locator": "[exp:E1-prov]",
+        "path": "experiments/experiments-citation-provenance-paired-v04.md"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "experiment"
+    },
+    {
+      "detail": "",
+      "id": "finding:missing",
+      "label": "",
+      "paper_blocks": [],
+      "source": {
+        "locator": "",
+        "path": ""
+      },
+      "status": {
+        "phase": "proposal-implementation / experimental-implementation (Results/discussion.json)",
+        "reason": "no Results/discussion.json with hypotheses yet",
+        "state": "missing"
+      },
+      "type": "finding"
+    },
+    {
+      "detail": "This work introduced Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production. Its production cycle rests on three components. First, the verbatim-evidence substrate anchors every claim to a verbatim quote taken from an ingested abstract. Second, tutors, judges and human decision gates let tutor and judge agents accompany the operator, while explicit stages stop the agent until the operator decides. Third, decoupled workspace orchestration coordinates the decoupled skills across the production cycle. What distinguishes the framework is that every intermediate state stays inspectable and gated, rather than a single autonomous run.",
+      "id": "conclusion:conclusions.concl-block-1",
+      "label": "This work introduced Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production.",
+      "paper_blocks": [
+        "conclusions.concl-block-1"
+      ],
+      "source": {
+        "locator": "conclusions.concl-block-1",
+        "path": "paper/main.tex"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "conclusion"
+    },
+    {
+      "detail": "The first finding concerns the hypothesis that verbatim anchoring keeps citations supported (pillar C1). In Papersmith, every anchored sentence carries a quote that a deterministic checker can verify against its source, so the anchoring of each claim can be inspected rather than assumed. Whether anchored drafts are better supported than unanchored ones would be read from a judged support rate, which is defined here but not computed. The unsupported-claim rate is defined but not reported. Related results from other groups support the idea, but none of them tests Papersmith, so the claim remains inspectable rather than measured. The second finding concerns the hypothesis that gates beat post-hoc feedback for auditability (pillar C2, tutors, judges and human decision gates). In this pillar, tutor and judge agents accompany the operator and criticize each artifact, while the gates stop the agent until the operator decides. Human decisions positioned as gates that lock the operator's actions until a decision is recorded make each intermediate artifact auditable while writing, which optional feedback on finished drafts does not. The current release has a single such gate, the novelty decision, and it binds the operator's interface rather than direct tool use. The finding is argued from the architecture and is not measured. Published results from other groups support gates in general but not the reading in which more gates are always better, so the claim concerns gates placed where the operator's judgment is the scarce resource. The third finding concerns the hypothesis that decoupled skills cover the paper-production cycle without a monolith (pillar C3). A workspace of decoupled skills orchestrated by a CLI is argued to cover the full cycle that monolithic end-to-end agents claim, while keeping every intermediate state inspectable and gated. The observability half of this hypothesis is supported by the gap in traces, since only a minority of runnable systems release trace",
+      "id": "conclusion:conclusions.concl-block-2",
+      "label": "The first finding concerns the hypothesis that verbatim anchoring keeps citations supported (pillar C1).",
+      "paper_blocks": [
+        "conclusions.concl-block-2"
+      ],
+      "source": {
+        "locator": "conclusions.concl-block-2",
+        "path": "paper/main.tex"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "conclusion"
+    },
+    {
+      "detail": "For the operator who writes the paper, the consequence is that each intermediate artifact is auditable while the manuscript is written. The operator's decisions are explicit stages of the production cycle, not a review added to a finished draft.",
+      "id": "conclusion:conclusions.concl-block-3",
+      "label": "For the operator who writes the paper, the consequence is that each intermediate artifact is auditable while the manuscript is written.",
+      "paper_blocks": [
+        "conclusions.concl-block-3"
+      ],
+      "source": {
+        "locator": "conclusions.concl-block-3",
+        "path": "paper/main.tex"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "conclusion"
+    },
+    {
+      "detail": "Future work follows from the stated limitations. A first direction extends the ingestion stage to retrieve passages across corpora far larger than a pool of abstracts . A second direction tests whether roles and stages assigned in advance still cover an action the decomposition did not foresee . A third direction measures the coverage of the full production cycle against benchmarks that already evaluate AI agents on complete research experiments .",
+      "id": "conclusion:conclusions.concl-block-4",
+      "label": "Future work follows from the stated limitations.",
+      "paper_blocks": [
+        "conclusions.concl-block-4"
+      ],
+      "source": {
+        "locator": "conclusions.concl-block-4",
+        "path": "paper/main.tex"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "conclusion"
+    }
+  ],
+  "protocol": "experiments/experiments-citation-provenance-paired-v04.md",
+  "schema": "papersmith.manuscript-graph/v1",
+  "summary": {
+    "counts": {
+      "base_concept": 0,
+      "conclusion": 4,
+      "experiment": 1,
+      "finding": 0,
+      "hypothesis": 3,
+      "novelty_concept": 7,
+      "pillar": 3,
+      "problem": 1,
+      "sota": 16,
+      "topic": 1
+    },
+    "edges": 8,
+    "missing": [
+      "base_concept",
+      "finding"
+    ]
+  },
+  "superseded": []
+}

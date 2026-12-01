@@ -1,0 +1,5 @@
+{
+  "run": "paper_cli.py render --figure-id fig-proposal-overview (latexmk standalone compile of paper/Figures/fig-proposal-overview.tex, 2026-11-12; repair ledger paper/.paper-writing/figures/fig-proposal-overview/ledger.json records 2 prior attempts cleared by the successful compile; diagram audit pass; figure-prose audit pass; figure-visual-reviewer PASS)",
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}
