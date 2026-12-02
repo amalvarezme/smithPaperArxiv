@@ -264,9 +264,7 @@ Restructured draft & reading the base draft, problem tree, hypotheses, experimen
 
 The assessment of Section~\ref{sec:results-and-discussion} reads this paper's own workspace. This section shows the framework on a second, real workspace, which illustrates the stages and provides evidence for two of the four criteria of the reading, gating and inspectable state; anchoring and tutoring are read on the paper's own workspace and on the recorded tutor threads. The workspace belongs to a physics-informed forecasting study in building energy. It is a single case, so it shows the stages, their artefacts and their recorded decisions; it does not evaluate the study it supports. Every screenshot in this section was taken from the framework's dashboard, run on a copy of that workspace; the study's title, its authors, its target venue and local paths are masked in the captured pages, and nothing else was altered.
 
-\subsection{Stages and where they are visible}
-
-The dashboard groups the production cycle into tabs. Table~\ref{tab:framework-stages} pairs each stage with the tab that shows it and the file that feeds it. Each row is a design fact: the tab reads that file, and what the tab shows can be checked against it.
+To read the case, the dashboard groups the production cycle into tabs. Table~\ref{tab:framework-stages} pairs each stage with the tab that shows it and the file that feeds it. Each row is a design fact: the tab reads that file, and what the tab shows can be checked against it.
 
 \begin{table}[!htbp]
 \caption{Stages of the production cycle, the dashboard tab for each one, and the file that feeds it.}\label{tab:framework-stages}
@@ -432,33 +430,17 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \caption{Archify Flow tab (continued): parts e and f.}
 \end{figure}
 
-\subsection{Observed state of the workspace}
+\subsection{What the case shows}\label{sec:case-design}
 
-The workspace records the following artefacts, read directly from its files at the time of this writing.
+The workspace files, read at the time of writing, record five artefacts. The latest revision of the proposal is published, with its graph rendered beside it so that each claim can be traced to a placed system. The novelty gate is approved, and its record holds a rationale, the date and the actor. The experimental protocol exists in twenty-three versions, each kept so that a later version can be compared with an earlier one, and three implementation entries are registered, one of them a set of worktrees. No proof of concept with a complete discussion is recorded, so the case reports that absence instead of inferring a result from it.
 
-\begin{itemize}
-\item \textbf{Proposal.} The latest revision of the proposal is published. Its graph is rendered beside the revision, so each claim can be traced to a placed system.
-\item \textbf{Novelty gate.} The gate is approved. The approval record holds a rationale, with the date and the actor.
-\item \textbf{Protocol.} The experimental protocol exists in twenty-three versions. Each version is kept, so a later version can be compared with an earlier one.
-\item \textbf{Implementations.} Three implementation entries are registered in the workspace, one of them a set of worktrees.
-\item \textbf{Proof of concept.} No proof of concept with a complete discussion is recorded, so the case reports that absence instead of inferring a result from it.
-\end{itemize}
+Four observations about the design follow from these records and from the tabs, none of them a performance measurement. First, \textbf{a gate blocks a stage until its decision is recorded.} The Experiments tab keeps the full experiment locked until the proof of concept is verified, and the Novelty tab gates the writing of the manuscript on a researcher decision; each decision is stored with its rationale and date. In this workspace, the proof-of-concept gate was approved for an earlier version of the protocol and the novelty gate six days later, and the hypothesis verdicts of Figure~\ref{fig:ui-novelty} come from that proof of concept and its experiments.
 
-\subsection{What the tabs show about the design}\label{sec:case-design}
-
-Four observations about the design follow from the case, none of them a performance measurement.
-
-First, \textbf{a gate blocks a stage until its decision is recorded.} The Experiments tab keeps the full experiment locked until the proof of concept is verified, and the Novelty tab gates the writing of the manuscript on a researcher decision; each decision is stored with its rationale and date. In the case, the proof-of-concept gate was approved for an earlier version of the protocol and the novelty gate six days later, and the hypothesis verdicts of Figure~\ref{fig:ui-novelty} come from that proof of concept and its experiments.
-
-Second, \textbf{the atlas places the proposal among prior systems.} The proposal enters the same atlas as the cited systems, and each link is drawn between two existing nodes. A reader can therefore check which prior systems the proposal extends.
-
-Third, \textbf{revisions are kept, not overwritten.} Each proposal revision and each protocol version stays on disk, so the history of a decision can be read after it is taken.
+Second, \textbf{the atlas places the proposal among prior systems.} The proposal enters the same atlas as the cited systems, and each link is drawn between two existing nodes, so a reader can check which prior systems the proposal extends. Third, \textbf{revisions are kept, not overwritten.} Each proposal revision and each protocol version stays on disk, so the history of a decision can be read after it is taken.
 
 Fourth, \textbf{the order of the stages is shown, not enforced.} The progress view marks later phases as passed while the proposal and the proof of concept remain open (Figure~\ref{fig:ui-pipeline}), and the history view lists the two decisions still pending (Figure~\ref{fig:ui-sections-history}b). Outside the gates and the ordered proposal steps, the stage order guides the researcher rather than stopping the agent. Because a later revision reopens only the stages it affects, later phases stay marked as passed, and the dashboard shows that state.
 
-\subsection{Limits of the case}
-
-The case supports the claim that the stages are visible and recorded. It does not support any claim about the forecasting method, the accuracy of its predictions, or the superiority of one method over another; the hypothesis verdicts that the screenshots show are the study's own records and are not assessed here. The proof of concept of the current protocol version is still open, so the case shows the gates and their records but not the execution of the experiments themselves; a case read from its runs would be needed to show it.
+These observations also bound what the case can support. It supports the claim that the stages are visible and recorded. It does not support any claim about the forecasting method, the accuracy of its predictions, or the superiority of one method over another; the hypothesis verdicts that the screenshots show are the study's own records and are not assessed here. The proof of concept of the current protocol version is still open, so the case shows the gates and their records but not the execution of the experiments themselves; a case read from its runs would be needed to show it.
 
 \section{Findings and Discussion}\label{sec:results-and-discussion}
 %% paper-writing block results-and-discussion.rd-illustrative begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
