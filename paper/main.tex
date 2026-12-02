@@ -398,7 +398,7 @@ Below the build steps, the same tab lays out the reasoning that those steps prod
 \caption{Concept Map and Model tab, problem tree (detail): two of the three direct causes of the central problem, each with the state-of-the-art works that document it and the verbatim quote behind each one.}\label{fig:ui-problem-tree}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/fig-ui-hypotheses.jpg}
 \caption{Concept Map and Model tab, pillars and hypotheses tree (detail): the three pillars of the proposal and the arrows to the hypotheses each one supports.}\label{fig:ui-hypotheses}
@@ -407,7 +407,7 @@ Below the build steps, the same tab lays out the reasoning that those steps prod
 
 For the tutors, the anonymized workspace holds no session, so Figure~\ref{fig:tutor-turn} shows one recorded turn of the mathematics tutor from a third workspace of the same group, a quantum machine-learning proposal, shown with its owners' consent, translated from Spanish and abridged. The turn records what the dashboard's tutor panel returns each time: a reply with one hint that withholds the answer, one question, an assessment of understanding that quotes the researcher and names the gaps, the link to the novelty of the proposal, and the next step. Here the researcher has only asked what a term means, so the assessment is at its lowest level and states that there is no evidence of understanding yet.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \fbox{\begin{minipage}{0.96\textwidth}\footnotesize\setstretch{1.0}
 \textbf{Researcher.} Hi, can you explain what DRU is?\\[0.6ex]
@@ -431,7 +431,7 @@ To exercise the tutors beyond one turn, the authors ran both of them on this pap
 
 Turning to the literature, the Graph Atlas tab draws the state-of-the-art atlas of the workspace (Figure~\ref{fig:ui-atlas}a). Each system is a group of planets, coloured by its family, and the links between systems carry a relation type (extends, supports, contradicts, addresses, shared family, yields). This atlas holds six families. The tab states that it leaves out none of the references the proposal cites, and that the thirteen references the manuscript cites are drawn only as placeholders, in a family of their own. Figure~\ref{fig:ui-atlas}b shows the same view for this paper's own workspace, which Figure~\ref{fig:atlas} later draws from the same file.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
 \includegraphics[width=0.728\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
@@ -450,14 +450,14 @@ On the experimental side, the Experiments tab orders the experimental work as pr
 
 After the experiments, the Novelty and Findings tab carries the novelty gate, the last decision before writing. Its upper part is the manuscript summary graph (Figure~\ref{fig:ui-novelty}a), which places topic, problem and contributions, hypotheses, main state-of-the-art works, base and novelty mathematics, experiments, findings and conclusions in columns and draws the links between them. The graph also warns when its inputs have changed since it was written. Its lower part is the decision gate (Figure~\ref{fig:ui-novelty}b): it records the last decision with its date and actor, the researcher's rationale, and the four exits on offer (approve and proceed to writing, or iterate in experiments, in the proposal, or in plausibility). The gate is approved, and its rationale states which hypotheses the researcher took as supported and at which level.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
 \includegraphics[width=\textwidth]{Figures/fig-ui-summary-graph.jpg}
 \caption{Novelty and Findings tab (details). (a) The manuscript summary graph, from the topic through the problem, pillars and hypotheses to the main state-of-the-art works, with its out-of-date warning. (b) The novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \ContinuedFloat
 \centering
 \textbf{(b)}\\[0.5ex]
@@ -467,7 +467,7 @@ After the experiments, the Novelty and Findings tab carries the novelty gate, th
 
 Once writing starts, the Paper Sections tab lists the ten canonical sections, each with its contract file, its word count, its number of citations, whether it has figures, and its audit state (Figure~\ref{fig:ui-sections-history}a); all ten are audited. The AI History tab redraws the eleven phases with their gates and counts the decisions taken with the agent (Figure~\ref{fig:ui-sections-history}b). It counts fifty-five iterations and two decisions still to be taken, one in Phase~4 and one in Phase~5, which matches the two phases the progress view shows in progress.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
 \includegraphics[width=0.728\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
@@ -478,13 +478,13 @@ Once writing starts, the Paper Sections tab lists the ten canonical sections, ea
 
 Two further tabs look at the workspace and the framework themselves. The Smith Doctor tab reports the health of the workspace (Figure~\ref{fig:ui-doctor}). It finds 99 items in order, 4 absent, 7 to check and no failure; the items to check include a workspace one release behind the installed kit and harness files that have drifted from their generators. The Archify Flow tab draws the framework's own commands, skills and agents and the files they exchange (Figure~\ref{fig:ui-archify}, which shows every phase of the diagram in six parts), so the stages of Figure~\ref{fig:ui-pipeline} can be traced to the component that runs each one.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=0.728\textwidth]{Figures/fig-ui-doctor.jpg}
 \caption{Smith Doctor tab (detail): the overall state of the workspace checks and the first framework check.}\label{fig:ui-doctor}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \textbf{(a)} Phases 1--3: harness, idea shaping, plausibility and paper type, ingestion\\[0.5ex]
 \includegraphics[width=\textwidth]{Figures/fig-ui-archify-a.jpg}\\[0.2ex]
@@ -493,7 +493,7 @@ Two further tabs look at the workspace and the framework themselves. The Smith D
 \caption{Archify Flow tab: the framework's commands, skills, agents and files, phase by phase (parts a--f). Each box is a command, a subagent, an artefact on disk, a human gate, a CLI step or part of the harness, as the legend at the end of part f decodes; arrows show what passes between them.}\label{fig:ui-archify}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \ContinuedFloat
 \centering
 \textbf{(c)} Phase 5: protocol, datasets, replication, proof of concept and its verification, full experiments, credentials, remote launch and findings\\[0.5ex]
@@ -503,7 +503,7 @@ Two further tabs look at the workspace and the framework themselves. The Smith D
 \caption{Archify Flow tab (continued): parts c and d.}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \ContinuedFloat
 \centering
 \textbf{(e)} Phases 8--9: writing, figures and grounding\\[0.5ex]
@@ -515,7 +515,7 @@ Two further tabs look at the workspace and the framework themselves. The Smith D
 
 The last four views are read on this paper's own workspace, where they hold its own records. The PDF Preview tab shows the compiled manuscript and, below it, the final judge (Figure~\ref{fig:ui-judge-journals}a). The judge reviews the compiled paper on the rubric of its paper type. For this paper, round~6 applies the qualitative-study rubric in its experience-report variant, rates each criterion with a justification that quotes the paper, and recommends a minor revision. The earlier rounds stay below it, so the trajectory of the review can be read; rounds~1 to~4 were scored on the machine-learning rubric, from reject to borderline reject, before the paper changed type. The same tab searches for journals that publish work like the paper (Figure~\ref{fig:ui-judge-journals}b). It ranks fifteen Q1--Q2 journals from OpenAlex and SJR with a declared fit formula and the evidence behind each score, and it states that nothing is ever submitted. The ranking is a starting point that the researcher judges: in this search, the first suggestions are broad AI and robotics venues rather than venues on research tools.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
 \includegraphics[width=\textwidth]{Figures/fig-ui-judge.jpg}\\[1.5ex]
@@ -548,7 +548,6 @@ Finally, the Telemetry and Costs tab lists each phase with its gate, verdict and
 \caption{Telemetry and Costs tab of this paper's workspace: no telemetry is recorded, so the counters and the token, tool-use and duration cells show a dash instead of a number.}\label{fig:ui-telemetry}
 \end{figure}
 
-\clearpage
 \subsection{What the case shows}\label{sec:case-design}
 
 The workspace files, read at the time of writing, record five artefacts. The latest revision of the proposal is published, with its graph rendered beside it so that each claim can be traced to a placed system. The novelty gate is approved, and its record holds a rationale, the date and the actor. The experimental protocol exists in twenty-three versions, each kept so that a later version can be compared with an earlier one, and three implementation entries are registered, one of them a set of worktrees. No proof of concept with a complete discussion is recorded, so the case reports that absence instead of inferring a result from it.
@@ -565,7 +564,7 @@ These observations also bound what the case can support. It supports the claim t
 %% paper-writing block results-and-discussion.rd-illustrative begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results-and-discussion.rd-illustrative end
 
-%% paper-writing block results-and-discussion.rd-general-task begin sha256=b811887c0e09430e472921d7be1ce28e3bf5780a4e82580ff965bb6301e14508
+%% paper-writing block results-and-discussion.rd-general-task begin sha256=0a12f676119c4b381a58d1fd32dae5044924c2b49b4fcfe384bf5b062961e629
 % Manual text, outside the paper engine: the observed values are read from the workspace files
 % (guidance/case-workspaces/case-workspaces/case-workspaces.md records them with the checker output).
 Table~\ref{tab:own-workspace} reports the observed state of this paper's own workspace, read from its files at the time of writing. The general assessment names no metric, because this qualitative paper runs no experiment of its own: each entry is a state or a count taken from a file, and each can be checked against the file it comes from. The atlas row is consistent with the design of the verbatim-evidence substrate, as its checker finds every quote verbatim in its pool abstract, and the novelty row suggests that a gate leaves a recorded decision rather than a score.
@@ -578,9 +577,13 @@ Table~\ref{tab:own-workspace} reports the observed state of this paper's own wor
 Artefact & File & Observed state \\
 \hline
 Literature pool & \texttt{sota-pool/candidates.json} & 54 references with verbatim abstracts, in 7 families \\
+\hline
 Atlas & \texttt{sota-pool/atlas.json} & 43 systems, 462 planets and 59 links; the checker finds every quote verbatim in its pool abstract \\
+\hline
 Proposal & latest proposal revision & published, with its graph rendered beside it \\
+\hline
 Novelty gate & \texttt{novelty\_gate.json} & approved by the researcher with its rationale; the gate that applies to this qualitative paper, before manuscript writing \\
+\hline
 Experiments & runs ledger & none: no experiment was run; a planned citation-provenance protocol exists and is out of scope, and the experimental path is shown on the anonymized workspace \\
 \hline
 \end{tabular}
@@ -654,9 +657,9 @@ Future work follows from the stated limitations. The measured study should repor
 %% paper-writing block conclusions.concl-block-4 end
 
 \section*{Back matter}
-%% paper-writing block back-matter.bm-author-contributions begin sha256=b253371cbda06e5816a0063ae962edcd618e79546806ab54bb88f42a5d9460eb
+%% paper-writing block back-matter.bm-author-contributions begin sha256=1af563a0738765259d447ba6b29039e70e5601b011f9808902aa8757eab60cf3
 
-\textbf{Author contributions:} Conceptualization: D.A.P.-R. and A.M.\'{A}.-M. Software: C.A.P.-A., L.M.I.-S., J.S.M.-R., C.A.C.-A., A.F.C.-U. and A.M.\'{A}.-M. Investigation: C.A.P.-A., L.M.I.-S., J.I.M.-M. and A.M.\'{A}.-M. Writing -- original draft: D.A.P.-R. and A.M.\'{A}.-M. Writing -- review \& editing: L.M.I.-S., J.I.M.-M. and A.M.\'{A}.-M. Supervision: G.C.-D. and A.M.\'{A}.-M. All authors have read and agreed to the published version of the manuscript.
+\textbf{Author contributions:} Conceptualization: D.A.P.-R. and A.M.\'{A}.-M. Software: C.A.P.-A., L.M.I.-S., J.S.M.-R., C.A.C.-A., A.F.C.-U. and A.M.\'{A}.-M. Investigation: C.A.P.-A., L.M.I.-S., J.I.M.-M. and A.M.\'{A}.-M. Writing -- original draft: D.A.P.-R. and A.M.\'{A}.-M. Writing -- review \& editing: L.M.I.-S., J.I.M.-M. and A.M.\'{A}.-M. Supervision: G.C.-D., J.I.M.-M. and A.M.\'{A}.-M. All authors have read and agreed to the published version of the manuscript.
 %% paper-writing block back-matter.bm-author-contributions end
 
 %% paper-writing block back-matter.bm-funding begin sha256=196ba5bf8c0a8183b939c4514a964f02b8849cd9e1b42eb346a62986806cf713
