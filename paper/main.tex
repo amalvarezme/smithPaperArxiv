@@ -299,7 +299,7 @@ Audit & Smith Doctor & workspace checks & reports framework health and drift \\
 \end{tabular}
 \end{table}
 
-Four tabs do not depend on the workspace's content. The Archify Flow tab draws the framework's own architecture, the Agents Office tab shows which agents are working, and the Artifacts tab browses the files already listed in Table~\ref{tab:framework-stages}. The Telemetry and Costs tab is left out of the case on purpose. In the release used here, when a workspace records no telemetry, the tab and the token counter of the dashboard header fall back to default values written in the dashboard's code, so they are not measurements. The counter is masked in every screenshot of this section.
+Four tabs do not depend on the workspace's content. The Archify Flow tab draws the framework's own architecture, the Agents Office tab shows which agents are working, and the Artifacts tab browses the files already listed in Table~\ref{tab:framework-stages}. The Telemetry and Costs tab, with the final judge, the journal search, the style meter and the detail of the AI History, is read at the end of the walk on the workspace of this paper, where those views hold its records.
 
 \subsection{A walk through the case, stage by stage}
 
@@ -328,6 +328,20 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \centering
 \includegraphics[width=\textwidth]{Figures/fig-ui-concept.jpg}
 \caption{Concept Map and Model tab (detail): the ordered steps that build the proposal (problem and contributions, hypotheses, mathematics, state-of-the-art citations, judge-reviewer), each with its own state.}\label{fig:ui-concept}
+\end{figure}
+
+\paragraph{Problem tree and hypotheses.} Below the build steps, the same tab lays out the reasoning that those steps produce. The problem tree states the direct causes of the central problem, three in this workspace, and attaches to each cause the state-of-the-art works that document it, each with its year, a one-line reading and the verbatim quote that supports it (Figure~\ref{fig:ui-problem-tree}). The pillars and hypotheses tree then draws an arrow from each of the three pillars of the proposal to every hypothesis it supports, with the proposal's own identifiers (Figure~\ref{fig:ui-hypotheses}). Read together, the two trees let the researcher follow why a hypothesis exists: which cause it answers, which pillar carries it, and which prior work documents the cause. They are also the material that the mathematics tutor reads beside the concept map, so a tutor turn can point at a named cause, pillar or hypothesis instead of at the proposal as a whole.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig-ui-problem-tree.jpg}
+\caption{Concept Map and Model tab, problem tree (detail): two of the three direct causes of the central problem, each with the state-of-the-art works that document it and the verbatim quote behind each one.}\label{fig:ui-problem-tree}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig-ui-hypotheses.jpg}
+\caption{Concept Map and Model tab, pillars and hypotheses tree (detail): the three pillars of the proposal and the arrows to the hypotheses each one supports.}\label{fig:ui-hypotheses}
 \end{figure}
 
 
@@ -374,12 +388,15 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \caption{Experiments tab (detail): the path from proof of concept to verification and full experiment, with the state of each step.}\label{fig:ui-experiments}
 \end{figure}
 
-\paragraph{Novelty and findings.} The Novelty and Findings tab carries the novelty gate, the last decision before writing (Figure~\ref{fig:ui-novelty}). Its upper part is the manuscript summary graph, which places topic, problem and contributions, hypotheses, main state-of-the-art works, base and novelty mathematics, experiments, findings and conclusions in columns and draws the links between them. The graph also warns when its inputs have changed since it was written. Its lower part is the decision gate: it records the last decision with its date and actor, the researcher's rationale, and the four exits on offer (approve and proceed to writing, or iterate in experiments, in the proposal, or in plausibility). The gate is approved, and its rationale states which hypotheses the researcher took as supported and at which level.
+\paragraph{Novelty and findings.} The Novelty and Findings tab carries the novelty gate, the last decision before writing. Its upper part is the manuscript summary graph (Figure~\ref{fig:ui-novelty}a), which places topic, problem and contributions, hypotheses, main state-of-the-art works, base and novelty mathematics, experiments, findings and conclusions in columns and draws the links between them. The graph also warns when its inputs have changed since it was written. Its lower part is the decision gate (Figure~\ref{fig:ui-novelty}b): it records the last decision with its date and actor, the researcher's rationale, and the four exits on offer (approve and proceed to writing, or iterate in experiments, in the proposal, or in plausibility). The gate is approved, and its rationale states which hypotheses the researcher took as supported and at which level.
 
 \begin{figure}[!htbp]
 \centering
+\textbf{(a)}\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-summary-graph.jpg}\\[1.5ex]
+\textbf{(b)}\\[0.5ex]
 \includegraphics[width=0.806\textwidth]{Figures/fig-ui-novelty.jpg}
-\caption{Novelty and Findings tab (detail): the novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
+\caption{Novelty and Findings tab (details). (a) The manuscript summary graph, from the topic through the problem, pillars and hypotheses to the main state-of-the-art works, with its out-of-date warning. (b) The novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
 \end{figure}
 
 \paragraph{Sections and history.} The Paper Sections tab lists the ten canonical sections, each with its contract file, its word count, its number of citations, whether it has figures, and its audit state (Figure~\ref{fig:ui-sections-history}a); all ten are audited. The AI History tab redraws the eleven phases with their gates and counts the decisions taken with the agent (Figure~\ref{fig:ui-sections-history}b). It counts fifty-five iterations and two decisions still to be taken, one in Phase~4 and one in Phase~5, which matches the two phases the progress view shows in progress.
@@ -430,6 +447,41 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \caption{Archify Flow tab (continued): parts e and f.}
 \end{figure}
 
+\paragraph{Manuscript, final judge and journals.} The last four views are read on this paper's own workspace, where they hold its own records. The PDF Preview tab shows the compiled manuscript and, below it, the final judge (Figure~\ref{fig:ui-judge-journals}a). The judge reviews the compiled paper on the rubric of its paper type. For this paper, round~6 applies the qualitative-study rubric in its experience-report variant, rates each criterion with a justification that quotes the paper, and recommends a minor revision. The earlier rounds stay below it, so the trajectory of the review can be read; rounds~1 to~4 were scored on the machine-learning rubric, from reject to borderline reject, before the paper changed type. The same tab searches for journals that publish work like the paper (Figure~\ref{fig:ui-judge-journals}b). It ranks fifteen Q1--Q2 journals from OpenAlex and SJR with a declared fit formula and the evidence behind each score, and it states that nothing is ever submitted. The ranking is a starting point that the researcher judges: in this search, the first suggestions are broad AI and robotics venues rather than venues on research tools.
+
+\begin{figure}[!htbp]
+\centering
+\textbf{(a)}\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-judge.jpg}\\[1.5ex]
+\textbf{(b)}\\[0.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-journals.jpg}
+\caption{PDF Preview tab of this paper's workspace (details). (a) The final judge: round~6 on the qualitative-study rubric, with the rating and justification of each criterion. (b) Suggested journals: the search summary, the fit formula and the first ranked journal.}\label{fig:ui-judge-journals}
+\end{figure}
+
+\paragraph{Style and redundancy.} A button above the viewer opens the style and redundancy meter (Figure~\ref{fig:ui-style}). It scores the manuscript from 0, clear and varied prose, to 100, prose that needs revision, as the mean of a style score (cadence, overused phrasing, lexical diversity) and a flow score (connectors, sentence openings, clauses, redundancy, templates), and it adds repetition across sections. At capture, the manuscript scored 7 of 100 over 39 blocks, with one redundant passage, and the meter listed a score per section and the passages that raise the score most, each linked to its block. It states that it measures writing quality only and that a low score does not change the obligation to declare AI use; the style pass of this paper used the same measures.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{Figures/fig-ui-style.jpg}
+\caption{Style and redundancy meter of this paper's manuscript: the overall score, the score of each section and the passages that raise it most.}\label{fig:ui-style}
+\end{figure}
+
+\paragraph{AI History as a record of tutoring and AI use.} The AI History tab records how this paper was produced with the agents (Figure~\ref{fig:ui-history-phase}). Above the phase map, it counts the decisions taken with the AI by outcome (one with rework, eleven iterations and one still to be decided) and the chat sessions that sit outside any phase: 142 prompts and 135 replies in seven sessions, held in Claude Code and Antigravity. Clicking a phase opens its history. For the writing phase, it shows the gate and the agent that owns it, 51 recorded decisions over 13 rounds, 92\% of them without rework, the 17 artefacts that the phase changed, and each interaction with its round, date, actor and the artefact it touched, such as the declaration of the author roles or the operator's decision to decline experiments for this qualitative paper.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig-ui-history-phase.jpg}
+\caption{AI History tab of this paper's workspace: decisions with the AI by outcome, chat sessions outside the phases, the phase map, and the history of the writing phase opened below it.}\label{fig:ui-history-phase}
+\end{figure}
+
+\paragraph{Telemetry and costs.} The Telemetry and Costs tab lists each phase with its gate, verdict and date, and columns for tokens, tool uses and duration (Figure~\ref{fig:ui-telemetry}). This workspace records no telemetry for its steps, and release 0.89.2 says so: each cell shows a dash, each row carries the note that no telemetry is recorded yet, and the header counters show a dash and zero measured phases. Earlier releases filled the same cells on the applied AI line with default values written in the dashboard's code.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig-ui-telemetry.jpg}
+\caption{Telemetry and Costs tab of this paper's workspace: no telemetry is recorded, so the counters and the token, tool-use and duration cells show a dash instead of a number.}\label{fig:ui-telemetry}
+\end{figure}
+
 \subsection{What the case shows}\label{sec:case-design}
 
 The workspace files, read at the time of writing, record five artefacts. The latest revision of the proposal is published, with its graph rendered beside it so that each claim can be traced to a placed system. The novelty gate is approved, and its record holds a rationale, the date and the actor. The experimental protocol exists in twenty-three versions, each kept so that a later version can be compared with an earlier one, and three implementation entries are registered, one of them a set of worktrees. No proof of concept with a complete discussion is recorded, so the case reports that absence instead of inferring a result from it.
@@ -476,12 +528,14 @@ Figure~\ref{fig:atlas} draws the atlas row of the table. Each pool family forms 
 \end{figure}
 %% paper-writing block results-and-discussion.rd-general-task end
 
-%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=5beb7e8a48556f084cad1c80810bf6e39293a68c2aebc2c3da935a73a7fd8f85
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=f313eeb436b6fa319947f014802653e07dccc7ecf9d2b21cfe9442b6d49b82c8
 The reading that follows takes each contribution of Figure~\ref{fig:proposal-overview} against the four criteria of Section~\ref{sec:introduction}.
 
 Panel~(1) of the figure covers tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new (Section~\ref{sec:related-work}): explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}.
 
 On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns at each turn. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively (Figure~\ref{fig:tutor-threads}), one tutor turn comes from a human researcher. Two multi-turn threads on this paper's own workspace, with an AI agent as the disclosed learner, show the mathematics tutor raising its assessment from level 1 to level 3 as the answers changed and the experiments tutor assessing the maturity of a design. Human use is the weaker record: across the nine Papersmith workspaces of the group stored on the corresponding author's machine, human researchers produced a single tutor turn (on 30 October 2026, later copied into a second workspace), at level 0, and no experiments-tutor turn. The tutors are optional panels that no gate requires, and the likely lesson is that a tutor that nothing asks for goes unused; tying a recorded assessment to the gate it precedes is the design change this experience suggests. The case therefore shows that the tutors run, record and change their assessment as the answers change, not that tutoring improves a human researcher's understanding.
+
+The AI History tab extends the tutoring criterion from single turns to the whole production (Figure~\ref{fig:ui-history-phase}). It keeps, per phase, each decision with its date, actor and artefact, and the chat sessions with their counts. A researcher can therefore follow two strands at once: what was learnt and decided about the paper's concepts, through the rounds of the proposal and the tutor threads, and how the AI was used, through what was delegated to an agent, what was iterated and what was decided at a gate. That record is how Papersmith tries to reconcile the pursuit of scientific novelty with a good use of AI. The novelty is decided at gates by the researcher, the agents' contributions are recorded instead of being absorbed into the text, and each decision that the record attributes to the researcher is one they took and can be asked to explain, which is how the design intends to strengthen their learning and experience. Whether researchers read their history this way is not measured here; the design keeps the human in the loop and keeps the evidence of it.
 
 Panel~(2) anchors every citation to a verbatim quote. On the anchoring criterion, the reading is a count: all 462 atlas quotes are verbatim in their pool abstracts, and each of the 96 citations of this manuscript, counted once per block of text, carries a quote located byte for byte in the ingested full text of its source. Evidence-locked citation rules have already been reported to produce no fabricated citations in a controlled benchmark \cite{jha2026paperpilot}, so anchoring is not novel by itself. The checker decides that a quote exists in its source, not that the source supports the claim, so the support of each claim is not measured.
 
@@ -523,8 +577,8 @@ This work introduced Papersmith, a framework that supports researchers throughou
 Three findings follow from the case, and none of them is measured. In both workspaces the gates leave a recorded decision with its rationale and date, and in the anonymized one the verification of the proof of concept precedes the novelty decision. The atlas and the citations of this manuscript are anchored verbatim, so every anchor can be checked against its source, and each stage that a workspace reached leaves a file that can be opened. Gates and file-backed state are shared with the closest prior work, and a related result from another group supports evidence locking \cite{jha2026paperpilot}. The tutors are not shared. They add what feedback on a finished draft cannot: the researcher meets the formulation and the protocol while they are being decided, and is asked to explain them.
 %% paper-writing block conclusions.concl-block-2 end
 
-%% paper-writing block conclusions.concl-block-3 begin sha256=e0d31ed86c19cb29fa33f79534b0ad1f4ed1d0f46eb916f87b6b415d8298783a
-For the researcher who writes the paper, the design means that each intermediate artefact can be audited while the manuscript is written, and that a tutor is at hand wherever a concept or a procedure is decided. In the group's workspaces, however, human researchers have so far produced a single tutor turn. Whether tying the tutor's assessment to the gate it precedes changes that use, and whether the resulting papers are ones their authors can better defend, is what the measured study proposed below must establish.
+%% paper-writing block conclusions.concl-block-3 begin sha256=c92df31e062f6d7be180b33fc847ccacf3b5c42bddae004f57213d8f758c66a0
+For the researcher who writes the paper, the design means that each intermediate artefact can be audited while the manuscript is written, that a tutor is at hand wherever a concept or a procedure is decided, and that the AI History keeps the record of what was decided and of how the agents were used. In the group's workspaces, however, human researchers have so far produced a single tutor turn. Whether tying the tutor's assessment to the gate it precedes changes that use, and whether the resulting papers are ones their authors can better defend, is what the measured study proposed below must establish.
 %% paper-writing block conclusions.concl-block-3 end
 
 %% paper-writing block conclusions.concl-block-4 begin sha256=c67300c05d318e887b5a64146f59267ce715e432169a1cd8ddcb949fe2c63595
