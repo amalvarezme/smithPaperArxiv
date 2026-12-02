@@ -1,0 +1,66 @@
+\documentclass[tikz,border=0.6pt]{standalone}
+\usepackage{amssymb}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{amber}{RGB}{224,159,62}
+\definecolor{ambertint}{RGB}{253,244,228}
+\definecolor{grayar}{RGB}{122,122,122}
+\definecolor{softgray}{RGB}{244,245,247}
+\definecolor{pgreen}{RGB}{16,150,105}
+\definecolor{pblue}{RGB}{43,143,214}
+\definecolor{pred}{RGB}{214,64,64}
+\tikzset{
+  main/.style={font=\fontsize{9pt}{10.8pt}\selectfont},
+  small/.style={font=\fontsize{8pt}{9.6pt}\selectfont},
+  box/.style={draw=ink, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=left, inner sep=3pt, main},
+  stage/.style={draw=ink, line width=0.9pt, rounded corners=2pt, fill=cooltint,
+    align=center, inner sep=2.5pt, main},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, draw=ink},
+  thin/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=ink},
+  coord/.style={-{Stealth[length=2.1mm]}, line width=0.9pt, draw=grayar, dashed},
+  head/.style={font=\fontsize{9pt}{10.8pt}\selectfont\bfseries, text=ink},
+  gate/.style={draw=ink, line width=0.8pt, shape=regular polygon,
+    regular polygon sides=6, fill=white, inner sep=0pt, minimum size=5.5mm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[box, text width=30mm, anchor=north west, minimum height=28.5mm] (pillar-1) at (0,0) {{\color{pgreen}\bfseries Pillar 1 \textperiodcentered\ data}\\[1pt] Submetered data integrated into a physically usable dataset};
+\draw[pgreen, line width=2.4pt] ([xshift=0.8mm]pillar-1.north west) -- ([xshift=-0.8mm]pillar-1.north east);
+\node[box, text width=72mm, anchor=north west, minimum height=28.5mm] (pillar-2) at (40,0) {{\color{pblue}\bfseries Pillar 2 \textperiodcentered\ thermal}\\[1pt] Physics first, residual autoregression, bounded learning second};
+\draw[pblue, line width=2.4pt] ([xshift=0.8mm]pillar-2.north west) -- ([xshift=-0.8mm]pillar-2.north east);
+\node[box, text width=32mm, anchor=north west, minimum height=28.5mm] (pillar-3) at (122,0) {{\color{pred}\bfseries Pillar 3 \textperiodcentered\ frequency}\\[1pt] Frequency reading, where the coherence decides which groups and bands carry a thermal response};
+\draw[pred, line width=2.4pt] ([xshift=0.8mm]pillar-3.north west) -- ([xshift=-0.8mm]pillar-3.north east);
+\node[box, small, text width=28mm, anchor=north west, draw=pgreen, line width=0.6pt] (hh2a) at (4,-33) {\textbf{H2a}\enspace A metered circuit group is the adequate thermal unit\\{\color{grayar}tested in E3}};
+\draw[pgreen, line width=0.9pt, -{Stealth[length=1.8mm]}] (1.5,-28.5) |- (hh2a.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh1) at (44,-33) {\textbf{H1}\enspace The load solved from the balance, in two modes, forecasts better\\{\color{grayar}tested in E1, E2, E3}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (41.5,-28.5) |- (hh1.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh3a) at ([yshift=-1.6mm]hh1.south west) {\textbf{H3a}\enspace The identified quantities are stable under the prior\\{\color{grayar}tested in E8}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (41.5,-28.5) |- (hh3a.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh3b) at ([yshift=-1.6mm]hh3a.south west) {\textbf{H3b}\enspace The schedule is probed, not trusted\\{\color{grayar}tested in E4}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (41.5,-28.5) |- (hh3b.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh5) at ([yshift=-1.6mm]hh3b.south west) {\textbf{H5}\enspace The correction must earn its place\\{\color{grayar}tested in E7}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (41.5,-28.5) |- (hh5.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh7a) at ([yshift=-1.6mm]hh5.south west) {\textbf{H7a}\enspace The assimilated forecast is non-inferior to the strongest black box\\{\color{grayar}tested in E10}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (41.5,-28.5) |- (hh7a.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh7b) at (84,-33) {\textbf{H7b}\enspace The residual autoregression closes the open-loop gap\\{\color{grayar}tested in E10}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (81.5,-28.5) |- (hh7b.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh9) at ([yshift=-1.6mm]hh7b.south west) {\textbf{H9}\enspace The frozen observer matches the closest grey-box family\\{\color{grayar}tested in E12}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (81.5,-28.5) |- (hh9.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh10) at ([yshift=-1.6mm]hh9.south west) {\textbf{H10}\enspace Boundary of the linear structure on the public houses (exploratory)\\{\color{grayar}tested in E13}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (81.5,-28.5) |- (hh10.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pblue, line width=0.6pt] (hh11) at ([yshift=-1.6mm]hh10.south west) {\textbf{H11}\enspace The frozen observer holds against stronger comparators\\{\color{grayar}tested in E14}};
+\draw[pblue, line width=0.9pt, -{Stealth[length=1.8mm]}] (81.5,-28.5) |- (hh11.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pred, line width=0.6pt] (hh4a) at (126,-33) {\textbf{H4a}\enspace The spectral term is not redundant with the data term\\{\color{grayar}tested in E6}};
+\draw[pred, line width=0.9pt, -{Stealth[length=1.8mm]}] (123.5,-28.5) |- (hh4a.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pred, line width=0.6pt] (hh4b) at ([yshift=-1.6mm]hh4a.south west) {\textbf{H4b}\enspace The spectral term may steady the identified quantities\\{\color{grayar}tested in E4}};
+\draw[pred, line width=0.9pt, -{Stealth[length=1.8mm]}] (123.5,-28.5) |- (hh4b.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pred, line width=0.6pt] (hh6) at ([yshift=-1.6mm]hh4b.south west) {\textbf{H6}\enspace The time constant is read only where the record carries it\\{\color{grayar}tested in E9}};
+\draw[pred, line width=0.9pt, -{Stealth[length=1.8mm]}] (123.5,-28.5) |- (hh6.west);
+\node[box, small, text width=28mm, anchor=north west, draw=pred, line width=0.6pt] (hh8) at ([yshift=-1.6mm]hh6.south west) {\textbf{H8}\enspace Where the weather physics carries the forecast (exploratory)\\{\color{grayar}tested in E11}};
+\draw[pred, line width=0.9pt, -{Stealth[length=1.8mm]}] (123.5,-28.5) |- (hh8.west);
+\end{tikzpicture}\end{document}

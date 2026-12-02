@@ -1,0 +1,50 @@
+\documentclass[tikz,border=0.6pt]{standalone}
+\usepackage{amssymb}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{amber}{RGB}{224,159,62}
+\definecolor{ambertint}{RGB}{253,244,228}
+\definecolor{grayar}{RGB}{122,122,122}
+\definecolor{softgray}{RGB}{244,245,247}
+\definecolor{pgreen}{RGB}{16,150,105}
+\definecolor{pblue}{RGB}{43,143,214}
+\definecolor{pred}{RGB}{214,64,64}
+\tikzset{
+  main/.style={font=\fontsize{9pt}{10.8pt}\selectfont},
+  small/.style={font=\fontsize{8pt}{9.6pt}\selectfont},
+  box/.style={draw=ink, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=left, inner sep=3pt, main},
+  stage/.style={draw=ink, line width=0.9pt, rounded corners=2pt, fill=cooltint,
+    align=center, inner sep=2.5pt, main},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, draw=ink},
+  thin/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=ink},
+  coord/.style={-{Stealth[length=2.1mm]}, line width=0.9pt, draw=grayar, dashed},
+  head/.style={font=\fontsize{9pt}{10.8pt}\selectfont\bfseries, text=ink},
+  gate/.style={draw=ink, line width=0.8pt, shape=regular polygon,
+    regular polygon sides=6, fill=white, inner sep=0pt, minimum size=5.5mm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[stage, fill=ambertint, draw=amber, text width=23mm, minimum height=12mm, anchor=west] (base_concept) at (0,22) {Base mathematics\\ {\bfseries 4}};
+\node[stage, fill=ambertint, draw=amber, text width=23mm, minimum height=12mm, anchor=west] (novelty_concept) at (42,22) {Novelty mathematics\\ {\bfseries 11}};
+\node[stage, fill=softgray, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (sota) at (84,22) {Main state-of-the-art works\\ {\bfseries 40}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (topic) at (0,0) {Topic\\ {\bfseries 1}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (problem) at (42,0) {Problem\\ {\bfseries 1}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (pillar) at (84,0) {Pillars\\ {\bfseries 3}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (hypothesis) at (126,0) {Hypotheses\\ {\bfseries 14}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (conclusion) at (42,-22) {Conclusions\\ {\bfseries 4}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (finding) at (84,-22) {Findings\\ {\bfseries 15}};
+\node[stage, fill=cooltint, draw=ink, text width=23mm, minimum height=12mm, anchor=west] (experiment) at (126,-22) {Experiments\\ {\bfseries 14}};
+\draw[thin] (base_concept.east) -- node[small, above, align=center, inner sep=1.5pt] {builds on\\(3)} (novelty_concept.west);
+\draw[thin] (experiment.west) -- node[small, above, align=center, inner sep=1.5pt] {yields\\(17)} (finding.east);
+\draw[thin] (finding.west) -- node[small, above, align=center, inner sep=1.5pt] {summarized\\in (3)} (conclusion.east);
+\draw[thin] (hypothesis.south) -- node[small, right, align=center, inner sep=1.5pt] {tested in (16)} (experiment.north);
+\draw[thin] (pillar.east) -- node[small, above, align=center, inner sep=1.5pt] {predicts\\(14)} (hypothesis.west);
+\draw[thin] (problem.east) -- node[small, above, align=center, inner sep=1.5pt] {decomposes\\into (3)} (pillar.west);
+\draw[thin] (sota.south) -- node[small, right, align=center, inner sep=1.5pt] {about (7)} (pillar.north);
+\draw[thin] (topic.east) -- node[small, above, align=center, inner sep=1.5pt] {frames\\(1)} (problem.west);
+\end{tikzpicture}\end{document}

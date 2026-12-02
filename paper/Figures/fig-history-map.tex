@@ -1,0 +1,86 @@
+\documentclass[tikz,border=0.6pt]{standalone}
+\usepackage{amssymb}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{amber}{RGB}{224,159,62}
+\definecolor{ambertint}{RGB}{253,244,228}
+\definecolor{grayar}{RGB}{122,122,122}
+\definecolor{softgray}{RGB}{244,245,247}
+\definecolor{pgreen}{RGB}{16,150,105}
+\definecolor{pblue}{RGB}{43,143,214}
+\definecolor{pred}{RGB}{214,64,64}
+\tikzset{
+  main/.style={font=\fontsize{9pt}{10.8pt}\selectfont},
+  small/.style={font=\fontsize{8pt}{9.6pt}\selectfont},
+  box/.style={draw=ink, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=left, inner sep=3pt, main},
+  stage/.style={draw=ink, line width=0.9pt, rounded corners=2pt, fill=cooltint,
+    align=center, inner sep=2.5pt, main},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, draw=ink},
+  thin/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=ink},
+  coord/.style={-{Stealth[length=2.1mm]}, line width=0.9pt, draw=grayar, dashed},
+  head/.style={font=\fontsize{9pt}{10.8pt}\selectfont\bfseries, text=ink},
+  gate/.style={draw=ink, line width=0.8pt, shape=regular polygon,
+    regular polygon sides=6, fill=white, inner sep=0pt, minimum size=5.5mm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p1) at (15.0,0) {{\small\color{grayar}Phase 1}\\{\bfseries Harness}\\{\small 0 ev}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p2) at (58.3,0) {{\small\color{grayar}Phase 2}\\{\bfseries Plausibility}\\{\small 0 ev}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p3) at (101.6,0) {{\small\color{grayar}Phase 3}\\{\bfseries Ingestion}\\{\small 0 ev}};
+\node[box, draw=amber, fill=ambertint, line width=1.4pt, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p4) at (144.89999999999998,0) {{\small\color{grayar}Phase 4}\\{\bfseries Proposal deliberation}\\{\small 44 ev\enspace $\cdots$21\enspace ?1}};
+\node[box, draw=amber, fill=ambertint, line width=1.4pt, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p5) at (144.89999999999998,-28) {{\small\color{grayar}Phase 5}\\{\bfseries Proof of concept and experiments}\\{\small 23 ev\enspace $\cdots$22\enspace ?1}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p6) at (101.6,-28) {{\small\color{grayar}Phase 6}\\{\bfseries Scaffolding}\\{\small 0 ev}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p7) at (58.3,-28) {{\small\color{grayar}Phase 7}\\{\bfseries Declarations}\\{\small 27 ev\enspace \checkmark1\enspace $\cdots$12}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p8) at (15.0,-28) {{\small\color{grayar}Phase 8}\\{\bfseries Writing}\\{\small 0 ev}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p9) at (15.0,-56) {{\small\color{grayar}Phase 9}\\{\bfseries Figures}\\{\small 0 ev}};
+\node[box, draw=ink, fill=cooltint, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p10) at (58.3,-56) {{\small\color{grayar}Phase 10}\\{\bfseries Paper}\\{\small 0 ev}};
+\node[box, draw=grayar, fill=white, dashed, text width=25mm, minimum height=19mm, align=left, inner sep=2.5pt] (p11) at (101.6,-56) {{\small\color{grayar}Phase 11}\\{\bfseries Audit}\\{\small 0 ev}};
+\node[gate] (g1) at (36.65,0) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (36.65,10.2) {G-HARNESS};
+\draw[grayar, line width=0.5pt] (g1.north) -- (36.65,10.2);
+\draw[thin] (p1.east) -- (g1); \draw[thin] (g1) -- (p2.west);
+\node[gate] (g2) at (79.94999999999999,0) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (79.94999999999999,10.2) {G-SOTA};
+\draw[grayar, line width=0.5pt] (g2.north) -- (79.94999999999999,10.2);
+\draw[thin] (p2.east) -- (g2); \draw[thin] (g2) -- (p3.west);
+\node[gate] (g3) at (123.24999999999999,0) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (123.24999999999999,10.2) {G-INGEST};
+\draw[grayar, line width=0.5pt] (g3.north) -- (123.24999999999999,10.2);
+\draw[thin] (p3.east) -- (g3); \draw[thin] (g3) -- (p4.west);
+\node[gate] (g4) at (144.89999999999998,-14.0) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=west, inner sep=1pt] at ([xshift=1.2mm]g4.east) {G-PROP};
+\draw[thin] (p4.south) -- (g4); \draw[thin] (g4) -- (p5.north);
+\node[gate] (g5) at (123.24999999999999,-28) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (123.24999999999999,-17.8) {G-EXP-POC};
+\draw[grayar, line width=0.5pt] (g5.north) -- (123.24999999999999,-17.8);
+\draw[thin] (p5.west) -- (g5); \draw[thin] (g5) -- (p6.east);
+\node[gate] (g6) at (79.94999999999999,-28) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (79.94999999999999,-17.8) {G-SCAFFOLD};
+\draw[grayar, line width=0.5pt] (g6.north) -- (79.94999999999999,-17.8);
+\draw[thin] (p6.west) -- (g6); \draw[thin] (g6) -- (p7.east);
+\node[gate] (g7) at (36.65,-28) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (36.65,-17.8) {G-DECLARATIONS};
+\draw[grayar, line width=0.5pt] (g7.north) -- (36.65,-17.8);
+\draw[thin] (p7.west) -- (g7); \draw[thin] (g7) -- (p8.east);
+\node[gate] (g8) at (15.0,-42.0) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=west, inner sep=1pt] at ([xshift=1.2mm]g8.east) {G-WRITING};
+\draw[thin] (p8.south) -- (g8); \draw[thin] (g8) -- (p9.north);
+\node[gate] (g9) at (36.65,-56) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (36.65,-45.8) {G-FIGURES};
+\draw[grayar, line width=0.5pt] (g9.north) -- (36.65,-45.8);
+\draw[thin] (p9.east) -- (g9); \draw[thin] (g9) -- (p10.west);
+\node[gate] (g10) at (79.94999999999999,-56) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (79.94999999999999,-45.8) {G-PDF};
+\draw[grayar, line width=0.5pt] (g10.north) -- (79.94999999999999,-45.8);
+\draw[thin] (p10.east) -- (g10); \draw[thin] (g10) -- (p11.west);
+\node[gate] (g11) at (123.25,-56) {};
+\node[font=\fontsize{7.8pt}{9pt}\ttfamily, anchor=south, inner sep=1pt] at (123.25,-45.8) {G-AUDIT};
+\draw[grayar, line width=0.5pt] (g11.north) -- (123.25,-45.8);
+\draw[thin] (p11.east) -- (g11);
+\node[small, anchor=north west, align=left] at (0,-67) {\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[draw=ink, fill=cooltint, line width=0.7pt, minimum width=4mm, minimum height=3mm, inner sep=0]{};\ passed\quad\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[draw=amber, fill=ambertint, line width=1.4pt, minimum width=4mm, minimum height=3mm, inner sep=0]{};\ in progress\quad\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[draw=grayar, dashed, line width=0.7pt, minimum width=4mm, minimum height=3mm, inner sep=0]{};\ pending\quad\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[gate, minimum size=3.6mm]{};\ gate\quad ev: events\quad \checkmark\ successful\quad $\cdots$ iteration\quad ? to be decided};
+\end{tikzpicture}\end{document}

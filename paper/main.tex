@@ -367,41 +367,41 @@ The walk starts at the entry view of the dashboard, which lists the active propo
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Figures/fig-ui-pipeline.jpg}
-\caption{Pipeline and Progress tab of the anonymized workspace (detail). Top: the stage line with the status of the phases. Bottom: the first phase of the list, with its gate. Labels such as H1 (hypothesis), r22 (proposal revision), E14 (experiment) or Ec.~34 (equation) in this and later screenshots are the dashboard's own identifiers, and Spanish strings are the researcher's own words.}\label{fig:ui-pipeline}
+\includegraphics{Figures/fig-stage-line}
+\caption{Stage line of the Pipeline and Progress tab for the anonymized workspace, redrawn from the state the tab showed at capture: the eleven phases with their status. Solid arrows join consecutive passed phases; dashed arrows touch a phase in progress or pending.}\label{fig:ui-pipeline}
 \end{figure}
 
 Before a proposal exists, the Idea tab leads the researcher through six steps (sources, profile, experience, interests, topics and draft) and ends in a draft of the problem and the proposal (Figure~\ref{fig:ui-idea-type}a). The draft passes a deterministic prompt gate and is approved by the researcher before plausibility is launched; the gate reads 100 of 100 and the approval carries its timestamp. The Paper Type tab then scores the accepted idea against the framework's catalogue of paper types (Figure~\ref{fig:ui-idea-type}b). The catalogue suggests a type with its confidence, and the researcher agrees to one; here the suggestion and the agreement are both the applied AI method line, and the cards name the reporting guideline of their line, such as TRIPOD+AI or PRISMA 2020.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
 \includegraphics[width=0.728\textwidth]{Figures/fig-ui-idea.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
 \includegraphics[width=0.728\textwidth]{Figures/fig-ui-paper-type.jpg}
-\caption{Two stages before the proposal. (a) Idea tab, sixth step: the draft for plausibility, its prompt gate and the researcher's approval. (b) Paper Type tab: the suggested type, the type the researcher agreed to, and the card of that type with its match score and reporting guideline.}\label{fig:ui-idea-type}
+\caption{Two stages before the proposal. (a) Idea tab, sixth step: the draft for plausibility, its prompt gate and the researcher's approval. (b) Paper Type tab: the suggested type, the type the researcher agreed to, and the card of that type with its match score and reporting guideline. Labels such as H1 (hypothesis), r22 (proposal revision), E14 (experiment) or Ec.~34 (equation) in this and later screenshots are the dashboard's own identifiers, and Spanish strings are the researcher's own words.}\label{fig:ui-idea-type}
 \end{figure}
 
 Once the proposal exists, the Concept Map and Model tab shows its published revision as text and builds it in order (Figure~\ref{fig:ui-concept}). Each step unlocks only when the one before it exists on disk: the problem and its three contributions, the fourteen hypotheses and the thirty-five numbered equations of the latest revision are done. The state-of-the-art citations step is next, and the judge-reviewer step stays locked until it is done.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/fig-ui-concept.jpg}
 \caption{Concept Map and Model tab (detail): the ordered steps that build the proposal (problem and contributions, hypotheses, mathematics, state-of-the-art citations, judge-reviewer), each with its own state.}\label{fig:ui-concept}
 \end{figure}
 
-Below the build steps, the same tab lays out the reasoning that those steps produce. The problem tree states the direct causes of the central problem, three in this workspace, and attaches to each cause the state-of-the-art works that document it, each with its year, a one-line reading and the verbatim quote that supports it (Figure~\ref{fig:ui-problem-tree}). The pillars and hypotheses tree then draws an arrow from each of the three pillars of the proposal to every hypothesis it supports, with the proposal's own identifiers (Figure~\ref{fig:ui-hypotheses}). Read together, the two trees let the researcher follow why a hypothesis exists: which cause it answers, which pillar carries it, and which prior work documents the cause. They are also the material that the mathematics tutor reads beside the concept map, so a tutor turn can point at a named cause, pillar or hypothesis instead of at the proposal as a whole.
+Below the build steps, the same tab lays out the reasoning that those steps produce. The problem tree states the direct causes of the central problem, three in this workspace, and attaches to each cause the state-of-the-art works that document it, each with its year, a one-line reading and the verbatim quote that supports it; Figure~\ref{fig:ui-problem-tree} redraws the tree from the workspace files, with the title and year of each cited work. The pillars and hypotheses tree then draws an arrow from each of the three pillars of the proposal to every hypothesis it supports, with the proposal's own identifiers and the experiments that test each hypothesis (Figure~\ref{fig:ui-hypotheses}). Read together, the two trees let the researcher follow why a hypothesis exists: which cause it answers, which pillar carries it, and which prior work documents the cause. They are also the material that the mathematics tutor reads beside the concept map, so a tutor turn can point at a named cause, pillar or hypothesis instead of at the proposal as a whole.
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/fig-ui-problem-tree.jpg}
-\caption{Concept Map and Model tab, problem tree (detail): two of the three direct causes of the central problem, each with the state-of-the-art works that document it and the verbatim quote behind each one.}\label{fig:ui-problem-tree}
+\includegraphics{Figures/fig-problem-tree}
+\caption{Problem tree of the anonymized workspace, redrawn from the files behind the Concept Map and Model tab (proposal revision r22): the central problem, its three direct causes, the two effects, and the state-of-the-art works the tab cites for each cause, with title and year. The tab also shows, for each work, a one-line reading and its verbatim quote.}\label{fig:ui-problem-tree}
 \end{figure}
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/fig-ui-hypotheses.jpg}
-\caption{Concept Map and Model tab, pillars and hypotheses tree (detail): the three pillars of the proposal and the arrows to the hypotheses each one supports.}\label{fig:ui-hypotheses}
+\includegraphics{Figures/fig-pillars-hypotheses}
+\caption{Pillars and hypotheses tree of the anonymized workspace, redrawn from the files behind the Concept Map and Model tab (proposal revision r22): the three pillars of the proposal, an arrow to each of the fourteen hypotheses a pillar supports, and the experiments that test each hypothesis.}\label{fig:ui-hypotheses}
 \end{figure}
 
 
@@ -453,8 +453,8 @@ After the experiments, the Novelty and Findings tab carries the novelty gate, th
 \begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=\textwidth]{Figures/fig-ui-summary-graph.jpg}
-\caption{Novelty and Findings tab (details). (a) The manuscript summary graph, from the topic through the problem, pillars and hypotheses to the main state-of-the-art works, with its out-of-date warning. (b) The novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
+\includegraphics{Figures/fig-summary-graph}
+\caption{Novelty and Findings tab (details). (a) The manuscript summary graph by layer, redrawn from its file: each box counts the nodes of one layer, from the topic to the conclusions, and each arrow counts the links of one kind; at capture the tab marked this graph as out of date. (b) The novelty decision gate, with the last decision, the researcher's rationale and the exits the gate offers.}\label{fig:ui-novelty}
 \end{figure}
 
 \begin{figure}[!tbp]
@@ -470,10 +470,26 @@ Once writing starts, the Paper Sections tab lists the ten canonical sections, ea
 \begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.728\textwidth]{Figures/fig-ui-sections.jpg}\\[1.5ex]
-\textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.728\textwidth]{Figures/fig-ui-ai-history.jpg}
-\caption{(a) Paper Sections tab (detail): the first rows of the table of canonical sections, with each section's contract file, word count, citations and figures. (b) AI History tab (detail): the count of decisions taken with the agent and the phases with their gates.}\label{fig:ui-sections-history}
+\footnotesize
+\begin{tabular}{llrrcc}
+\hline
+\textbf{Section} & \textbf{Contract file in \texttt{sections/}} & \textbf{Words} & \textbf{Citations} & \textbf{Figures} & \textbf{Status} \\
+\hline
+Materials and methods & \texttt{01-materials-and-methods.md} & 2,255 & 2 & yes & audited \\
+Experimental setup & \texttt{02-experimental-setup.md} & 1,845 & 23 & yes & audited \\
+Results and discussion & \texttt{03-results-and-discussion.md} & 3,000 & 4 & yes & audited \\
+Limitations & \texttt{04-limitations.md} & 655 & 8 & -- & audited \\
+Related work & \texttt{05-related-work.md} & 1,586 & 53 & -- & audited \\
+Introduction & \texttt{06-introduction.md} & 1,217 & 19 & -- & audited \\
+Conclusions & \texttt{07-conclusions.md} & 541 & 3 & -- & audited \\
+Abstract & \texttt{08-abstract.md} & 247 & 0 & -- & audited \\
+Title and keywords & \texttt{09-title-and-keywords.md} & 83 & 0 & -- & audited \\
+Back matter & \texttt{10-back-matter.md} & 545 & 0 & -- & audited \\
+\hline
+\end{tabular}\\[2ex]
+\normalsize\textbf{(b)}\\[0.5ex]
+\includegraphics{Figures/fig-history-map}
+\caption{(a) Paper Sections tab, transcribed: the ten canonical sections with each section's contract file, word count, APA citations, figures and audit status. (b) AI History tab, redrawn from the state it showed at capture: the eleven phases with their gates, and per phase the recorded events and the decisions taken with the agent by outcome.}\label{fig:ui-sections-history}
 \end{figure}
 
 Two further tabs look at the workspace and the framework themselves. The Smith Doctor tab reports the health of the workspace (Figure~\ref{fig:ui-doctor}). It finds 99 items in order, 4 absent, 7 to check and no failure; the items to check include a workspace one release behind the installed kit and harness files that have drifted from their generators. The Archify Flow tab draws the framework's own commands, skills and agents and the files they exchange (Figure~\ref{fig:ui-archify}, which shows every phase of the diagram in six parts), so the stages of Figure~\ref{fig:ui-pipeline} can be traced to the component that runs each one.

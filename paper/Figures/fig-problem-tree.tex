@@ -1,0 +1,51 @@
+\documentclass[tikz,border=0.6pt]{standalone}
+\usepackage{amssymb}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{amber}{RGB}{224,159,62}
+\definecolor{ambertint}{RGB}{253,244,228}
+\definecolor{grayar}{RGB}{122,122,122}
+\definecolor{softgray}{RGB}{244,245,247}
+\definecolor{pgreen}{RGB}{16,150,105}
+\definecolor{pblue}{RGB}{43,143,214}
+\definecolor{pred}{RGB}{214,64,64}
+\tikzset{
+  main/.style={font=\fontsize{9pt}{10.8pt}\selectfont},
+  small/.style={font=\fontsize{8pt}{9.6pt}\selectfont},
+  box/.style={draw=ink, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=left, inner sep=3pt, main},
+  stage/.style={draw=ink, line width=0.9pt, rounded corners=2pt, fill=cooltint,
+    align=center, inner sep=2.5pt, main},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, draw=ink},
+  thin/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=ink},
+  coord/.style={-{Stealth[length=2.1mm]}, line width=0.9pt, draw=grayar, dashed},
+  head/.style={font=\fontsize{9pt}{10.8pt}\selectfont\bfseries, text=ink},
+  gate/.style={draw=ink, line width=0.8pt, shape=regular polygon,
+    regular polygon sides=6, fill=white, inner sep=0pt, minimum size=5.5mm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[box, text width=99.5mm, anchor=south] (e0) at (52.8,0) {\textbf{EF1}\enspace Black-box forecasts of the metered load that are unstable on short records and cannot be read physically.};
+\node[box, text width=45.0mm, anchor=south] (e1) at (134.5,0) {\textbf{EF2}\enspace Physics-informed forecasts that trail black-box baselines that read past load, although both describe the same building.};
+\node[small, text=grayar, anchor=south west, inner sep=0] at (0,13) {\itshape Effects};
+\node[box, fill=ambertint, draw=amber, line width=1.4pt, align=center, text width=153mm, anchor=north] (cp) at (80,-9) {\textbf{Central problem}\\ Degraded hourly forecast accuracy and conditional physical interpretability of air-conditioning energy in a university building with short, submetered, partially observed data};
+\draw[flow] (cp.north -| e0.south) -- (e0.south);
+\draw[flow] (cp.north -| e1.south) -- (e1.south);
+\node[box, fill=cooltint, text width=45mm, anchor=north] (c0) at (25.5,-31) {\textbf{DC1}\enspace Partially observed building data: circuits are metered at their own panels, but no indoor temperature, envelope or occupancy series exists and the record is short (about 4824 training hours per group).};
+\draw[flow] (c0.north) -- (c0.north |- cp.south);
+\node[box, fill=cooltint, text width=45mm, anchor=north] (c1) at (80,-31) {\textbf{DC2}\enspace Weakly identifiable thermal physics: the data fix how fast the building responds only in some groups and frequency bands, never the absolute size of its parameters, and the fit does not say where the response is identifiable.};
+\draw[flow] (c1.north) -- (c1.north |- cp.south);
+\node[box, fill=cooltint, text width=45mm, anchor=north] (c2) at (134.5,-31) {\textbf{DC3}\enspace Open-loop physics-informed forecasts: the latent thermal state is driven only by outdoor temperature and schedule and is never corrected by the measured load, so the forecast inherits every state error.};
+\draw[flow] (c2.north) -- (c2.north |- cp.south);
+\node[small, text=grayar, anchor=south west, inner sep=0] at (0,-30.2) {\itshape Direct causes};
+\node[box, small, draw=grayar, line width=0.5pt, fill=softgray, text width=45mm, anchor=north] (s0) at ([yshift=-4mm]c0.south) {\textit{Cited state-of-the-art works}\\[2pt] \textbullet\ Physics-Informed Neural Networks for predicting indoor temperature and cooling demand in historic buildings (2025)\\[1pt]\textbullet\ Combining physics-based and data-driven modeling for building energy systems (2025)\\[1pt]\textbullet\ Preventing parasitic learning in online identification of building RC thermal models (2026)};
+\draw[grayar, line width=0.7pt] (s0.north) -- (c0.south);
+\node[box, small, draw=grayar, line width=0.5pt, fill=softgray, text width=45mm, anchor=north] (s1) at ([yshift=-4mm]c1.south) {\textit{Cited state-of-the-art works}\\[2pt] \textbullet\ Preventing parasitic learning in online identification of building RC thermal models (2026)\\[1pt]\textbullet\ Physics-informed RC–MLP modelling for building thermal prediction (2026)\\[1pt]\textbullet\ Development and performance evaluation of a minimum input model calibration methodology for residential buildings (2023)\\[1pt]\textbullet\ A comprehensive framework for building flexibility assessment (2025)};
+\draw[grayar, line width=0.7pt] (s1.north) -- (c1.south);
+\node[box, small, draw=grayar, line width=0.5pt, fill=softgray, text width=45mm, anchor=north] (s2) at ([yshift=-4mm]c2.south) {\textit{Cited state-of-the-art works}\\[2pt] \textbullet\ Frequency-Aware Multi-Task Forecasting for Integrated Energy Systems via Variational Mode Decomposition and Convolution-Attention Encoding (2025)\\[1pt]\textbullet\ Seamless and Multi-Resolution Energy Forecasting (2024)\\[1pt]\textbullet\ Physics-informed RC–MLP modelling for building thermal prediction (2026)};
+\draw[grayar, line width=0.7pt] (s2.north) -- (c2.south);
+\end{tikzpicture}\end{document}

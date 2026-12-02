@@ -1,0 +1,65 @@
+\documentclass[tikz,border=0.6pt]{standalone}
+\usepackage{amssymb}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{amber}{RGB}{224,159,62}
+\definecolor{ambertint}{RGB}{253,244,228}
+\definecolor{grayar}{RGB}{122,122,122}
+\definecolor{softgray}{RGB}{244,245,247}
+\definecolor{pgreen}{RGB}{16,150,105}
+\definecolor{pblue}{RGB}{43,143,214}
+\definecolor{pred}{RGB}{214,64,64}
+\tikzset{
+  main/.style={font=\fontsize{9pt}{10.8pt}\selectfont},
+  small/.style={font=\fontsize{8pt}{9.6pt}\selectfont},
+  box/.style={draw=ink, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=left, inner sep=3pt, main},
+  stage/.style={draw=ink, line width=0.9pt, rounded corners=2pt, fill=cooltint,
+    align=center, inner sep=2.5pt, main},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, draw=ink},
+  thin/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=ink},
+  coord/.style={-{Stealth[length=2.1mm]}, line width=0.9pt, draw=grayar, dashed},
+  head/.style={font=\fontsize{9pt}{10.8pt}\selectfont\bfseries, text=ink},
+  gate/.style={draw=ink, line width=0.8pt, shape=regular polygon,
+    regular polygon sides=6, fill=white, inner sep=0pt, minimum size=5.5mm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p1) at (7.0,0) {\bfseries 1};
+\node[small, align=center, inner sep=1pt, anchor=north] at (7.0,-5.2) {Harness};
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p2) at (21.6,0) {\bfseries 2};
+\node[small, align=center, inner sep=1pt, anchor=south] at (21.6,5.2) {Plausibility};
+\draw[flow, line width=1pt] (p1.east) -- (p2.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p3) at (36.2,0) {\bfseries 3};
+\node[small, align=center, inner sep=1pt, anchor=north] at (36.2,-5.2) {Ingestion};
+\draw[flow, line width=1pt] (p2.east) -- (p3.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=amber, fill=ambertint, line width=1.4pt, main] (p4) at (50.8,0) {\bfseries 4};
+\node[small, align=center, text width=24mm, inner sep=1pt, anchor=south] at (50.8,5.2) {Proposal deliberation};
+\draw[coord, line width=1pt] (p3.east) -- (p4.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=amber, fill=ambertint, line width=1.4pt, main] (p5) at (65.4,0) {\bfseries 5};
+\node[small, align=center, text width=24mm, inner sep=1pt, anchor=north] at (65.4,-5.2) {Proof of concept, experiments};
+\draw[coord, line width=1pt] (p4.east) -- (p5.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p6) at (80.0,0) {\bfseries 6};
+\node[small, align=center, inner sep=1pt, anchor=south] at (80.0,5.2) {Scaffolding};
+\draw[coord, line width=1pt] (p5.east) -- (p6.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p7) at (94.6,0) {\bfseries 7};
+\node[small, align=center, inner sep=1pt, anchor=north] at (94.6,-5.2) {Declarations};
+\draw[flow, line width=1pt] (p6.east) -- (p7.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p8) at (109.2,0) {\bfseries 8};
+\node[small, align=center, inner sep=1pt, anchor=south] at (109.2,5.2) {Writing};
+\draw[flow, line width=1pt] (p7.east) -- (p8.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p9) at (123.8,0) {\bfseries 9};
+\node[small, align=center, inner sep=1pt, anchor=north] at (123.8,-5.2) {Figures};
+\draw[flow, line width=1pt] (p8.east) -- (p9.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=ink, fill=cooltint, main] (p10) at (138.4,0) {\bfseries 10};
+\node[small, align=center, inner sep=1pt, anchor=south] at (138.4,5.2) {Paper};
+\draw[flow, line width=1pt] (p9.east) -- (p10.west);
+\node[circle, minimum size=8mm, inner sep=0, line width=0.9pt, draw=grayar, fill=white, dashed, main] (p11) at (153.0,0) {\bfseries 11};
+\node[small, align=center, inner sep=1pt, anchor=north] at (153.0,-5.2) {Audit};
+\draw[coord, line width=1pt] (p10.east) -- (p11.west);
+\node[small, anchor=north, align=center] at (76,-14) {\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[circle, draw=ink, fill=cooltint, line width=0.7pt, minimum size=3mm, inner sep=0]{};\ passed (8)\qquad\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[circle, draw=amber, fill=ambertint, line width=1.4pt, minimum size=3mm, inner sep=0]{};\ in progress (2)\qquad\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[circle, draw=grayar, dashed, line width=0.7pt, minimum size=3mm, inner sep=0]{};\ pending (1)};
+\end{tikzpicture}\end{document}
