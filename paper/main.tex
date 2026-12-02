@@ -1,6 +1,8 @@
 \documentclass[11pt,onecolumn,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\DeclareUnicodeCharacter{02BC}{'}
+\DeclareUnicodeCharacter{2010}{-}
 \usepackage[english]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{setspace}
@@ -232,19 +234,19 @@ The types fall into five groups. The applied AI line is the one of Section~\ref{
 \toprule
 Type (variants) & Stages of the flow & Gated evidence & Reporting guidelines & Rubric \\
 \midrule
-Applied AI method & state of the art and gap, proposal and mathematics, proof of concept, experiments against baselines, novelty decision, writing & state-of-the-art citations per experiment, verified proof of concept, novelty decision & TRIPOD+AI (clinical models) & ML conference \\
+Applied AI method & state of the art and gap, proposal and mathematics, proof of concept, experiments against baselines, novelty decision, writing & state-of-the-art citations per experiment, verified proof of concept, novelty decision & TRIPOD+AI \cite{collins2024tripodai} (clinical models) & ML conference \\
 \midrule
-Review & scoping, protocol, search, screening, appraisal and extraction, synthesis, writing & registered protocol, screening record, synthesis & PRISMA 2020 & systematic review \\
+Review & scoping, protocol, search, screening, appraisal and extraction, synthesis, writing & registered protocol, screening record, synthesis & PRISMA 2020 \cite{page2021prisma} & systematic review \\
 \midrule
-Observational and measurement study (observational; diagnostic validation; measurement instrument) & question and outcome, ethics, sampling and instruments, data dictionary and quality, analysis, discussion & locked protocol, ethics, registration, data quality, participant flow & STROBE, CROSS; STARD 2015, TRIPOD+AI; COSMIN & empirical study \\
+Observational and measurement study (observational; diagnostic validation; measurement instrument) & question and outcome, ethics, sampling and instruments, data dictionary and quality, analysis, discussion & locked protocol, ethics, registration, data quality, participant flow & STROBE \cite{vonelm2007strobe}, CROSS \cite{sharma2021cross}; STARD 2015 \cite{bossuyt2015stard}, TRIPOD+AI \cite{collins2024tripodai}; COSMIN \cite{gagnier2021cosmin} & empirical study \\
 \midrule
-Experiment or intervention (trial with people; field or agricultural experiment) & protocol and registration, ethics, allocation and sample size, intervention and follow-up, pre-specified analysis, flow of units & as above, plus prospective registration and allocation & CONSORT 2025, SPIRIT; ARRIVE 2.0 & empirical study \\
+Experiment or intervention (trial with people; field or agricultural experiment) & protocol and registration, ethics, allocation and sample size, intervention and follow-up, pre-specified analysis, flow of units & as above, plus prospective registration and allocation & CONSORT 2025 \cite{hopewell2025consort}, SPIRIT \cite{chan2025spirit}; ARRIVE 2.0 \cite{percieduserts2020arrive} & empirical study \\
 \midrule
-Qualitative, participatory and consensus study (qualitative or mixed; consensus and foresight; experience report) & case, panel or experience, ethics, fieldwork or rounds, coding or consensus, integration, implications & protocol, ethics, transcripts or consensus rounds, codebook and quotes & SRQR, COREQ, GRAMMS; ACCORD, AGREE II; none & qualitative study \\
+Qualitative, participatory and consensus study (qualitative or mixed; consensus and foresight; experience report) & case, panel or experience, ethics, fieldwork or rounds, coding or consensus, integration, implications & protocol, ethics, transcripts or consensus rounds, codebook and quotes & SRQR \cite{obrien2014srqr}, COREQ \cite{tong2007coreq}, GRAMMS \cite{ocathain2008gramms}; ACCORD \cite{gattrell2024accord}, AGREE II \cite{brouwers2010agree}; none & qualitative study \\
 \midrule
-Hardware or instrument & specifications, design and bill of materials, build, calibration, agreement with a reference, field validation, open files & specifications, calibration, agreement & HardwareX, GUM & measurement science \\
+Hardware or instrument & specifications, design and bill of materials, build, calibration, agreement with a reference, field validation, open files & specifications, calibration, agreement & HardwareX template, GUM \cite{jcgm2008gum} & measurement science \\
 \midrule
-Laboratory and simulation science (materials; modelling and simulation) & sample or model, protocol, observables, calibration against known values, uncertainty, open data & protocol, calibration & GUM & measurement science \\
+Laboratory and simulation science (materials; modelling and simulation) & sample or model, protocol, observables, calibration against known values, uncertainty, open data & protocol, calibration & GUM \cite{jcgm2008gum} & measurement science \\
 \midrule
 Data resource or benchmark & collection protocol, ethics and licence, curation, quality checks, baselines, deposit & protocol, ethics, data quality, deposit with identifier & none named & data descriptor \\
 \midrule
