@@ -292,7 +292,7 @@ The types fall into five groups. The applied AI line is the one of Section~\ref{
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}}
 \toprule
-Type (variants) & Stages of the flow & Gated evidence & Reporting guidelines & Rubric \\
+\textbf{Type (variants)} & \textbf{Stages of the flow} & \textbf{Gated evidence} & \textbf{Reporting guidelines} & \textbf{Rubric} \\
 \midrule
 Applied AI method & state of the art and gap, proposal and mathematics, proof of concept, experiments against baselines, novelty decision, writing & state-of-the-art citations per experiment, verified proof of concept, novelty decision & TRIPOD+AI \cite{collins2024tripodai} (clinical models) & ML conference \\
 \midrule
@@ -332,7 +332,7 @@ To read the case, the dashboard groups the production cycle into tabs. Table~\re
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
 \toprule
-Stage & Dashboard tab & Feeding file & Design role \\
+\textbf{Stage} & \textbf{Dashboard tab} & \textbf{Feeding file} & \textbf{Design role} \\
 \midrule
 Progress & Pipeline and Progress & phase and gate records & shows the status of each phase and gate \\
 \midrule
@@ -434,9 +434,9 @@ Turning to the literature, the Graph Atlas tab draws the state-of-the-art atlas 
 \begin{figure}[!tbp]
 \centering
 \textbf{(a)}\\[0.5ex]
-\includegraphics[width=0.728\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
+\includegraphics[width=\textwidth]{Figures/fig-ui-case-atlas.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=0.728\textwidth]{Figures/fig-ui-own-atlas.jpg}
+\includegraphics[width=\textwidth]{Figures/fig-ui-own-atlas.jpg}
 \caption{State-of-the-art atlas with manuscript citations, as the Graph Atlas tab opens it. (a) The anonymized workspace. (b) This paper's own workspace. Detail of the constellation with the planets' names; the legend above the view, not shown, lists the families with their number of systems and the link types.}\label{fig:ui-atlas}
 \end{figure}
 
@@ -520,7 +520,7 @@ The last four views are read on this paper's own workspace, where they hold its 
 \textbf{(a)}\\[0.5ex]
 \includegraphics[width=\textwidth]{Figures/fig-ui-judge.jpg}\\[1.5ex]
 \textbf{(b)}\\[0.5ex]
-\includegraphics[width=\textwidth]{Figures/fig-ui-journals.jpg}
+\includegraphics[width=0.867\textwidth]{Figures/fig-ui-journals.jpg}
 \caption{PDF Preview tab of this paper's workspace (details). (a) The final judge: round~6 on the qualitative-study rubric, with the rating and justification of each criterion. (b) Suggested journals: the search summary, the fit formula and the first ranked journal.}\label{fig:ui-judge-journals}
 \end{figure}
 
@@ -564,7 +564,7 @@ These observations also bound what the case can support. It supports the claim t
 %% paper-writing block results-and-discussion.rd-illustrative begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 %% paper-writing block results-and-discussion.rd-illustrative end
 
-%% paper-writing block results-and-discussion.rd-general-task begin sha256=0a12f676119c4b381a58d1fd32dae5044924c2b49b4fcfe384bf5b062961e629
+%% paper-writing block results-and-discussion.rd-general-task begin sha256=dfebcec88eca929a5aeb9a2817f76fa1a4b81063c5fe8dbafe16b429d979e182
 % Manual text, outside the paper engine: the observed values are read from the workspace files
 % (guidance/case-workspaces/case-workspaces/case-workspaces.md records them with the checker output).
 Table~\ref{tab:own-workspace} reports the observed state of this paper's own workspace, read from its files at the time of writing. The general assessment names no metric, because this qualitative paper runs no experiment of its own: each entry is a state or a count taken from a file, and each can be checked against the file it comes from. The atlas row is consistent with the design of the verbatim-evidence substrate, as its checker finds every quote verbatim in its pool abstract, and the novelty row suggests that a gate leaves a recorded decision rather than a score.
@@ -574,7 +574,7 @@ Table~\ref{tab:own-workspace} reports the observed state of this paper's own wor
 \footnotesize
 \begin{tabular}{p{0.15\linewidth}p{0.3\linewidth}p{0.45\linewidth}}
 \hline
-Artefact & File & Observed state \\
+\textbf{Artefact} & \textbf{File} & \textbf{Observed state} \\
 \hline
 Literature pool & \texttt{sota-pool/candidates.json} & 54 references with verbatim abstracts, in 7 families \\
 \hline
@@ -642,9 +642,9 @@ Papersmith also carries risks beyond its technical limits. Cheaper production of
 This work introduced Papersmith, a framework that supports researchers throughout the construction of a scientific paper instead of producing the paper in their place. Its production cycle rests on three contributions. Its tutors are designed to build understanding of the concepts, the mathematics and the experiments, its judges review every artefact, and no decisive step proceeds until a human decision is recorded at its gate. The verbatim-evidence substrate ties every citation to a quote that can be found, byte for byte, in its source. Decoupled workspace orchestration runs every skill of the cycle, the experiments included, as a separate workspace. What distinguishes the framework is the tutoring: its aim is that novelty be pursued as a team and that every turn of the work be decided by a researcher who was helped to understand it, an aim that this paper describes and does not yet measure.
 %% paper-writing block conclusions.concl-block-1 end
 
-%% paper-writing block conclusions.concl-block-2 begin sha256=61c1ae2f7519cfc69b5b7284308333682535d17e3f49d96f89b381fcab6d2a41
+%% paper-writing block conclusions.concl-block-2 begin sha256=33e214fdb375409b3cf2ac843e47b87f26c28f985c2d4574ebff0386e3adbc12
 
-Three findings follow from the case, and none of them is measured. In both workspaces the gates leave a recorded decision with its rationale and date, and in the anonymized one the verification of the proof of concept precedes the novelty decision. The atlas and the citations of this manuscript are anchored verbatim, so every anchor can be checked against its source, and each stage that a workspace reached leaves a file that can be opened. Gates and file-backed state are shared with the closest prior work, and a related result from another group supports evidence locking \cite{jha2026paperpilot}. The tutors are not shared. They add what feedback on a finished draft cannot: the researcher meets the formulation and the protocol while they are being decided, and is asked to explain them.
+Three findings follow from the case. In both workspaces the gates leave a recorded decision with its rationale and date, and in the anonymized one the verification of the proof of concept precedes the novelty decision. The atlas and the citations of this manuscript are anchored verbatim, so every anchor can be checked against its source, and each stage that a workspace reached leaves a file that can be opened. Gates and file-backed state are shared with the closest prior work, and a related result from another group supports evidence locking \cite{jha2026paperpilot}. The tutors are not shared. They add what feedback on a finished draft cannot: the researcher meets the formulation and the protocol while they are being decided, and is asked to explain them.
 %% paper-writing block conclusions.concl-block-2 end
 
 %% paper-writing block conclusions.concl-block-3 begin sha256=c92df31e062f6d7be180b33fc847ccacf3b5c42bddae004f57213d8f758c66a0
