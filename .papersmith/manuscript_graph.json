@@ -36,18 +36,28 @@
       "to": "pillar:C3"
     },
     {
+      "from": "sota:arXiv:2604.03159",
+      "rel": "supports",
+      "to": "pillar:C1"
+    },
+    {
       "from": "sota:arXiv:2606.12848",
       "rel": "supports",
       "to": "pillar:C2"
+    },
+    {
+      "from": "sota:arXiv:2605.22343",
+      "rel": "extends",
+      "to": "pillar:C3"
     }
   ],
   "generated_from": {
     ".papersmith/model_spec.json": "344e8807d6413472f9be8dc4ac5e6e3a118c45942731d928cdd2e9cae9ce11fd",
     "experiments/experiments-citation-provenance-paired-v04.md": "21bc809af1bf11078aff28e33ee37ae8921dc7f2329129d43e1670d6d2c8ba69",
-    "paper/.paper-writing/evidence": "287f709efea4d791ebb61af41df05e09f472fdb5609839a44a0aaa3ab931a44a",
+    "paper/.paper-writing/evidence": "4d012e120d0c54a8032ec1d3d76ce90d73786e5fb168f2d7d2c3f9ec936dd984",
     "paper/couplings.json": "6e2dcc841bb534f77d657a76755d684a1b886eaad85706692cea51049f3b8178",
-    "paper/main.tex": "fe2493d3eb8999388850805ec9e3c16df660808179a7346ff30610bf33b839e6",
-    "paper/refs.bib": "786c72597784a84585c7e4b2ad2ee72cd20abd2a1e36476966ddc7e4f6033eaf",
+    "paper/main.tex": "ef2ae81e8400d882393c520a692153dd3d8c56050ee348a0d8a064587988408d",
+    "paper/refs.bib": "f883e49f04a2c384c8c637033b9b874364e08ae9ffbdd4d4529ef983185a1349",
     "papersmith.yaml": "1c031d3f4d7366405e7d4e5f0920a2f190d8026d3ba4e89c7e7fb12ea9d5e35b",
     "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.md": "bd2ae70721f8ced6096d0f917fda37b9f6ad553525119468f1e763199d697e57",
     "proposals/research-concept-papersmith-a-workspace-orchestrated-framework-for-ai-assiste-r08.sky.json": "69a535c517922432feb5dd74cf0d26b77983aaef242bfc796f5b59c84344a1b9",
@@ -180,12 +190,15 @@
       "cite_keys": [
         "lu2024aiscientist"
       ],
-      "detail": "Agentic frameworks cover the full research pipeline of ideation, planning, experimentation, and paper writing.; End-to-end autonomous research agents generate research ideas, write code, run experiments, and produce a complete manuscript inside a single automated run.; End-to-end agents claim fully automatic scientific discovery.",
+      "detail": "Orchestration frameworks built on large language model agents now cover the production of scientific papers end to end, from ideation and experimentation to the writing of the manuscript itself .; Agentic frameworks cover the full research pipeline of ideation, planning, experimentation, and paper writing.; End-to-end autonomous research agents generate research ideas, write code, run experiments, and produce a complete manuscript inside a single automated run.; End-to-end research agents The AI Scientist generates ideas, writes code, runs experiments and writes the full manuscript in one automated run .; \\hline The AI Scientist & -- & -- & -- & --; End-to-end agents claim fully automatic scientific discovery.",
       "id": "sota:2408.06292",
       "label": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
       "paper_blocks": [
+        "introduction.block-1",
         "introduction.block-2",
         "introduction.block-3",
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact",
         "results-and-discussion.rd-contribution-blocks"
       ],
       "source": {
@@ -199,13 +212,36 @@
     },
     {
       "cite_keys": [
+        "yamada2025aiscientistv2"
+      ],
+      "detail": "One such system has produced a manuscript accepted at a peer-reviewed workshop , and the same line of work now presents a pipeline that conceives, executes and writes research and also performs its own peer review .; Its successor drops the reliance on human-authored code templates, searches over experiments with an agentic tree, and produced the first entirely AI-generated paper accepted at a peer-reviewed workshop , and the journal version of this line automates the life cycle from conception to publication, including its own peer review .",
+      "id": "sota:2504.08066",
+      "label": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+      "paper_blocks": [
+        "introduction.block-1",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2504.08066]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "schmidgall2025agentlaboratory"
       ],
-      "detail": "Feedback given at each stage of the work measurably improves research quality, while the operator's involvement currently arrives when the draft is finished.",
+      "detail": "Feedback given at each stage of the work measurably improves research quality, while the operator's involvement currently arrives when the draft is finished.; Agent tutors, judges and approval gates take the stage-structured agent pipeline, of which the assembly line of specialized roles is the established pattern , together with the measured result that human feedback at each stage improves research quality .; Agent Laboratory is the closest of these to Papersmith, because it accepts human feedback at each stage and reports that this feedback improves research quality ;; Agent Laboratory & -- & $\\circ$ & -- & --",
       "id": "sota:2501.04227",
       "label": "Agent Laboratory: Using LLM Agents as Research Assistants",
       "paper_blocks": [
-        "introduction.block-2"
+        "introduction.block-2",
+        "materials-and-methods.mm-borrowed-machinery",
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact"
       ],
       "source": {
         "locator": "systems[2501.04227]",
@@ -218,13 +254,33 @@
     },
     {
       "cite_keys": [
+        "schmidgall2025agentrxiv"
+      ],
+      "detail": "CycleResearcher trains open-source models to perform the full cycle of automated research and review , CodeScientist conducts code-based experiments on machine-generated ideas , and AgentRxiv lets agent laboratories upload and retrieve reports from a shared preprint server so that one run builds on another .",
+      "id": "sota:2503.18102",
+      "label": "AgentRxiv: Towards Collaborative Autonomous Research",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2503.18102]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "jansen2025codescientist"
       ],
-      "detail": "Semi-automated discovery systems conduct large numbers of automated experiments on machine-generated ideas.",
+      "detail": "Semi-automated discovery systems conduct large numbers of automated experiments on machine-generated ideas.; CycleResearcher trains open-source models to perform the full cycle of automated research and review , CodeScientist conducts code-based experiments on machine-generated ideas , and AgentRxiv lets agent laboratories upload and retrieve reports from a shared preprint server so that one run builds on another .",
       "id": "sota:2503.22708",
       "label": "CodeScientist: End-to-End Semi-Automated Scientific Discovery with Code-based Experimentation",
       "paper_blocks": [
-        "introduction.block-3"
+        "introduction.block-3",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[2503.22708]",
@@ -237,13 +293,33 @@
     },
     {
       "cite_keys": [
+        "weng2024cycleresearcher"
+      ],
+      "detail": "CycleResearcher trains open-source models to perform the full cycle of automated research and review , CodeScientist conducts code-based experiments on machine-generated ideas , and AgentRxiv lets agent laboratories upload and retrieve reports from a shared preprint server so that one run builds on another .",
+      "id": "sota:2411.00816",
+      "label": "CycleResearcher: Improving Automated Research via Automated Review",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2411.00816]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "lala2023paperqa"
       ],
-      "detail": "Retrieval-augmented agents process the scientific corpus at scale and synthesize text resting on cited sources.",
+      "detail": "Retrieval-augmented agents process the scientific corpus at scale and synthesize text resting on cited sources.; Literature-grounded synthesis and writing PaperQA answers scientific questions by retrieval over full-text papers , OpenScholar synthesizes citation-backed answers from passages of millions of open-access papers , and LitLLM applies retrieval-augmented generation to literature reviews .",
       "id": "sota:2312.07559",
       "label": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
       "paper_blocks": [
-        "introduction.block-3"
+        "introduction.block-3",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[2312.07559]",
@@ -256,15 +332,56 @@
     },
     {
       "cite_keys": [
+        "shao2024storm"
+      ],
+      "detail": "STORM models the pre-writing stage by researching a topic from several perspectives and preparing an outline before any text is written , and PaperOrchestra turns unconstrained pre-writing materials into submission-ready manuscripts with literature synthesis and generated figures .",
+      "id": "sota:2402.14207",
+      "label": "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2402.14207]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "wu2023autogen"
+      ],
+      "detail": "Multi-agent orchestration frameworks divide the work among specialized roles and can accept human inputs, but the pipeline stops only where its designer placed one .; Multi-agent orchestration MetaGPT encodes standardized operating procedures into an assembly line of specialized roles , and AutoGen provides conversable agents that combine language models, human inputs and tools .",
+      "id": "sota:2308.08155",
+      "label": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2308.08155]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "hong2023metagpt"
       ],
-      "detail": "Assembly-line decompositions assign a pipeline's roles and stages in advance.; Multi-agent orchestration frameworks break complex tasks into subtasks along specialized agent roles.; Assembly-line decompositions assign a pipeline's roles and stages in advance.",
+      "detail": "Assembly-line decompositions assign a pipeline's roles and stages in advance.; Multi-agent orchestration frameworks break complex tasks into subtasks along specialized agent roles.; Assembly-line decompositions assign a pipeline's roles and stages in advance.; Agent tutors, judges and approval gates take the stage-structured agent pipeline, of which the assembly line of specialized roles is the established pattern , together with the measured result that human feedback at each stage improves research quality .; Decoupled workspace orchestration takes the decomposition of a complex task into subtasks carried out by specialized agents .; Multi-agent orchestration MetaGPT encodes standardized operating procedures into an assembly line of specialized roles , and AutoGen provides conversable agents that combine language models, human inputs and tools .",
       "id": "sota:2308.00352",
       "label": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
       "paper_blocks": [
         "conclusions.concl-block-4",
         "introduction.block-3",
-        "limitations.lim-proposal-items"
+        "limitations.lim-proposal-items",
+        "materials-and-methods.mm-borrowed-machinery",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[2308.00352]",
@@ -277,13 +394,91 @@
     },
     {
       "cite_keys": [
+        "boiko2023coscientist"
+      ],
+      "detail": "AI-for-science systems accelerate discovery itself, from hypothesis generation to autonomous laboratory experiments , and evaluation benchmarks judge the finished artefact after the decisions that shaped it were taken .; AI for scientific discovery Coscientist designs, plans and performs chemical experiments with tool-augmented language models , FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics , SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts , and Co-Scientist generates and refines hypotheses with a multi-agent s",
+      "id": "sota:10.1038/s41586-023-06792-0",
+      "label": "Autonomous chemical research with large language models",
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[10.1038/s41586-023-06792-0]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "romeraparedes2023funsearch"
+      ],
+      "detail": "AI for scientific discovery Coscientist designs, plans and performs chemical experiments with tool-augmented language models , FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics , SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts , and Co-Scientist generates and refines hypotheses with a multi-agent s",
+      "id": "sota:10.1038/s41586-023-06924-6",
+      "label": "Mathematical discoveries from program search with large language models",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[10.1038/s41586-023-06924-6]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "ghafarollahi2024sciagents"
+      ],
+      "detail": "AI for scientific discovery Coscientist designs, plans and performs chemical experiments with tool-augmented language models , FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics , SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts , and Co-Scientist generates and refines hypotheses with a multi-agent s",
+      "id": "sota:2409.05556",
+      "label": "SciAgents: Automating scientific discovery through multi-agent intelligent graph reasoning",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2409.05556]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "ghareeb2025robin"
+      ],
+      "detail": "Co-Scientist generates and refines hypotheses with a multi-agent system , and Robin presents itself as the first multi-agent system to automate the key intellectual steps of the scientific process .",
+      "id": "sota:2505.13400",
+      "label": "Robin: A multi-agent system for automating scientific discovery",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2505.13400]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "gottweis2025coscientist"
       ],
-      "detail": "AI-for-science systems fold hypothesis generation and experimentation into structured pipelines that accelerate scientific discovery.",
+      "detail": "AI-for-science systems fold hypothesis generation and experimentation into structured pipelines that accelerate scientific discovery.; AI for scientific discovery Coscientist designs, plans and performs chemical experiments with tool-augmented language models , FunSearch pairs a language model with a systematic evaluator to improve on known results in mathematics , SciAgents reasons with several agents over ontological knowledge graphs of scientific concepts , and Co-Scientist generates and refines hypotheses with a multi-agent s",
       "id": "sota:2502.18864",
       "label": "Accelerating scientific discovery with Co-Scientist",
       "paper_blocks": [
-        "introduction.block-3"
+        "introduction.block-3",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[2502.18864]",
@@ -298,12 +493,13 @@
       "cite_keys": [
         "starace2025paperbench"
       ],
-      "detail": "Evaluation benchmarks ask whether an agent can replicate state-of-the-art research, and editorial practice applies output detectors to finished generated text.; Benchmarks already grade AI agents against large externally sourced task populations.",
+      "detail": "Evaluation benchmarks ask whether an agent can replicate state-of-the-art research, and editorial practice applies output detectors to finished generated text.; Benchmarks already grade AI agents against large externally sourced task populations.; Benchmarks score agents on replicating published research and on conducting complete research experiments , and surveys of evaluation concentrate on the finished output of language models .; Benchmarks score agents on replicating published research.",
       "id": "sota:2504.01848",
       "label": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
       "paper_blocks": [
         "introduction.block-3",
-        "limitations.lim-validation-items"
+        "limitations.lim-validation-items",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[2504.01848]",
@@ -318,7 +514,7 @@
       "cite_keys": [
         "kon2025expbench"
       ],
-      "detail": "Benchmarks already evaluate AI agents on complete research experiments.; Benchmarks score research agents on complete research experiments rather than on single written statements.; Benchmarks that score agents on complete research experiments are already being built.; Benchmarks already evaluate AI agents on complete research experiments.; On a benchmark of complete research experiments, only a very small share of experiments is executed correctly end to end.",
+      "detail": "Benchmarks already evaluate AI agents on complete research experiments.; Benchmarks score research agents on complete research experiments rather than on single written statements.; Benchmarks that score agents on complete research experiments are already being built.; Benchmarks already evaluate AI agents on complete research experiments.; Benchmarks score agents on replicating published research and on conducting complete research experiments , and surveys of evaluation concentrate on the finished output of language models .; On a benchmark of complete research experiments, only a very small share of experiments is executed correctly end to end.",
       "id": "sota:2505.24785",
       "label": "EXP-Bench: Can AI Conduct AI Research Experiments?",
       "paper_blocks": [
@@ -326,6 +522,7 @@
         "introduction.block-3",
         "limitations.lim-closing",
         "limitations.lim-proposal-items",
+        "related-work.rw-panorama",
         "results-and-discussion.rd-contribution-blocks"
       ],
       "source": {
@@ -339,19 +536,61 @@
     },
     {
       "cite_keys": [
+        "luo2025llm4sr"
+      ],
+      "detail": "Surveys describe language models acting across the whole research cycle, from hypothesis discovery and experiment planning to scientific writing and peer review , within a broader surge of research on autonomous agents built on language models .",
+      "id": "sota:2501.04306",
+      "label": "LLM4SR: A Survey on Large Language Models for Scientific Research",
+      "paper_blocks": [
+        "introduction.block-1"
+      ],
+      "source": {
+        "locator": "systems[2501.04306]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "asai2024openscholar"
       ],
-      "detail": "Retrieval-augmented systems that synthesize citation-backed responses over corpora far beyond a pool of abstracts show the full-text direction is live.; OpenScholar synthesizes citation-backed scientific answers grounded in identified passages from a large open-access corpus.; Retrieval-augmented systems that identify relevant passages across corpora far larger than a pool of abstracts already exist.; The work that defined citation recall and precision leaves more detailed human analysis of citation accuracy for future work.",
+      "detail": "Retrieval-augmented systems that synthesize citation-backed responses over corpora far beyond a pool of abstracts show the full-text direction is live.; Literature-grounded writing systems anchor the text to retrieved passages but confine that grounding to the writing stage .; OpenScholar synthesizes citation-backed scientific answers grounded in identified passages from a large open-access corpus.; Retrieval-augmented systems that identify relevant passages across corpora far larger than a pool of abstracts already exist.; The work that defined citation recall and precision leaves more detailed human analysis of citation accuracy for future work.; The verbatim-evidence substrate takes the citation-backed synthesis of retrieval-augmented writing systems , in which a query is answered from identified passages of the literature and the response carries its citations.; Literature-grounded synthesis and writing PaperQA answers scientific questions by retrieval over full-text papers , OpenScholar synthesizes citation-backed answers from passages of millions of open-access papers , and LitLLM applies retrieval-augmented generation to literature reviews .; OpenScholar synthesizes citation-backed answers from passages of millions of open-access papers.; OpenScholar & $\\circ$ & -- & -- & --",
       "id": "sota:2411.14199",
       "label": "OpenScholar: Synthesizing Scientific Literature with Retrieval-augmented LMs",
       "paper_blocks": [
         "conclusions.concl-block-4",
+        "introduction.block-3",
         "introduction.block-4a",
         "limitations.lim-proposal-items",
-        "limitations.lim-validation-items"
+        "limitations.lim-validation-items",
+        "materials-and-methods.mm-borrowed-machinery",
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact"
       ],
       "source": {
         "locator": "systems[2411.14199]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "liang2023feedback"
+      ],
+      "detail": "Review, evaluation and claim verification Language models already generate scientific feedback on research manuscripts at scale , and agent-based simulations of peer review disentangle the latent factors that sway its decisions .",
+      "id": "sota:2310.01783",
+      "label": "Can large language models provide useful feedback on research papers? A large-scale empirical analysis",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[2310.01783]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -382,15 +621,36 @@
       "cite_keys": [
         "chang2024survey"
       ],
-      "detail": "Evaluation of language-model systems concentrates on the performance of the finished artefact.; Variance and instability are recognized hazards in the evaluation of language models.",
+      "detail": "Evaluation of language-model systems concentrates on the performance of the finished artefact.; AI-for-science systems accelerate discovery itself, from hypothesis generation to autonomous laboratory experiments , and evaluation benchmarks judge the finished artefact after the decisions that shaped it were taken .; Variance and instability are recognized hazards in the evaluation of language models.; Benchmarks score agents on replicating published research and on conducting complete research experiments , and surveys of evaluation concentrate on the finished output of language models .",
       "id": "sota:10.1145/3641289",
       "label": "A Survey on Evaluation of Large Language Models",
       "paper_blocks": [
         "introduction.block-2",
-        "limitations.lim-validation-items"
+        "introduction.block-3",
+        "limitations.lim-validation-items",
+        "related-work.rw-panorama"
       ],
       "source": {
         "locator": "systems[10.1145/3641289]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "rashkin2023attribution"
+      ],
+      "detail": "On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source , claim-level auditability is proposed as a first-class design target for deep research agents , CiteLLM discovers references that ground author-drafted claims inside the editor , and the reference entries of publishing agents carry pervasive",
+      "id": "sota:10.1162/coli_a_00486",
+      "label": "Measuring Attribution in Natural Language Generation Models",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[10.1162/coli_a_00486]",
         "path": "sota-pool/atlas.manuscript.json"
       },
       "status": {
@@ -420,13 +680,94 @@
     },
     {
       "cite_keys": [
+        "vaccaro2024humanai"
+      ],
+      "detail": "Combining humans and AI is not beneficial by default either, since on average human-AI combinations performed worse than the best of humans or AI alone ;; Human-AI collaboration with foundation models is surveyed as a way of combining human intellect and AI systems in problem solving and decision making , and a meta-analysis finds that such combinations do not outperform the better of their parts on average .",
+      "id": "sota:10.1038/s41562-024-02024-1",
+      "label": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+      "paper_blocks": [
+        "introduction.block-2",
+        "related-work.rw-closing"
+      ],
+      "source": {
+        "locator": "systems[10.1038/s41562-024-02024-1]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "hong2026citellm"
+      ],
+      "detail": "On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source , claim-level auditability is proposed as a first-class design target for deep research agents , CiteLLM discovers references that ground author-drafted claims inside the editor , and the reference entries of publishing agents carry pervasive",
+      "id": "sota:arXiv:2602.23075",
+      "label": "CiteLLM: An Agentic Platform for Trustworthy Scientific Reference Discovery",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[arXiv:2602.23075]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "rao2026bibtex"
+      ],
+      "detail": "The first is the source of each claim: generated text can be plausible yet nonfactual , generation is prone to hallucinate unintended text , fabricated abstracts already read as believable scientific text , and the reference entries that publishing agents produce carry pervasive field-level errors .; On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source , claim-level auditability is proposed as a first-class design target for deep research agents , CiteLLM discovers references that ground author-drafted claims inside the editor , and the reference entries of publishing agents carry pervasive",
+      "id": "sota:arXiv:2604.03159",
+      "label": "BibTeX Citation Errors in Scientific Publishing Agents: Evaluation and Mitigation",
+      "paper_blocks": [
+        "introduction.block-2",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[arXiv:2604.03159]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "rasheed2026auditability"
+      ],
+      "detail": "On the side of claims, the Attributable to Identified Sources framework asks that generated statements about the world be verified against a provided source , claim-level auditability is proposed as a first-class design target for deep research agents , CiteLLM discovers references that ground author-drafted claims inside the editor , and the reference entries of publishing agents carry pervasive",
+      "id": "sota:arXiv:2602.13855",
+      "label": "From Fluent to Verifiable: Claim-Level Auditability for Deep Research Agents",
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "systems[arXiv:2602.13855]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "zhu2026hler"
       ],
-      "detail": "Human decision gates can bind a whole research workflow to commitments made before downstream results are visible.; Human decision gates bind a research workflow to commitments made before downstream results are visible.",
+      "detail": "The second is the place of the researcher's decisions: the framing of the problem, the design of the experiments and the acceptance of a result are taken inside the run, although feedback given at each stage of the work measurably improves its quality and human oversight is what makes AI-assisted research reliable .; Human decision gates can bind a whole research workflow to commitments made before downstream results are visible.; Anchoring to evidence and inspectable state are already held by Paper Pilot, ResearchLoop and Sibyl-AutoResearch, and approval gates by Paper Pilot and by the decision gates of HLER .; HLER & -- & \\checkmark & -- & --; Human decision gates bind a research workflow to commitments made before downstream results are visible.",
       "id": "sota:arXiv:2606.12848",
       "label": "(Human) Attention Is (Still) All You Need: Human oversight makes AI-assisted social science reliable",
       "paper_blocks": [
+        "introduction.block-2",
         "limitations.lim-proposal-items",
+        "related-work.rw-closing",
+        "related-work.rw-synthesis-artefact",
         "results-and-discussion.rd-contribution-blocks"
       ],
       "source": {
@@ -440,12 +781,36 @@
     },
     {
       "cite_keys": [
+        "wang2026sibyl"
+      ],
+      "detail": "Multi-agent orchestration frameworks divide the work among specialized roles and can accept human inputs , and file-backed research systems already expose their state and gates for inspection .; Monolithic end-to-end agents run the cycle inside one automated run, while file-backed systems already expose their state ;; Sibyl-AutoResearch is a file-backed research system that exposes its state, roles, memory, gates and artefact traces for inspection .; Sibyl-AutoResearch & -- & $\\circ$ & -- & \\checkmark; Among runnable AI-scientist systems, only a minority release the seeds or execution traces needed to reproduce a run , and file-backed systems already expose their state and gates , so inspectable state is shared with the closest prior work.",
+      "id": "sota:arXiv:2605.22343",
+      "label": "Sibyl-AutoResearch: Autonomous Research Needs Self-Evolving Trial-and-Error Harnesses, Not Paper Generators",
+      "paper_blocks": [
+        "introduction.block-3",
+        "materials-and-methods.mm-borrowed-machinery",
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact",
+        "results-and-discussion.rd-contribution-blocks"
+      ],
+      "source": {
+        "locator": "systems[arXiv:2605.22343]",
+        "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
         "ding2026verificationgap"
       ],
-      "detail": "A minority of runnable AI-scientist systems release the seeds or execution traces needed to reproduce a run.",
+      "detail": "A recent survey calls the resulting distance between what research agents report and what can be checked the verification gap .; A minority of runnable AI-scientist systems release the seeds or execution traces needed to reproduce a run.",
       "id": "sota:arXiv:2608.05179",
       "label": "Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap",
       "paper_blocks": [
+        "related-work.rw-panorama",
         "results-and-discussion.rd-contribution-blocks"
       ],
       "source": {
@@ -461,10 +826,14 @@
       "cite_keys": [
         "jha2026paperpilot"
       ],
-      "detail": "Evidence-locked citation rules can yield zero fabricated citations in a controlled benchmark.",
+      "detail": "Literature-grounded writing systems anchor the text to retrieved passages , and Paper Pilot already locks the claims of a manuscript to approved evidence behind approval gates across its idea-to-claim pipeline .; Approval gates are held by Paper Pilot, with eight.; Paper Pilot defines eight manuscript-owner approval gates across its idea-to-claim pipeline.; Paper Pilot keeps a human in the loop and locks citations to evidence , and ResearchLoop treats claims, evidence objects and paper bindings as durable project state behind an evidence-gated control plane .; Paper Pilot & \\checkmark & \\checkmark & -- & $\\circ$; Evidence-locked citation rules can yield zero fabricated citations in a controlled benchmark.; Paper Pilot defines eight manuscript-owner approval gates across its pipeline.",
       "id": "sota:2608.28596",
       "label": "Paper Pilot: A Human-in-the-Loop Expert System for Evidence-Traceable Scientific Manuscript Generation in Applied Sciences",
       "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-closing",
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact",
         "results-and-discussion.rd-contribution-blocks"
       ],
       "source": {
@@ -480,15 +849,565 @@
       "cite_keys": [
         "liu2026autoresearchclaw"
       ],
-      "detail": "Targeted collaboration at high-leverage decision points outperforms both full autonomy and exhaustive oversight.",
+      "detail": "AutoResearchClaw likewise favours collaboration at high-leverage decision points over full autonomy .; AutoResearchClaw & -- & $\\circ$ & -- & --; Targeted collaboration at high-leverage decision points outperforms both full autonomy and exhaustive oversight.",
       "id": "sota:2605.20025",
       "label": "AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration",
       "paper_blocks": [
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact",
         "results-and-discussion.rd-contribution-blocks"
       ],
       "source": {
         "locator": "systems[2605.20025]",
         "path": "sota-pool/atlas.manuscript.json"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "bastani2025guardrails"
+      ],
+      "detail": "Students who practised with GPT-4 underperformed once access was removed, and teacher-designed hints mitigated the loss.",
+      "id": "sota:cite:bastani2025guardrails",
+      "label": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-closing"
+      ],
+      "source": {
+        "locator": "bastani2025guardrails",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "bossuyt2015stard"
+      ],
+      "detail": "STARD 2015 lists the items for reporting diagnostic accuracy studies.",
+      "id": "sota:cite:bossuyt2015stard",
+      "label": "STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "bossuyt2015stard",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "brouwers2010agree"
+      ],
+      "detail": "AGREE II supports the development, reporting and evaluation of practice guidelines.",
+      "id": "sota:cite:brouwers2010agree",
+      "label": "AGREE II: advancing guideline development, reporting and evaluation in health care",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "brouwers2010agree",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "chan2025spirit"
+      ],
+      "detail": "SPIRIT 2025 is the guideline for protocols of randomised trials.",
+      "id": "sota:cite:chan2025spirit",
+      "label": "SPIRIT 2025 statement: updated guideline for protocols of randomised trials",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "chan2025spirit",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "collins2024tripodai"
+      ],
+      "detail": "TRIPOD+AI is the reporting guideline for clinical prediction models.",
+      "id": "sota:cite:collins2024tripodai",
+      "label": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "collins2024tripodai",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "gagnier2021cosmin"
+      ],
+      "detail": "COSMIN gives a reporting guideline for studies on measurement properties.",
+      "id": "sota:cite:gagnier2021cosmin",
+      "label": "COSMIN reporting guideline for studies on measurement properties of patient-reported outcome measures",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "gagnier2021cosmin",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "gattrell2024accord"
+      ],
+      "detail": "ACCORD is a reporting guideline for consensus methods.",
+      "id": "sota:cite:gattrell2024accord",
+      "label": "ACCORD (ACcurate COnsensus Reporting Document): A reporting guideline for consensus methods in biomedicine developed via a modified Delphi",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "gattrell2024accord",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "hopewell2025consort"
+      ],
+      "detail": "CONSORT 2025 is the reporting guideline for randomised trials.",
+      "id": "sota:cite:hopewell2025consort",
+      "label": "CONSORT 2025 statement: updated guideline for reporting randomised trials",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "hopewell2025consort",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "jcgm2008gum"
+      ],
+      "detail": "The GUM establishes rules for evaluating and expressing measurement uncertainty.",
+      "id": "sota:cite:jcgm2008gum",
+      "label": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "jcgm2008gum",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kasneci2023chatgpt"
+      ],
+      "detail": "Large language models open a route to personalized learning, provided learners develop the competencies to understand the technology and its brittleness.",
+      "id": "sota:cite:kasneci2023chatgpt",
+      "label": "ChatGPT for good? On opportunities and challenges of large language models for education",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-closing"
+      ],
+      "source": {
+        "locator": "kasneci2023chatgpt",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kestin2025aitutoring"
+      ],
+      "detail": "A randomized trial found that a custom AI tutor produced more learning in less time than in-class active learning.",
+      "id": "sota:cite:kestin2025aitutoring",
+      "label": "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-closing"
+      ],
+      "source": {
+        "locator": "kestin2025aitutoring",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kosmyna2025cognitivedebt"
+      ],
+      "detail": "Essay writers who relied on a language model showed the lowest ownership of their essays and difficulty quoting their own work.",
+      "id": "sota:cite:kosmyna2025cognitivedebt",
+      "label": "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-closing"
+      ],
+      "source": {
+        "locator": "kosmyna2025cognitivedebt",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kumar2026autoresearch"
+      ],
+      "detail": "Closer to research, PARNESS uses a thin DAG kernel with a four-field agent contract that decouples scheduling from domain semantics , and AutoResearch combines execution validation, citation verification and claim-support auditing .; AutoResearch & $\\circ$ & -- & -- & $\\circ$",
+      "id": "sota:cite:kumar2026autoresearch",
+      "label": "AutoResearch: An Execution-Grounded Multi-Agent Framework for Reliable Research Workflow Automation",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact"
+      ],
+      "source": {
+        "locator": "kumar2026autoresearch",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "kumar2026metis"
+      ],
+      "detail": "Several of them put human decisions in the loop, and research mentors already coach the writing of a paper , but none of the systems reviewed tutors the researcher through the mathematics and the experiments with a recorded assessment of understanding, or ties that tutoring to approval gates.; METIS is a tool-augmented, stage-aware mentor with literature search, curated guidelines, methodology checks and memory, built to move undergraduates from an idea to a paper and evaluated in multi-turn tutoring sessions .; METIS & $\\circ$ & -- & $\\circ$ & --",
+      "id": "sota:cite:kumar2026metis",
+      "label": "METIS: Mentoring Engine for Thoughtful Inquiry \\& Solutions",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-closing",
+        "related-work.rw-synthesis-artefact"
+      ],
+      "source": {
+        "locator": "kumar2026metis",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "liu2026papermentor"
+      ],
+      "detail": "Several of them put human decisions in the loop, and research mentors already coach the writing of a paper , but none of the systems reviewed tutors the researcher through the mathematics and the experiments with a recorded assessment of understanding, or ties that tutoring to approval gates.; PaperMentor delivers actionable suggestions as inline comments in the editor while leaving the writing entirely to the human author .; PaperMentor & -- & -- & $\\circ$ & --",
+      "id": "sota:cite:liu2026papermentor",
+      "label": "PaperMentor: A Human-Centered Multi-Agent Writing Tutor for AI Research Papers on Overleaf",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-3",
+        "related-work.rw-closing",
+        "related-work.rw-synthesis-artefact"
+      ],
+      "source": {
+        "locator": "liu2026papermentor",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "lu2026endtoend"
+      ],
+      "detail": "One such system has produced a manuscript accepted at a peer-reviewed workshop , and the same line of work now presents a pipeline that conceives, executes and writes research and also performs its own peer review .; Cheaper production of papers can feed low-quality submissions and add load to review systems, a risk that the end-to-end line itself names as taxing overwhelmed review systems ;; Its successor drops the reliance on human-authored code templates, searches over experiments with an agentic tree, and produced the first entirely AI-generated paper accepted at a peer-reviewed workshop , and the journal version of this line automates the life cycle from conception to publication, including its own peer review .",
+      "id": "sota:cite:lu2026endtoend",
+      "label": "Towards end-to-end automation of AI research",
+      "outside_pool": true,
+      "paper_blocks": [
+        "introduction.block-1",
+        "limitations.lim-closing",
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "lu2026endtoend",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "obrien2014srqr"
+      ],
+      "detail": "SRQR defines standards for reporting qualitative research.",
+      "id": "sota:cite:obrien2014srqr",
+      "label": "Standards for Reporting Qualitative Research: A Synthesis of Recommendations",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "obrien2014srqr",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "ocathain2008gramms"
+      ],
+      "detail": "The GRAMMS guidance comes from a review of mixed methods studies that asks for designs to be described and justified.",
+      "id": "sota:cite:ocathain2008gramms",
+      "label": "The Quality of Mixed Methods Studies in Health Services Research",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "ocathain2008gramms",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "page2021prisma"
+      ],
+      "detail": "PRISMA 2020 is the reporting guideline for systematic reviews.",
+      "id": "sota:cite:page2021prisma",
+      "label": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "page2021prisma",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "percieduserts2020arrive"
+      ],
+      "detail": "ARRIVE 2.0 is the guideline for reporting animal research.",
+      "id": "sota:cite:percieduserts2020arrive",
+      "label": "The ARRIVE guidelines 2.0: Updated guidelines for reporting animal research",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "percieduserts2020arrive",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "sharma2021cross"
+      ],
+      "detail": "CROSS is the reporting checklist for survey studies.",
+      "id": "sota:cite:sharma2021cross",
+      "label": "A Consensus-Based Checklist for Reporting of Survey Studies (CROSS)",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "sharma2021cross",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "song2026paperorchestra"
+      ],
+      "detail": "PaperOrchestra, a multi-agent framework from Google, outperforms autonomous baselines on literature review quality in side-by-side human evaluations.; STORM models the pre-writing stage by researching a topic from several perspectives and preparing an outline before any text is written , and PaperOrchestra turns unconstrained pre-writing materials into submission-ready manuscripts with literature synthesis and generated figures .",
+      "id": "sota:cite:song2026paperorchestra",
+      "label": "PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "song2026paperorchestra",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "tong2007coreq"
+      ],
+      "detail": "COREQ is a checklist for reporting qualitative research.",
+      "id": "sota:cite:tong2007coreq",
+      "label": "Consolidated criteria for reporting qualitative research (COREQ): a 32-item checklist for interviews and focus groups",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "tong2007coreq",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "vanlehn2011tutoring"
+      ],
+      "detail": "Step-based computer tutors were found nearly as effective as human tutors, with effect sizes of 0.76 and 0.79 against no tutoring.",
+      "id": "sota:cite:vanlehn2011tutoring",
+      "label": "The Relative Effectiveness of Human Tutoring, Intelligent Tutoring Systems, and Other Tutoring Systems",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-closing"
+      ],
+      "source": {
+        "locator": "vanlehn2011tutoring",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "vonelm2007strobe"
+      ],
+      "detail": "STROBE is the reporting guideline for observational studies.",
+      "id": "sota:cite:vonelm2007strobe",
+      "label": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies.",
+      "outside_pool": true,
+      "paper_blocks": [
+        "materials-and-methods.mm-proposal"
+      ],
+      "source": {
+        "locator": "vonelm2007strobe",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "wang2026parness"
+      ],
+      "detail": "Closer to research, PARNESS uses a thin DAG kernel with a four-field agent contract that decouples scheduling from domain semantics , and AutoResearch combines execution validation, citation verification and claim-support auditing .",
+      "id": "sota:cite:wang2026parness",
+      "label": "PARNESS: A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cross-Run Knowledge Accumulation",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-panorama"
+      ],
+      "source": {
+        "locator": "wang2026parness",
+        "path": "paper/refs.bib"
+      },
+      "status": {
+        "state": "present"
+      },
+      "type": "sota"
+    },
+    {
+      "cite_keys": [
+        "xia2026researchloop"
+      ],
+      "detail": "Paper Pilot keeps a human in the loop and locks citations to evidence , and ResearchLoop treats claims, evidence objects and paper bindings as durable project state behind an evidence-gated control plane .; ResearchLoop & \\checkmark & $\\circ$ & -- & \\checkmark",
+      "id": "sota:cite:xia2026researchloop",
+      "label": "ResearchLoop: An Evidence-Gated Control Plane for AI-Assisted Research",
+      "outside_pool": true,
+      "paper_blocks": [
+        "related-work.rw-panorama",
+        "related-work.rw-synthesis-artefact"
+      ],
+      "source": {
+        "locator": "xia2026researchloop",
+        "path": "paper/refs.bib"
       },
       "status": {
         "state": "present"
@@ -647,9 +1566,9 @@
       "type": "finding"
     },
     {
-      "detail": "This work introduced Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production. Its production cycle rests on three components. First, the verbatim-evidence substrate anchors every claim to a verbatim quote taken from an ingested abstract. Second, tutors, judges and human decision gates let tutor and judge agents accompany the operator, while explicit stages stop the agent until the operator decides. Third, decoupled workspace orchestration coordinates the decoupled skills across the production cycle. What distinguishes the framework is that every intermediate state stays inspectable and gated, rather than a single autonomous run.",
+      "detail": "This work introduced Papersmith, a framework that supports researchers throughout the construction of a scientific paper instead of producing the paper in their place. Its production cycle rests on three contributions. Its tutors are designed to build understanding of the concepts, the mathematics and the experiments, its judges review every artefact, and no decisive step proceeds until a human decision is recorded at its gate. The verbatim-evidence substrate ties every citation to a quote that can be found, byte for byte, in its source. Decoupled workspace orchestration runs every skill of the cycle, the experiments included, as a separate workspace. What distinguishes the framework is the tutoring: its aim is that novelty be pursued as a team and that every turn of the work be decided by a researcher who was helped to understand it, an aim that this paper describes and does not yet measure.",
       "id": "conclusion:conclusions.concl-block-1",
-      "label": "This work introduced Papersmith, a workspace-orchestrated framework for AI-assisted scientific paper production.",
+      "label": "This work introduced Papersmith, a framework that supports researchers throughout the construction of a scientific paper instead of producing the paper in their place.",
       "paper_blocks": [
         "conclusions.concl-block-1"
       ],
@@ -663,9 +1582,9 @@
       "type": "conclusion"
     },
     {
-      "detail": "The first finding concerns the hypothesis that verbatim anchoring keeps citations supported (pillar C1). In Papersmith, every anchored sentence carries a quote that a deterministic checker can verify against its source, so the anchoring of each claim can be inspected rather than assumed. Whether anchored drafts are better supported than unanchored ones would be read from a judged support rate, which is defined here but not computed. The unsupported-claim rate is defined but not reported. Related results from other groups support the idea, but none of them tests Papersmith, so the claim remains inspectable rather than measured. The second finding concerns the hypothesis that gates beat post-hoc feedback for auditability (pillar C2, tutors, judges and human decision gates). In this pillar, tutor and judge agents accompany the operator and criticize each artifact, while the gates stop the agent until the operator decides. Human decisions positioned as gates that lock the operator's actions until a decision is recorded make each intermediate artifact auditable while writing, which optional feedback on finished drafts does not. The current release has a single such gate, the novelty decision, and it binds the operator's interface rather than direct tool use. The finding is argued from the architecture and is not measured. Published results from other groups support gates in general but not the reading in which more gates are always better, so the claim concerns gates placed where the operator's judgment is the scarce resource. The third finding concerns the hypothesis that decoupled skills cover the paper-production cycle without a monolith (pillar C3). A workspace of decoupled skills orchestrated by a CLI is argued to cover the full cycle that monolithic end-to-end agents claim, while keeping every intermediate state inspectable and gated. The observability half of this hypothesis is supported by the gap in traces, since only a minority of runnable systems release trace",
+      "detail": "Three findings follow from the case, and none of them is measured. In both workspaces the gates leave a recorded decision with its rationale and date, and in the anonymized one the verification of the proof of concept precedes the novelty decision. The atlas and the citations of this manuscript are anchored verbatim, so every anchor can be checked against its source, and each stage that a workspace reached leaves a file that can be opened. Gates and file-backed state are shared with the closest prior work, and a related result from another group supports evidence locking . The tutors are not shared. They add what feedback on a finished draft cannot: the researcher meets the formulation and the protocol while they are being decided, and is asked to explain them.",
       "id": "conclusion:conclusions.concl-block-2",
-      "label": "The first finding concerns the hypothesis that verbatim anchoring keeps citations supported (pillar C1).",
+      "label": "Three findings follow from the case, and none of them is measured.",
       "paper_blocks": [
         "conclusions.concl-block-2"
       ],
@@ -679,9 +1598,9 @@
       "type": "conclusion"
     },
     {
-      "detail": "For the operator who writes the paper, the consequence is that each intermediate artifact is auditable while the manuscript is written. The operator's decisions are explicit stages of the production cycle, not a review added to a finished draft.",
+      "detail": "For the researcher who writes the paper, the design means that each intermediate artefact can be audited while the manuscript is written, and that a tutor is at hand wherever a concept or a procedure is decided. In the group's workspaces, however, human researchers have so far produced a single tutor turn. Whether tying the tutor's assessment to the gate it precedes changes that use, and whether the resulting papers are ones their authors can better defend, is what the measured study proposed below must establish.",
       "id": "conclusion:conclusions.concl-block-3",
-      "label": "For the operator who writes the paper, the consequence is that each intermediate artifact is auditable while the manuscript is written.",
+      "label": "For the researcher who writes the paper, the design means that each intermediate artefact can be audited while the manuscript is written, and that a tutor is at hand wherever a concept or a procedure is decided.",
       "paper_blocks": [
         "conclusions.concl-block-3"
       ],
@@ -695,7 +1614,7 @@
       "type": "conclusion"
     },
     {
-      "detail": "Future work follows from the stated limitations. A first direction extends the ingestion stage to retrieve passages across corpora far larger than a pool of abstracts . A second direction tests whether roles and stages assigned in advance still cover an action the decomposition did not foresee . A third direction measures the coverage of the full production cycle against benchmarks that already evaluate AI agents on complete research experiments .",
+      "detail": "Future work follows from the stated limitations. The measured study should report the support rate of anchored claims, the effect of tutoring on what researchers understand, using the assessments that the tutors record, and the coverage of the full cycle on workspaces that the framework did not produce, against benchmarks of complete research experiments . Two extensions of the design follow as well: retrieving passages across corpora far larger than a pool of abstracts , and testing whether roles and stages assigned in advance still cover an action that the decomposition did not foresee .",
       "id": "conclusion:conclusions.concl-block-4",
       "label": "Future work follows from the stated limitations.",
       "paper_blocks": [
@@ -723,10 +1642,10 @@
       "novelty_concept": 7,
       "pillar": 3,
       "problem": 1,
-      "sota": 16,
+      "sota": 60,
       "topic": 1
     },
-    "edges": 8,
+    "edges": 10,
     "missing": [
       "base_concept",
       "finding"
