@@ -92,6 +92,9 @@
 % ===== legend =====
 \node[ctx, dashed, below=2mm of p1, align=left] (legend)
   {hexagon gates: researcher decides\\ solid arrows: production flow\\ dashed arrows: coordination, decisions};
+% Papersmith badge (README drawing), a signature only: it carries no meaning in the diagram
+\node[inner sep=0pt] (logo) at (papers.west |- legend.center) [anchor=west] {\includegraphics[width=10mm]{papersmith-logo.png}};
+\node[right=2mm of logo, inner sep=0pt, text=ink, font=\fontsize{9pt}{10.8pt}\selectfont\bfseries] {Papersmith};
 
 % ===== production-flow arrows =====
 \draw[ps-d8f7e9c7] (papers.east) -- (ing.west);
