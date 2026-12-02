@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{RGB}{32,37,43}
+\definecolor{cool}{RGB}{79,124,172}
+\definecolor{cooltint}{RGB}{229,237,245}
+\definecolor{grayar}{RGB}{122,122,122}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{8.5pt}{10pt}\selectfont,
+  turn/.style={draw=ink, line width=0.7pt, rounded corners=2pt, align=center,
+    minimum width=22mm, minimum height=10mm, inner sep=2pt},
+  l0/.style={turn, fill=white},
+  l1/.style={turn, fill=cooltint},
+  l2/.style={turn, fill=cool!45},
+  l3/.style={turn, fill=cool, text=white},
+  row/.style={align=left, anchor=west, text width=42mm},
+  head/.style={text=grayar, font=\fontsize{8pt}{9pt}\selectfont},
+  adv/.style={-{Stealth[length=2mm]}, draw=grayar, line width=0.7pt},
+]
+% column positions
+\def\cx{{0,60,87,114,141}}
+\foreach \i in {1,2,3,4} {
+  \pgfmathsetmacro{\x}{\cx[\i]}
+  \node[head] at (\x mm, 7.5mm) {Turn \i};
+}
+% row 1: third workspace, human
+\node[row] at (0, 0) {\textbf{Third workspace}\\ mathematics tutor, human researcher};
+\node[l0] (a1) at (60mm, 0) {no evidence\\(0)};
+% row 2: this paper, mathematics tutor, AI learner
+\node[row] at (0, -14mm) {\textbf{This paper}\\ mathematics tutor, AI agent as disclosed learner};
+\node[l1] (b1) at (60mm, -14mm) {recognizes\\(1)};
+\node[l2] (b2) at (87mm, -14mm) {explains\\(2)};
+\node[l3] (b3) at (114mm, -14mm) {derives\\(3)};
+\node[l3] (b4) at (141mm, -14mm) {derives\\(3)};
+\draw[adv] (b1) -- (b2); \draw[adv] (b2) -- (b3); \draw[adv] (b3) -- (b4);
+% row 3: this paper, experiments tutor, AI learner
+\node[row] at (0, -28mm) {\textbf{This paper}\\ experiments tutor, AI agent as disclosed learner};
+\node[l3] (c1) at (60mm, -28mm) {controlled\\(3)};
+\node[l3] (c2) at (87mm, -28mm) {controlled\\(3)};
+\draw[adv] (c1) -- (c2);
+% legend
+\node[head, anchor=west] (lg) at (0, -40mm) {Shade = assessment level after the turn:};
+\foreach \l/\x in {0/64,1/74,2/84,3/94} {
+  \node[l\l, minimum width=8mm, minimum height=4.5mm, font=\fontsize{7.5pt}{8pt}\selectfont] at (\x mm, -40mm) {\l};
+}
+\end{tikzpicture}
+\end{document}

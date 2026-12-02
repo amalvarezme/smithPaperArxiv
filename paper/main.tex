@@ -271,22 +271,33 @@ The dashboard groups the production cycle into tabs. Table~\ref{tab:framework-st
 \begin{table}[!htbp]
 \caption{Stages of the production cycle, the dashboard tab for each one, and the file that feeds it.}\label{tab:framework-stages}
 \footnotesize
-\begin{tabular}{p{0.13\linewidth}p{0.17\linewidth}p{0.33\linewidth}p{0.26\linewidth}}
-\hline
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
 Stage & Dashboard tab & Feeding file & Design role \\
-\hline
+\midrule
 Progress & Pipeline and Progress & phase and gate records & shows the status of each phase and gate \\
+\midrule
 Idea and profile & Idea & \mbox{\nolinkurl{.papersmith/idea_brief.json}} & shapes candidate topics before a proposal exists \\
+\midrule
 Paper type & Paper Type & \mbox{\nolinkurl{.papersmith/paper_type.json}} & fixes the reporting line the paper must follow \\
+\midrule
 Proposal and model & Concept Map and Model & proposal revision, \mbox{\nolinkurl{model_spec.json}} & exposes contributions, hypotheses and equations as data \\
+\midrule
 Experiments & Experiments & protocol versions, \mbox{\nolinkurl{implementations/*/Results/}} & lists the declared protocol and the proof-of-concept path \\
+\midrule
 Novelty & Novelty and Findings & \mbox{\nolinkurl{novelty_gate.json}}, \mbox{\nolinkurl{manuscript_graph.json}} & records the gate decision and traces topic to conclusions \\
+\midrule
 Atlas & Graph Atlas & \mbox{\nolinkurl{atlas.json}}, \mbox{\nolinkurl{atlas.manuscript.json}} & draws the proposal inside the state-of-the-art atlas \\
+\midrule
 Sections & Paper Sections & section contract files & opens each section against its contract \\
+\midrule
 Review & PDF Preview & compiled manuscript & shows the paper as it currently compiles \\
+\midrule
 History & AI History & \mbox{\nolinkurl{.papersmith/ai-history/}} & lists decisions and sessions per phase \\
+\midrule
 Audit & Smith Doctor & workspace checks & reports framework health and drift \\
-\hline
+\bottomrule
 \end{tabular}
 \end{table}
 
@@ -338,21 +349,13 @@ Four tabs do not depend on the workspace's content. The Archify Flow tab draws t
 \end{figure}
 
 
-\paragraph{Multi-turn tutor threads.} To exercise the tutors beyond one turn, the authors ran both of them on this paper's own workspace through the same tutor module that the dashboard calls, and kept the threads it recorded. The learner's messages in these threads were written on 1 December 2026, during the revision of this paper, by the authors' AI coding agent (Claude Opus 5.5) acting as a learner under the authors' direction, not by a human researcher. The agent was asked to answer each question as a learner trying to understand the proposal, starting from a question and correcting itself when the tutor pointed out a gap. The improving trajectory was not scripted, and the error that held the fourth assessment was not planned. The tutor runs on a model of the same family, and the quality of the answers was not rated independently of the tutor. The threads therefore test the mechanism (that each turn returns a hint, a question and an assessment, and that the assessment changes as the answers change), not human learning. Table~\ref{tab:tutor-threads} summarizes them. The mathematics tutor worked on the proposal's definitions of the unsupported-claim rate and the anchoring predicate, which are stated in the proposal revision and not in this paper. It raised its assessment from ``recognizes'' to ``explains'' to ``derives'' as the answers changed, and held it at ``derives'' when the fourth answer still treated a signed difference of two rates as a count. The experiments tutor, working on the significance test of the planned citation-provenance experiment, assessed the design itself at ``controlled'' in both turns and flagged that 22 matched claims leave the confirmatory test with little power, a risk the protocol names without quantifying.
+\paragraph{Multi-turn tutor threads.} To exercise the tutors beyond one turn, the authors ran both of them on this paper's own workspace through the same tutor module that the dashboard calls, and kept the threads it recorded. The learner's messages in these threads were written on 1 December 2026, during the revision of this paper, by the authors' AI coding agent (Claude Opus 5.5) acting as a learner under the authors' direction, not by a human researcher. The agent was asked to answer each question as a learner trying to understand the proposal, starting from a question and correcting itself when the tutor pointed out a gap. The improving trajectory was not scripted, and the error that held the fourth assessment was not planned. The tutor runs on a model of the same family, and the quality of the answers was not rated independently of the tutor. The threads therefore test the mechanism (that each turn returns a hint, a question and an assessment, and that the assessment changes as the answers change), not human learning. Figure~\ref{fig:tutor-threads} summarizes them. The mathematics tutor worked on the proposal's definitions of the unsupported-claim rate and the anchoring predicate, which are stated in the proposal revision and not in this paper. It raised its assessment from ``recognizes'' to ``explains'' to ``derives'' as the answers changed, and held it at ``derives'' when the fourth answer still treated a signed difference of two rates as a count. The experiments tutor, working on the significance test of the planned citation-provenance experiment, assessed the design itself at ``controlled'' in both turns and flagged that 22 matched claims leave the confirmatory test with little power, a risk the protocol names without quantifying.
 
-\begin{table}[!htbp]
-\caption{Recorded tutor threads. The level is the tutor's own assessment after each tutor turn: of the learner's understanding for the mathematics tutor, and of the design's maturity for the experiments tutor.}\label{tab:tutor-threads}
-\footnotesize
-\begin{tabular}{p{0.19\linewidth}p{0.12\linewidth}p{0.19\linewidth}p{0.06\linewidth}p{0.29\linewidth}}
-\hline
-Workspace & Tutor & Learner & Turns & Assessment after each turn \\
-\hline
-Third workspace (Figure~\ref{fig:tutor-turn}) & Mathematics & human researcher & 1 & no evidence (0) \\
-This paper & Mathematics & AI agent, disclosed & 4 & recognizes (1), explains (2), derives (3), derives (3) \\
-This paper & Experiments & AI agent, disclosed & 2 & controlled (3), controlled (3) \\
-\hline
-\end{tabular}
-\end{table}
+\begin{figure}[!htbp]
+\centering
+\includegraphics{Figures/fig-tutor-threads}
+\caption{Recorded tutor threads, one row per thread and one box per tutor turn. Each box carries the tutor's own assessment after that turn: of the learner's understanding for the mathematics tutor, and of the design's maturity for the experiments tutor. The first row is the human turn of Figure~\ref{fig:tutor-turn}.}\label{fig:tutor-threads}
+\end{figure}
 
 \paragraph{State-of-the-art atlas.} The Graph Atlas tab draws the state-of-the-art atlas of the workspace (Figure~\ref{fig:ui-atlas}a). Each system is a group of planets, coloured by its family, and the links between systems carry a relation type (extends, supports, contradicts, addresses, shared family, yields). This atlas holds six families. The tab states that it leaves out none of the references the proposal cites, and that the thirteen references the manuscript cites are drawn only as placeholders, in a family of their own. Figure~\ref{fig:ui-atlas}b shows the same view for this paper's own workspace, which Figure~\ref{fig:atlas} later draws from the same file.
 
@@ -491,12 +494,12 @@ Figure~\ref{fig:atlas} draws the atlas row of the table. Each pool family forms 
 \end{figure}
 %% paper-writing block results-and-discussion.rd-general-task end
 
-%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=34d5a83fd00005e104431bb029d1c162726dbf545707d9c25bac9efe1610af44
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=5beb7e8a48556f084cad1c80810bf6e39293a68c2aebc2c3da935a73a7fd8f85
 The reading that follows takes each contribution of Figure~\ref{fig:proposal-overview} against the four criteria of Section~\ref{sec:introduction}.
 
 Panel~(1) of the figure covers tutoring, criticism and approval. On the gating criterion, both workspaces record their decisions: the novelty gate of this paper is approved with its rationale (Table~\ref{tab:own-workspace}), and the anonymized workspace records an approved proof-of-concept gate followed, six days later, by an approved novelty gate, each with its rationale and date (Section~\ref{sec:framework-in-use}). Gating as such is not new (Section~\ref{sec:related-work}): explicit human decision gates already bind a research workflow to commitments made before downstream results are visible \cite{zhu2026hler}.
 
-On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns at each turn. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively (Table~\ref{tab:tutor-threads}), one tutor turn comes from a human researcher. Two multi-turn threads on this paper's own workspace, with an AI agent as the disclosed learner, show the mathematics tutor raising its assessment from level 1 to level 3 as the answers changed and the experiments tutor assessing the maturity of a design. Human use is the weaker record: across the nine Papersmith workspaces of the group stored on the corresponding author's machine, human researchers produced a single tutor turn (on 30 October 2026, later copied into a second workspace), at level 0, and no experiments-tutor turn. The tutors are optional panels that no gate requires, and the likely lesson is that a tutor that nothing asks for goes unused; tying a recorded assessment to the gate it precedes is the design change this experience suggests. The case therefore shows that the tutors run, record and change their assessment as the answers change, not that tutoring improves a human researcher's understanding.
+On the tutoring criterion, the dashboard places the mathematics tutor beside the concept map (Figure~\ref{fig:ui-concept}), and a recorded tutor turn (Figure~\ref{fig:tutor-turn}) shows what the tutor returns at each turn. In Table~\ref{tab:comparison}, only METIS and PaperMentor state tutoring, and they tutor the writing and the methodology rather than the mathematics and the experiments. Descriptively (Figure~\ref{fig:tutor-threads}), one tutor turn comes from a human researcher. Two multi-turn threads on this paper's own workspace, with an AI agent as the disclosed learner, show the mathematics tutor raising its assessment from level 1 to level 3 as the answers changed and the experiments tutor assessing the maturity of a design. Human use is the weaker record: across the nine Papersmith workspaces of the group stored on the corresponding author's machine, human researchers produced a single tutor turn (on 30 October 2026, later copied into a second workspace), at level 0, and no experiments-tutor turn. The tutors are optional panels that no gate requires, and the likely lesson is that a tutor that nothing asks for goes unused; tying a recorded assessment to the gate it precedes is the design change this experience suggests. The case therefore shows that the tutors run, record and change their assessment as the answers change, not that tutoring improves a human researcher's understanding.
 
 Panel~(2) anchors every citation to a verbatim quote. On the anchoring criterion, the reading is a count: all 462 atlas quotes are verbatim in their pool abstracts, and each of the 96 citations of this manuscript, counted once per block of text, carries a quote located byte for byte in the ingested full text of its source. Evidence-locked citation rules have already been reported to produce no fabricated citations in a controlled benchmark \cite{jha2026paperpilot}, so anchoring is not novel by itself. The checker decides that a quote exists in its source, not that the source supports the claim, so the support of each claim is not measured.
 
