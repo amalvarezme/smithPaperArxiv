@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "workspace",
-  "version": "0.89.1",
+  "version": "0.89.2",
   "files": {
     ".claude/agents/ai-auditor.md": "37141ff471f33511310d69e2e10e027f44317fa530f99cc4578d1133a8462c4d",
     ".claude/agents/audit-report.md": "6963f5eeabe8a44b108bd5db434c3c163fb8d23513dc64665cb2e49e693d29bc",
@@ -40,8 +40,8 @@
     ".claude/agents/translator.md": "3dbc312dd2127a02f62310d2fb12152d25a41569a085c6fa06baa9663ff02853",
     ".claude/agents/venue-adapter.md": "c1b062f1a91e1cf3a457f02671e5263a319018ca867cff43972cf241c38975a6",
     ".gitignore": "8635e993153397be91e60ce7ae9906cf8b44c8b1651cd8d9821fa204d2ad62c9",
-    ".papersmith/version": "cfde875add0336aafa6cc8d1575e4388890fa11c73fce3b18c3d106dcf4cace1",
-    ".pi/APPEND_SYSTEM.md": "0b2114704f35b82c0d35de04707f1f7d2263f9af476f18b1b95ca7ddc25528b3",
+    ".papersmith/version": "65170cf9666a5b1280d320cd95c402fedb9e93e043a521094fe3cb3249aa355e",
+    ".pi/APPEND_SYSTEM.md": "309d3816634033a3d232f61aed0d802c7e681a16afedaad9e680dbcd92b61392",
     ".pi/agents/ai-auditor.md": "89d8e4de7eb60b9023f72e1f0ae0a682994337bd896272db4d80c602befea28e",
     ".pi/agents/audit-report.md": "c8078346d4880821e3276973449556bd4cdac9e0e8eb2f775f058b3e52f26006",
     ".pi/agents/contract-auditor.md": "fe09936ffd77da4322b43c8eaf202587547c0412c0f8c181696b695ab2839a1e",
@@ -173,7 +173,7 @@
     "skills/_core/command_center/keys_view.py": "49e5309d793ed337bf6654317b3d0e8be8636b9b29adb4e9915ad2588ef41872",
     "skills/_core/command_center/lines.py": "74acec905b37f82c815cc9812bf63ee0b3229004e138a63a47cef012eb5b8151",
     "skills/_core/command_center/local_env.py": "6a35d3da4e6cb39158b9b68a9981aab40ffacc56d173ff51ce1a038b954a4c33",
-    "skills/_core/command_center/localize.py": "10a9649d1ec4c1c441a54a8c19f414b677722c261472f80f0563b935e78aabef",
+    "skills/_core/command_center/localize.py": "a3537e9fc2dfdf59f86c9e1c120711336c28f5c1445efbaabcc89f2d9b533809",
     "skills/_core/command_center/manuscript_graph.py": "09221b965d1b4e1997464df9c0adea9873e67676b45b29bb78be81a2a1ed8165",
     "skills/_core/command_center/math_view.py": "3007a170c40b259f2f04ee2ff895a5b2771f33bae0a17be9ad443b0e559d8501",
     "skills/_core/command_center/model_spec.py": "f7ea13562fc258bfeb433704111b0e39a4608c4999bc84370358f748ef71aa45",
@@ -194,7 +194,7 @@
     "skills/_core/command_center/review_view.py": "e237b66ed781c056e1e13b7adf22225381f498aa227a20029a613c2154d4103d",
     "skills/_core/command_center/revision_cycle.py": "987ca5641b1a87aa1cdfb4b47e8fc2a993b66fa596b683b125f6ade34be6d8ab",
     "skills/_core/command_center/run_options.py": "ee0f88b6b889c01d39cab6a6bbc3cb17d256da82496495291655ccddd6dbc575",
-    "skills/_core/command_center/server.py": "829371609b16bb43ddb1c396d04e8b084e4c6b99635896ead6531fe4e2373eca",
+    "skills/_core/command_center/server.py": "dc58767f5cdd252e7a955210b2ac3441a2e183239f51aa3c05dc0099e70a6df3",
     "skills/_core/command_center/state_extractor.py": "99f5dc26577f31440857cd870f3d6b6bebfdd47bd4d4506a6f57d7c8a954f6c2",
     "skills/_core/command_center/static/agents-panel.js": "47482996ae2b15b25d912f9494cb04f36c477a964d4f3043eda20dedf8a3a5a8",
     "skills/_core/command_center/static/ai-history-panel.js": "1ca272769d4385cfc2926aa47caa279807af70c43b8bbb98c1fcae9c14e0a674",
@@ -225,9 +225,9 @@
     "skills/_core/command_center/static/i18n/es/sections/09-title-and-keywords.md": "73060806dad540fb269df72a4980e73a65bc0ef4a8904e9f60df20e233a0995e",
     "skills/_core/command_center/static/i18n/es/sections/10-back-matter.md": "8c2ce3e445548df8e93a064c99bcef947db1a004e72c358653f2cc08f636d022",
     "skills/_core/command_center/static/i18n/es/sections/SOURCES.json": "c631e30937ab57db31dc7061a7728c70a446d823fffd9c8f0d4ed72abb8a88cb",
-    "skills/_core/command_center/static/i18n/server-es.json": "76f517479c594af152f33fb8dfda96d7a320f3c7d6a95616dee4cf8a2e0f7228",
+    "skills/_core/command_center/static/i18n/server-es.json": "c8cc1c2b34e939e3f1ae916fd3462c21be236e69191db76b3a62f072ee79e5df",
     "skills/_core/command_center/static/idea-panel.js": "e486ee5ecfeb22a6b33ca3eb297273d01b973b04ef51d9d94aa2d3d4c4f02be9",
-    "skills/_core/command_center/static/index.html": "0ba85f241a817323a664823d02bf3c2c3e11040c0aedb9b2bed5d0ec821cf344",
+    "skills/_core/command_center/static/index.html": "f59f18706bcc9acb6fcc3250863f077290417b93735205511a7d9a9f8aaa9181",
     "skills/_core/command_center/static/journals-panel.js": "c1af5692b127cd7761ae3507df59e2695cdbcdbcac85738c923f649c54a9e3fa",
     "skills/_core/command_center/static/keys-panel.js": "a898d9efcb910be539928ae65e4fb6b22c68c832126965f4ce346e62ab58ac8a",
     "skills/_core/command_center/static/logo_labIA.png": "6f1a12789fc5c8377716a7b9c7c0ece596ccec4b68678452380035aa0b808723",
@@ -877,5 +877,5 @@
     "skills/ui-github/SKILL.md": "70c00639332e734d8873997afa0fc326f5088a740896193fafaa3f18f7a03c4d",
     "skills/upgrade-project/SKILL.md": "b7828ab5e0fa45621adf23b0c1ad92220ad9fb2b4eae1040c40d15b5b138b94b"
   },
-  "updated_at": "2026-12-01T20:54:34Z"
+  "updated_at": "2026-12-02T01:20:17Z"
 }
